@@ -523,7 +523,11 @@ The same class works in either hand: `A_WeaponReady` picks the hand from where t
 - **Off-hand no-autofire reads the main hand's latch.** `CheckWeaponFire(hand)` tests
   `player.attackdown` for both hands (`player.zs:480`, `:488`), and the main hand's result is stored
   before the off-hand call (`player.zs:583-584`). By source reading, an off-hand `+NOAUTOFIRE` weapon is
-  held off while the main hand fires and is not held off by its own previous shot. Confirm on device.
+  fully automatic: it is not held off by its own previous shot, and it is held off only on a tic where
+  the main hand starts a shot from its ready state (`player.zs:478-484`), not while the main hand is
+  mid-animation or refiring through `A_ReFire` (`stateprovider.zs:501`). The main hand's own latch is
+  cleared by a blocked tic, so a main-hand `+NOAUTOFIRE` weapon refires after one blocked tic. Confirm
+  on device. (Corrected 2026-12-08; see 28_GAMEPLAY_CLASSES, Conflicts.)
 
 ---
 
@@ -1373,8 +1377,9 @@ needs a headset, or a file that is in neither checkout.
 5. **`BT_LEFT`/`BT_RIGHT`/`BT_LOOKUP`/`BT_LOOKDOWN` as spare VR buttons** (§2.2). Source reading says the
    bits are set and the view is untouched in VR. Test: bind them, print `cmd.buttons`, watch for any view
    movement, with and without `+strafe`.
-6. **Off-hand `+NOAUTOFIRE` and `player.attackdown`** (§4). Test: a no-autofire weapon in the off hand;
-   hold its trigger alone, then while the main hand fires.
+6. **Off-hand `+NOAUTOFIRE` and `player.attackdown`** (§4): the logic is settled from source (§4, last
+   gotcha; corrected 2026-12-08, see 28_GAMEPLAY_CLASSES, Conflicts). Device check still worth doing: a
+   no-autofire weapon in the off hand; hold its trigger alone, then while the main hand fires.
 7. **`LookAdjust` scaling headset yaw under `A_ZoomFactor`** (§8.2). Test: a weapon that zooms; turn the
    head 90 degrees while zoomed and compare the pawn's `Angle` change.
 8. **Whether a KEYCONF alias can durably change an engine cvar** (§5.2). The value is set and the cvar is
