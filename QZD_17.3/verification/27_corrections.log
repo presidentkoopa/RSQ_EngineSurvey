@@ -1,0 +1,326 @@
+27_VR_LAYER.md - independent citation check, round 2 (full audit)
+=====================================================================
+Date: 2026-12-08
+Report: /home/claude/rs_enginesurvey/QZD_17.3/surveys/27_VR_LAYER.md
+Source trees: /home/claude/engines/qzd (tag qzd17.3), /home/claude/engines/qzd_wrapper (QuestZDoom tag qzd17.3)
+Seed: 27
+Briefs followed: QZD_VERIFIER_BRIEF.md, QUEST_NATIVE_LAYER.md, VERIFY_ROUND2.md. The CHARTER.md read
+first; it covers engine work, not this modding reference, so nothing in it conflicted.
+State found: the report was the writer's file, unedited (identical to /home/claude/work/r27/full.md).
+A cut-off earlier checker had left scripts in /home/claude/work/v27 and wrote no log; I reused its
+extractor after fixing how it resolves bare ":N" citations in the corrections tables.
+
+Scripts (in /home/claude/work/v27/):
+  cites2.py    extracts every `path:line` citation, resolves short names (engine, wrapper, report
+               files), prints each cited range beside its sentence -> cites2.txt / cites2.json
+  compact2.py  compact side-by-side view; read in full as k_1.txt ... k_901.txt
+  cites2_before.json  the citation list before any edit (998 citations)
+
+---------------------------------------------------------------------
+1. COUNTS
+---------------------------------------------------------------------
+Citations in the report as found: 998 (engine 762, QuestZDoom 164, report files 72); 166 of them in
+the "Corrections this report requires in the older files" section.
+Full audit: every one of the 998 was read beside its sentence (both trees, and every old report row).
+  OK      995
+  OFF       1   (#261)
+  WRONG     2   (#826, #859)
+  MISSING   0
+Resolver artefacts, checked by hand and OK: #897-#899 (`:571`, `:64`, `:65-67` belong to
+00_CAPABILITIES.md and qzdoom_common.cpp, not TBXR_Common.cpp); #936-#938 ("beyond EOF": they are
+the old file's own wrong actor.h lines, which the row correctly flags).
+Citations after the fixes: 1049 (all new ones opened and checked).
+
+Random sample (seed 27, 40 of the 998, 5 QuestZDoom):
+  #54 CMakeLists.txt:981 OK | #67 gl_openvr.cpp:1717-1726 OK | #74 glvideo.cpp:120-133 OK
+  #76 QuestZDoom:commandline_Doom.txt:1 OK | #81 QuestZDoom:TBXR_Common.cpp:1983 OK
+  #188 gl_openvr.cpp:2512-2521 OK | #202 hw_vrmodes.cpp:442 OK | #246 actor.h:1652 OK
+  #254 actor.h:1659 OK | #259 p_actionfunctions.cpp:5704-5712 OK | #261 dobjtype.cpp:433 OFF
+  #284 gl_openvr.cpp:2499 OK | #293 player.zs:3073 OK | #342 constants.zs:866-868 OK
+  #382 hw_openxrdevice.cpp:410 OK | #413 p_map.cpp:6163-6189 OK | #428 actions.zs:80-103 OK
+  #436 p_actionfunctions.cpp:2966-2971 OK | #451 clericstaff.zs:90-93 OK | #492 player.zs:393-396 OK
+  #503 constants.zs:1242 OK | #553 p_map.cpp:4758-4776 OK | #587 player.zs:3060 OK
+  #626 hw_openxrdevice.cpp:735 OK | #653 hw_vrmodes.cpp:131 OK | #665 QuestZDoom:TBXR_Common.cpp:2121 OK
+  #670 QuestZDoom:QzDoom_OpenXR.cpp:112-115 OK | #674 qzdoom_common.cpp:78-81 OK
+  #719 hw_weapon.cpp:256 OK | #748 p_map.cpp:4766 OK | #758 gl_openvr.cpp:532 OK
+  #794 d_player.h:502 OK | #835 Android_src.mk:557-565 OK | #842 weapons.zs:99 OK
+  #845 p_actionfunctions.cpp:5704-5712 OK | #855 hw_openxrdevice.cpp:587-590 OK
+  #859 p_map.cpp:5219 WRONG | #932 QuestZDoom:VrInputDefault.cpp:163-176 OK | #940 actor.h:1655 OK
+  #981 07_SHIELDS_PARRY.md:822 OK (row incomplete, see section 5)
+  Sample: 38 OK, 1 OFF, 1 WRONG.
+
+The three bad citations:
+  #261 L335 dobjtype.cpp:433, "objects are zero-filled at creation". OFF: :433 is the memset branch for
+       classes with no defaults; actors are created by copying the class defaults (:430-431). The
+       conclusion (pointer null) holds because nothing sets these fields in the defaults. Fixed.
+  #826 L1317 QuestZDoom:TBXR_Common.cpp:1946-1949, "TBXR_Recenter is called only on OpenXR events".
+       WRONG as stated: also called at renderer start-up (:1660-1662) and in the session wait loop
+       (:1900-1902). None from script, so the WALL holds. Fixed.
+  #859 L1394 p_map.cpp:5219, "The list should add p_map.cpp:5219". WRONG: the baseline list at
+       _BASELINE_FACTS.md:59 (and 00_CAPABILITIES.md:129) already has :5219. Fixed.
+
+---------------------------------------------------------------------
+2. FIXES (before -> after, one line each)
+---------------------------------------------------------------------
+F1  §0 row 17: "HACK (player.bonuscount; with a pickup flash)" -> "no pickup flash unless the player
+    raised pickup_fade_scalar, default 0" (v_blend.cpp:60, :144-148).
+F2  §2.1 include order: "(by reading the -I order; both files exist)" -> adds "TOP_DIR is the wrapper's
+    jni/ folder, QuestZDoom:Projects/Android/jni/Application.mk:8".
+F3  §2.1 table, hw_vrmodes.cpp: "all vr_ cvar definitions in the engine core" -> "all but vr_recoil
+    (p_actionfunctions.cpp:90) and the Windows-only vr_enable_quadbuffered".
+F4  §3.5 menu row: fields "the fallback ... stay true" -> adds "not frozen: rewritten with the fallback
+    every frame" and "HmdPosition keeps tracking, one frame late (hw_vrmodes.cpp:445;
+    QuestZDoom:TBXR_Common.cpp:1998)"; the "weaponoffset and the angles freeze" wording now says these
+    are the C++ globals, not the script fields.
+F5  §4.4 menu row: adds "HmdPosition still live (one frame late)".
+F6  §4.1 null pointers: "objects are zero-filled at creation, dobjtype.cpp:433" -> "start as a copy of
+    their class defaults, or zero-filled when there are none ... dobjtype.cpp:430-433".
+F7  §4.1 AttackDir: adds the return convention: .x a Doom yaw like Actor.Angle (no 90 shift), .y a Doom
+    pitch positive down like Actor.Pitch, opposite sign to AttackPitch (vectors.h:1556-1559).
+F8  §5.2: adds a bold paragraph: AttackPos/OffhandPos are world (absolute map) positions, not offsets;
+    subtract pos for the pawn-relative offset; derived axes and signs with wrapper and engine lines.
+F9  §5.3: adds derived signs: AttackPitch positive = barrel up; AttackAngle+90 grows turning left;
+    vr_weaponRotate is a rotation about the controller's own X axis; default -30 aims 30 degrees below
+    the aim pose's forward axis (TBXR_Common.cpp:845-860, :905-943, :955-969).
+F10 §7.1: adds: releasing the grip while a menu is open leaves the latch set (VrInputDefault.cpp:121,
+    :567-568).
+F11 §7.3 grip bullet: "grip itself is not readable: with vr_two_handed_weapons on it sends no key" ->
+    "not a ticcmd bit, readable only through a bind: KEY_PAD_RTHUMB when the main grip is not held, no
+    latch or cvar test (:442-445); grip+grip key only with the cvar off (:480-483)". The old text
+    contradicted itself.
+F12 §8.1: adds channel mapping (channel+1 bit mask: 0 left, 1 right; QzDoom_OpenXR.cpp:394,
+    OpenXrInput.cpp:510-513), duration truncated to int ms (:508), amplitude stored unclamped (:522).
+F13 §8.4 C: adds "only world-axis X/Y; QF_RELATIVE quakes and Z/roll do not vibrate
+    (a_quake.cpp:377-387); camera must be inside tremrad (:361); agrees with 17_PARTICLES_FX"; adds
+    "values above 1 are normal"; the not-settled clause now covers above-1 amplitudes too.
+F14 §8.4 D: "how the counter decays was not traced here" -> "drops by one per tic in PlayerThink
+    (player.zs:1801); N tics; a chain of 50 ms pulses for about N/35 s, at least 50 ms".
+F15 §9.2 gotcha: "if rendering drops under about two frames per tic the request can be missed" ->
+    "missed only when two tics run with no frame between them, under 35 frames a second" (the global
+    stays raised once set, hw_openxrdevice.cpp:554-566).
+F16 §10.2: "The hand poses are not updated while a menu is open" -> "hold the body-centred fallback ...
+    HmdPosition keeps tracking".
+F17 Walls, recentre: "called only on OpenXR events (:1946-1949)" -> "only at renderer start-up and on
+    OpenXR events (:1660-1662, :1900-1902, :1946-1949)".
+F18 Not settled 3: "negative amplitude" -> "negative or above-1 amplitude".
+F19 Not settled 4: adds "by code reading it is missed only under 35 frames a second".
+F20 Not settled 8 (bonuscount decay): marked settled in verification (player.zs:1801).
+F21 Not settled 12 (ToXrTime): search widened to the whole wrapper checkout; still only the call.
+F22 Conflicts: "No contradiction ... 24_CVARS ... (… vr_kill_momentum …)" -> vr_kill_momentum
+    removed from the no-contradiction list and logged as a contradiction (24_CVARS.md:775 wrong).
+F23 Conflicts: adds 23_SAVEGAMES.md:819-820 ("poses freeze" under a menu: wrong) and the state of
+    30_GAME_FLOW (its §19 text agrees as of 01:01; table rows :2065, :2084 still say "freeze").
+F24 Corrections, baseline :22 row: adds :28 PlayInVR thunk "—" (export at p_user.cpp:1946) and the
+    Doom pitch convention of OffhandDir.
+F25 Corrections, baseline :57-61 row: "should add p_map.cpp:5219, …" -> "(which already has :5219)
+    should add p_map.cpp:6168, …".
+F26 Corrections, 00_CAPABILITIES :59-65 row: adds item 2's fallback range :440-444 -> :441-444.
+F27 Corrections, 00_CAPABILITIES :243-273 row: adds "amplitude can be above 1; only non-QF_RELATIVE
+    X and Y vibrate".
+F28 Corrections, 01_MELEE ":16-18, :21" row -> ":16-21"; adds line 19 (AttackAngle actor.h:1657 ->
+    :1656) and line 20 (OverrideAttackPosDir :1651 -> :1652), which the writer missed.
+F29 Corrections, 01_MELEE :139 row: adds that "only the OpenVR path writes these" is wrong for Quest.
+F30 Corrections, QzDoom_Vibrate row: adds 03_MECHS.md:69-71, :667-668, 07_SHIELDS_PARRY.md:822-823,
+    :902-904 (same claim, not listed).
+F31 Corrections: new row 08_BOWS_OFFHAND.md:449 W5 "grip ... never reaches cmd.buttons" -> on Quest
+    the off grip sends KEY_PAD_RTHUMB (VrInputDefault.cpp:442-445).
+F32 Corrections, ThrustAngleOffset row: adds 09_MOVEMENT.md:721 (W4, same claim as :176).
+F33 Corrections, final search sentence: the search now covers every report; only 04_FLIGHT_6DOF.md:106
+    cites hw_openxrdevice.cpp:655-663 as live code (21_INPUT.md:1428 and 26_PHYSICS row C6 call it
+    dead code).
+
+---------------------------------------------------------------------
+3. CHALLENGED CLAIMS (task items a-k), each read in the code
+---------------------------------------------------------------------
+(a) Hand conventions on Quest. HOLDS, now stated prominently.
+    - AttackAngle = Doom yaw - 90: hw_openxrdevice.cpp:590 (-90 + doomYaw + handYaw - playerYaw); stock
+      adds 90 (p_map.cpp:6175, weaponmace.zs:77). Yaw sign: QuatToYawPitchRoll maps OpenXR to
+      forward=-Z, left=-X, up=+Y (TBXR_Common.cpp:969) and yaw=atan2(left, forward) (:912), so CCW like
+      Doom.
+    - AttackPitch = -(Doom pitch): :587-588 negates weaponangles[PITCH]; pitch = atan2(-up, ...)
+      (:905, :941) is positive looking down, as Doom. So AttackPitch > 0 means barrel up.
+    - X/Y: AttackPos.xy = pawn.xy - rotated(hand-head)*vr_vunits_per_meter (:593-594;
+      VrInputDefault.cpp:147-155; VrInputCommon.cpp:48-63; matrixlib.c:452-464). Worked through: hand
+      in front -> +(cos doomYaw, sin doomYaw); hand right -> doomYaw-90. Pawn's current, not
+      interpolated, position. Z = CenterEyePos.Z (interpolated, r_utility.cpp:1236) + (hmd y + hand dy
+      + adj)*vunits/pixelstretch - H (:595-596). AttackPos is a WORLD position; the report said
+      "absolute map coordinates" in fact 4; F8 makes it unmissable.
+    - Pose: aim pose (OpenXrInput.cpp:239-240, :326-327, :441), tilted by vr_weaponRotate about the
+      controller X axis (VrInputDefault.cpp:158-160; TBXR_Common.cpp:955-958); default -30 = 30
+      degrees below the aim axis (rotation matrix :845-860; multiply is a*b, :805).
+    - vr_weaponScale not in AttackPos: CONFIRMED (absent from :593-609; readers :410, models.cpp:277).
+    - HmdPosition: raw tracking metres (hw_vrmodes.cpp:445), stage space floor=0 (TBXR_Common.cpp:
+      1866-1877), one frame late (base SetUp :523 runs before TBXR_FrameSetup :525 reads the head).
+(b) AttackDir/OffhandDir return (yaw, pitch, 0) degrees (p_actionfunctions.cpp:5701, :5711): HOLDS.
+    Added: pitch is Doom convention (Vector3::Pitch negates, vectors.h:1558). Null pointer: HOLDS; the
+    wrapper calls self->AttackDir with no check (:5700); set only by the base SetUp (hw_vrmodes.cpp:
+    439-440); nothing sets it in class defaults (dobjtype.cpp:430-433, see #261).
+(c) player.resetDoomYaw: writable (player.zs:3060, no readonly), cleared in MovePlayer (:1344), read by
+    the renderer (hw_openxrdevice.cpp:561), resync takes camera Angle (:556). HOLDS. Phase advice holds:
+    P_PlayerThink runs before WorldTick and actor thinkers (p_tick.cpp:166-173; DoEffect from
+    AActor::Tick, p_mobj.cpp:4011). Frame-rate gotcha corrected (F15).
+(d) Four haptic routes traced to QzDoom_Vibrate -> TBXR_Vibrate -> xrApplyHapticFeedback
+    (hw_openxrdevice.cpp:755-758; QzDoom_OpenXR.cpp:392-395; OpenXrInput.cpp:508-566):
+    - LineAttack + LAF_NOINTERACT (+LAF_ISOFFHAND): p_map.cpp:4758-4776. Hand: right if
+      vr_control_scheme<10, flipped by LAF_ISOFFHAND. 150 ms, 0.8; with the latch 150 ms 0.6 on the
+      other hand. No cvar scales or disables it (vr_enable_haptics has no Quest reader).
+      Side effects: WorldHitscanPreFired before (:4718, can cancel), WorldHitscanFired after (:5106),
+      external fire_weapon event, a puff always spawned (:4927-4937). HOLDS.
+    - A_QuakeEx: r_utility.cpp:1085-1091, per rendered viewpoint (main view, camera textures, save
+      picture). Left = X, right = Y, 10 ms, amplitude level*(offset+rand[-i,i]), unclamped, can be
+      negative or >1. vr_quake_haptic_level scales, 0 disables; stops while paused (:1061).
+      Report 17's finding (only world-axis X/Y vibrate) AGREES with the code: QF_RELATIVE goes to
+      RelIntensity (a_quake.cpp:377-387); camera must be inside tremrad (:361). Added to 27 (F13).
+    - SpawnPlayerMissile: p_mobj.cpp:7545-7562, no player test, needs spawn check pass and a damage
+      function, damage type or SeeSound. Same 150 ms/0.8 (+0.6). vr_missile_haptic_level is defined
+      (hw_vrmodes.cpp:128) but has no reader. Side effect: a real projectile. HOLDS.
+    - player.bonuscount: v_blend.cpp:131-142, both hands, 50 ms at vr_pickup_haptic_level (0.2;
+      0 disables), per eye per frame; decays 1/tic (player.zs:1801). Flash off by default
+      (pickup_fade_scalar 0). HOLDS; row 17 wording fixed (F1), decay settled (F14).
+    - Busy hand drops new pulses (OpenXrInput.cpp:515-516); countdown per frame (:551-557).
+(e) NullPuff is not stock: CONFIRMED (no hit in wadsrc, src, wadsrc_extra).
+(f) Two-hand latch fires on Quest: CONFIRMED (VrInputDefault.cpp:131-142): off-hand grip edge (analogue
+    > 0.5, OpenXrInput.cpp:463-464, :481-482), press with aim poses < 0.50 m apart sets, release
+    clears; gated on vr_two_handed_weapons (default true) and menuactive==0 (:121; getMenuState returns
+    menuactive, menu.cpp:465-468). Added: a release during a menu is lost (:567-568). Script-readable as
+    PlayerInfo.WeaponState & WF_TWOHANDSTABILIZED (player.zs:3073; constants.zs:1242), set at each
+    psprite state change (p_pspr.cpp:512-515). Quest defines the global at QzDoom_OpenXR.cpp:54.
+(g) Non-main views and the save picture: CONFIRMED. GetVRMode(mainview && toscreen) (hw_entrypoint.cpp:
+    142) -> mono for !toscreen (hw_vrmodes.cpp:223); WriteSavePic passes toscreen=false
+    (hw_entrypoint.cpp:304); base SetUp writes PlayInVR=false, OverrideAttackPosDir=false and the
+    fallback to r_viewpoint.camera's player; save runs in G_Ticker before P_Ticker (g_game.cpp:
+    1295-1308, :1436). One tic of fallback after every save with storesavepic on (default, g_game.cpp:
+    127). Camera textures are repaired within the frame.
+(h) Menu open: the fields hold the FALLBACK (not frozen), rolls stale, OverrideAttackPosDir/PlayInVR
+    true, HmdPosition keeps updating one frame late (base SetUp has no menu test; head read every frame
+    at TBXR_Common.cpp:1998). Report 30 is RIGHT on HmdPosition; report 27 was right on the hands but
+    silent on the head: fixed (F4, F5, F16). 23_SAVEGAMES and two rows of 30 say "freeze": see section 6.
+(i) vr_enable_haptics: only reader gl_openvr.cpp:532 (PC); none in the wrapper or hw_openxrdevice.cpp.
+    CONFIRMED.
+(j) vr_recoil gate on every build: CONFIRMED. A_Recoil returns if !vr_recoil for the player's own pawn
+    (p_actionfunctions.cpp:1291-1296), A_ChangeVelocity likewise (actions.zs:75-78); cvar defined
+    unconditionally (p_actionfunctions.cpp:90); no IsVR test.
+(k) Compiled on Quest (mobile/Android_src.mk, read line by line for VR names): hw_openxrdevice.cpp
+    (:281), hw_vrmodes.cpp (:494), gl_stereo3d.cpp (:506), gles_stereo3d.cpp (:520), the eight wrapper
+    files (:558-565). NOT compiled: gl_openvr.cpp, qzdoom_common.cpp (no hits; the stereo3d folder is
+    only an include path at :74). Defines: :9, :15 (USE_OPENXR, NO_SWRENDERER, HAVE_GLES2; no
+    USE_OPENVR). The report's table HOLDS; F2/F3 add the TOP_DIR proof and the vr_recoil exception.
+
+---------------------------------------------------------------------
+4. GO/NO-GO AND WALLS: five claims a modder would build on
+---------------------------------------------------------------------
+1. Row 1 "Read both hand poses in map space - EXISTS (local, single player)": HOLDS (hw_openxrdevice.cpp:
+   587-609 every frame; prediction rolls back in netgames, p_user.cpp:1512-1513, :1670).
+2. Row 5 "Two-handing readable - EXISTS (WF_TWOHANDSTABILIZED)": HOLDS, with the report's lag caveat.
+3. Row 9 "Snap VR camera yaw - EXISTS (Angle = x; player.resetDoomYaw = true)": HOLDS (see (c)).
+4. Row 15/16/17 per-hand and both-hand rumble - HACK: HOLDS; row 17's flash note was wrong (F1).
+5. Row 18 / wall "direct vibrate call - WALL": HOLDS. No Vibrate/HapticEvent in src/scripting,
+   p_actionfunctions.cpp, p_acs.cpp or the console; no haptic/vibrat/rumble in wadsrc/static/zscript;
+   only CCMD in the two VR device files is cinemamode.
+Also checked: Row 8 (latch WALL from script) HOLDS (GLOBALCONFIG cvar, wrapper has no per-weapon
+opt-out); wall "Recentre from script" HOLDS but its citation was incomplete (#826, F17).
+No WALL that is not a wall and no EXISTS that does not exist was found.
+
+---------------------------------------------------------------------
+5. CORRECTIONS SECTION: every row opened in the old file, correction checked in source
+---------------------------------------------------------------------
+_BASELINE_FACTS.md
+  :3/:4 PC edition, repo-relative ............ old text confirmed; correction OK
+  :13 "whole list" ........................... confirmed (no AttackDir row, no resetDoomYaw etc.); OK
+  :22 OffhandDir thunk "—" ................... confirmed; OK; extended with :28 PlayInVR "—" (F24)
+  :41-43 writer citations .................... confirmed (gl_openvr.cpp:2525-2537 main hand only); OK
+  :48-50 Full 6DOF list ...................... confirmed; OK
+  :57-61 gate statement ...................... confirmed; WRONG detail fixed (5219 already listed, F25)
+  :63-67 §1b ................................. confirmed; OK (OpenXrInput.cpp:436-448)
+  :92-94 writer fragments .................... confirmed; OK
+  :98-99 "fresh" ............................. confirmed; OK
+  :107-116 §4 haptics ........................ confirmed; OK
+  :122 VrCommon.h:16-27 ...................... confirmed (cvars are :15-25); OK
+  :123-125 eleven cvars ...................... confirmed; OK
+00_CAPABILITIES.md
+  :3, :10-12 ................................. confirmed; OK
+  :18-27 globals in one file ................. confirmed; OK (VrInputDefault.cpp:147-195)
+  :35-38 no OpenXR input ..................... confirmed; OK
+  :41-43, :231, :570-571 stub ................ confirmed (:571 cites :64); OK
+  :50 Quest row .............................. confirmed; OK
+  :52-57 PC operative ........................ confirmed; OK
+  :59-65 team must confirm ................... confirmed; OK; added :440-444 -> :441-444 (F26)
+  :106-108 ................................... confirmed (same ranges as baseline :41-43); OK
+  :126-130 ................................... confirmed (also already lists :5219); OK via F25 wording
+  :136-141 units ............................. confirmed (PC citations); OK
+  :156 vr_enable_haptics ..................... confirmed; OK
+  :175-177 ................................... confirmed; OK
+  :216-241 §1.6 .............................. confirmed; OK
+  :243-273 §1.6a ............................. confirmed; OK; extended (F27)
+  :275-297, :288 NullPuff .................... confirmed; OK
+  :301 VrCommon.h:16-27 ...................... confirmed; OK
+  :506-508 view caveat ....................... confirmed; OK (settled by §9)
+  :599-601 0.50 m PC cite .................... confirmed; OK (VrInputDefault.cpp:123-128, :136)
+  :604-608 OpenVR-only latch ................. confirmed; OK, WRONG for Quest as the row says
+  :609-612 positions untouched ............... confirmed; OK (angles replaced, :163-176)
+01_MELEE.md
+  :16-18, :21 actor.h lines .................. confirmed but INCOMPLETE: :19 and :20 also off by one;
+                                               row widened to :16-21 (F28)
+  :34 haptics paragraph ...................... confirmed (gated on vr_enable_haptics); OK
+  :42 VR_GetMove PC file ..................... confirmed; OK (QzDoom_OpenXR.cpp:218-220)
+  :67 USE_OPENXR not defined ................. confirmed; OK (Android_src.mk:15)
+  :93 HmdPosition PC setter .................. confirmed; OK (QzDoom_OpenXR.cpp:197-208, one frame late)
+  :139 physical lean ......................... confirmed; OK; noted "only OpenVR writes" (F29)
+  :142, :148 busy channel .................... confirmed; OK (OpenXrInput.cpp:515-516)
+  :150-151 quake notes ....................... confirmed; OK
+99_OVERLOOKED.md §1a
+  :116-120 OpenVR path ....................... confirmed; OK
+  :124-129 NullPuff / no world effect ........ confirmed; OK
+  :131-132 pick by need ...................... confirmed; OK
+Other October reports
+  02_VEHICLES.md:57-67 ....................... confirmed (text at :58-67); OK
+  03_MECHS.md:44-47, 07:170-175, 08:447 ...... confirmed (08:447 says "driven only by gl_openvr.cpp");
+                                               OK
+  03_MECHS.md:230-232, 07:434-438 ............ confirmed; OK; the same claim also at 03:69-71,
+                                               :667-668, 07:822-823, :902-904, added (F30)
+  07:439, 07:822 (writer did not open), 08:155, 09:709, 10:754, 04:328-329, :422, :475 VR_HapticEvent
+    stub ..................................... all confirmed. 07:822 says "VR_HapticEvent is an empty
+                                               stub (qzdoom_common.cpp:65-67) and QzDoom_Vibrate has
+                                               no in-tree definition, so the OpenXR haptic path is
+                                               unproven here": the row is right; :822-823 added to the
+                                               QzDoom_Vibrate row too. 04:328 and :421 say "on this PC
+                                               build", true for PC; the WALL conclusion is wrong for Quest.
+  08:450 W6 and 08:485 (writer did not open) . confirmed: :484-485 "The writers are not in this repo
+                                               (W6). This has to be answered by instrumenting
+                                               on-device". Correction OK (VrInputDefault.cpp:147-195;
+                                               QzDoom_OpenXR.cpp:197-208).
+  08:449 W5 (new row) ........................ grip "never reaches cmd.buttons": wrong for Quest (F31)
+  04:105-106 ThrustAngleOffset ............... confirmed; correction OK (hw_openxrdevice.cpp:653-664
+                                               #if 0; VrInputDefault.cpp:197-201, :254); 09:176 and
+                                               09:721 W4 right for PC only (F32)
+  Search sentence ............................ widened to all reports (F33)
+
+---------------------------------------------------------------------
+6. CORRECTIONS FOR OTHER REPORTS (not edited)
+---------------------------------------------------------------------
+- 24_CVARS.md §10, row vr_kill_momentum (:775). Wrong: "No Quest reader; PC only (ovr:2470)". Right: no
+  live reader on either build; its only use is inside #if 0 (gl_openvr.cpp:2469-2482).
+- 23_SAVEGAMES.md §9.2 (:819-820). Wrong: "so poses freeze while the player is in a menu". Right: the
+  tracked block is skipped (hw_openxrdevice.cpp:568) but the base SetUp writes the body-centred fallback
+  every frame (hw_vrmodes.cpp:441-444); only AttackRoll/OffhandRoll keep their last values; HmdPosition
+  keeps tracking (hw_vrmodes.cpp:445; QuestZDoom:Projects/Android/jni/QzDoom/TBXR_Common.cpp:1998).
+- 30_GAME_FLOW.md, open-items table (:2065) and conflicts table (:2084), as of 01:01. Wrong: "hand
+  fields freeze (hw_openxrdevice.cpp:568)". Right: hand fields hold the fallback (hw_vrmodes.cpp:
+  441-444). Its §19 text (:1895-1899) was already corrected and agrees.
+
+---------------------------------------------------------------------
+7. CODE EXAMPLES
+---------------------------------------------------------------------
+Every name used in the four examples exists at the tag: OverrideAttackPosDir, PlayInVR, AttackPos,
+AttackAngle, AttackPitch, AttackDir (actor.zs:268-277, :858), WeaponState (player.zs:3073),
+WF_TWOHANDSTABILIZED (constants.zs:1242), LAF_NOINTERACT, LAF_ISOFFHAND (constants.zs:946 area),
+LineAttack signature (actor.zs:804), resetDoomYaw (player.zs:3060), DoEffect (inventory.zs:982).
+RSHapticPuff and RSPulse use the signature correctly. OK.
+
+---------------------------------------------------------------------
+8. VERDICT
+---------------------------------------------------------------------
+Fit to publish after the fixes above. The hand, head and haptic material was right in substance;
+the changes add the world-versus-relative statement, the AttackDir pitch convention, HmdPosition
+under menus, the quake-axis limits, the bonuscount decay, and fix three bad citations and one wrong
+correction row.
