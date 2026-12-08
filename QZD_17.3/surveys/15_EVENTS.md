@@ -448,6 +448,13 @@ keep state from a load-time event in a per-map handler without checking `e.IsReo
   (`events.cpp:266-272`).
 - Static and per-map lists are sorted separately. A per-map handler cannot run before a static handler in
   an S→L event, whatever its `Order` (`events.cpp:686-689`).
+- A stock Quest install already has one handler in the per-map list before your mod loads: the bundled
+  laser sight registers `m8f_ls_EventHandler`, an `EventHandler` with the default `Order` 0 and a
+  `WorldTick` that runs every tic (`QuestZDoom:assets/mods/laser-sight-0.5.5-vr.pk3:mapinfo.txt:3`;
+  `QuestZDoom:assets/mods/laser-sight-0.5.5-vr.pk3:zscript/m8f_ls_event_handler.zs:16`, `:40`). Give your
+  handler an explicit `Order` if it must run before or after it. (`QuestZDoom:` is the Quest wrapper repo
+  at tag `qzd17.3`, whose stock command line loads this mod, `QuestZDoom:assets/commandline.txt:1`.)
+  (Added 2026-12-08; see 29_LUMPS §9.4.)
 
 ```
 class RSHud : EventHandler
@@ -650,9 +657,13 @@ class RSCounter : EventHandler
 ```
 
 **Gotchas.**
-- `WorldThingSpawned` is one tic late for anything spawned outside the thinker loop (for example from
-  `WorldTick` or `NetworkProcess`), and same-tic for anything spawned by a thinker (§4.3 step f). Do
-  setup that must exist at once in the spawning code, not in the hook.
+- `WorldThingSpawned` fires in the same tic for a spawn from `WorldTick` or `NetworkProcess`: such a
+  spawn is linked into a fresh list before `RunThinkers` starts, and the fresh pass gives it
+  `PostBeginPlay`, `WorldThingSpawned` and its first `Tick` in that tic, after all older thinkers
+  (`p_tick.cpp:166-173`, `g_levellocals.h:431`, `dthinker.cpp:152-160`). Only spawns after `RunThinkers`,
+  or while paused, wait a tic. Spawns by a thinker are same-tic too (§4.3 step f). Do setup that must
+  exist at once in the spawning code, not in the hook. (Corrected 2026-12-08; see 13_ACTORS, Conflicts
+  row 6.)
 - It fires for every actor: puffs, blood, missiles, items. With an empty body it is free (fact 6). With a
   body, filter first.
 - On save load and hub re-entry, the map's things are spawned (`maploader.cpp:3204`) and then wiped by the
