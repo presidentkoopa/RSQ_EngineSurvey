@@ -1,0 +1,243 @@
+18_SOUND_MUSIC.md - independent citation check
+Date: 2026-12-08
+Engine: /home/claude/engines/qzd, tag qzd17.3 (read-only). Nothing was run on a device.
+Report: QZD_17.3/surveys/18_SOUND_MUSIC.md
+
+CITATION COUNT
+  771 path:line citations extracted by script before any edit
+  (765 into the engine tree, 6 into other reports' .md files; the .md ones were not sampled).
+  798 after the checker's edits (27 new citations added by the checker, all opened).
+  Short forms (":601", "s_sound.cpp:545") were resolved from the sentence or table they sit in.
+
+SAMPLE A - 20 random, seed 18
+  python3: random.seed(18); random.sample(range(765), 20)   (index into the 765 engine citations in
+  report order)
+  A1  report L195  vmthunks_actors.cpp:253-282          OK   A_StartSoundIfNotSame native and thunk
+  A2  report L197  vmthunks_actors.cpp:165-182          OK   A_SoundPitch thunk
+  A3  report L240  s_doomsound.cpp:480                  OK   SECF_SILENT test in VerifyActorSound
+  A4  report L242  doombase.zs:442-443                  OK   Music, musicorder readonly
+  A5  report L247  sounddata.zs:15                      OK   GetSequenceName
+  A6  report L248  sounddata.zs:16                      OK   AddChoice
+  A7  report L283  s_sound.cpp:580                      OK   CHANF_NOPAUSE to SNDF_NOPAUSE
+  A8  report L287  s_sound.cpp:545                      OK   CHANF_OVERLAP skips the stop
+  A9  report L296  base.zs:16-23                        OK   old CHAN_ flag names
+  A10 report L326  actor.zs:337-338                     OK   BounceSound, WallBounceSound properties
+  A11 report L337  thingdef_data.cpp:189                OK   FULLVOLACTIVE
+  A12 report L354  g_mapinfo.cpp:1470-1477              OK   textmusic
+  A13 report L537  s_advsound.cpp:739-760               OK   continuous / random / periodic, seconds * TICRATE
+  A14 report L589  s_doomsound.cpp:478-498              OK   VerifyActorSound
+  A15 report L653  s_sound.cpp:1157                     OK   channel 0 = any, INVALID_SOUND = any, OrgID compare
+  A16 report L673  s_sound.cpp:958-972                  OK   StopAllChannels (body ends 970)
+  A17 report L691  inventory.zs:1239-1247               OK   CHAN_ITEM on the toucher
+  A18 report L975  music.cpp:773-786                    OK   MidiDevices, ModPlayers, MusicVolumes lookups
+  A19 report L1061 Android_src.mk:17-18                 OK   OPNMIDI / ADLMIDI flags
+  A20 report L1156 oalsound.cpp:1713-1742               OK   UpdateSoundParams3D
+  Result A: 20 OK / 0 OFF / 0 WRONG / 0 MISSING
+
+SAMPLE B - 20 random from oalsound.cpp, s_doomsound.cpp, s_advsound.cpp, s_sndseq.cpp only, seed 1818
+  python3: random.seed(1818); random.sample(<indexes of the 247 citations the script resolved to those
+  four files, minus sample A>, 20)
+  B1  report L108  s_advsound.cpp:887-896               OK   case SI_Singular
+  B2  report L119  s_advsound.cpp:771-783               OK   case SI_Map (short form sits in the s_advsound table)
+  B3  report L135  s_advsound.cpp:419                   OK   CheckNumForFullName(lumpname, true, ns_sounds)
+  B4  report L202  s_doomsound.cpp:633-638              OK   A_PlaySound body
+  B5  report L235  s_sndseq.cpp:916                     OK   _Sector StartSoundSequenceID
+  B6  report L311  oalsound.cpp:1446                    OK   GetRolloff(rolloff, dist * distscale)
+  B7  report L394  oalsound.cpp:55-58                   OK   snd_channels 128, floor 64
+  B8  report L419  oalsound.cpp:1140-1157               OK   format pick and "Unsupported audio format" reject
+  B9  report L594  s_doomsound.cpp:611-620              OK   CHANF_LOCAL branch
+  B10 report L692  s_advsound.cpp:1751                  OK   ambient thing on CHAN_BODY
+  B11 report L716  s_doomsound.cpp:1052-1068            OK   SOURCE_Actor position
+  B12 report L720  s_doomsound.cpp:1096-1108            OK   SOURCE_Polyobj position
+  B13 report L737  oalsound.cpp:1419-1452               OK   manual rolloff block
+  B14 report L835  s_sndseq.cpp:761-764                 OK   SS_STRING_END
+  B15 report L948  oalsound.cpp:1791                    OK   underwater test
+  B16 report L948  oalsound.cpp:1821-1828               OFF  by one line: cited range starts on a blank line and
+                                                             cuts the loop's closing brace; the loop is 1822-1829.
+                                                             The proving line (1827) was inside the cited range.
+  B17 report L965  s_doomsound.cpp:165-174              OK   MusicAliases lookup
+  B18 report L1164 oalsound.cpp:735-743                 OK   Sources.Resize(min(numChannels, numSources))
+  B19 report L1174 s_doomsound.cpp:1012-1117            OK   CalcPosVel, whole function
+  B20 report L1199 oalsound.cpp:735-743                 OK   same lines as B18
+  Result B: 19 OK / 1 OFF / 0 WRONG / 0 MISSING
+
+EXTRA SWEEP (not part of the two samples)
+  Because the writer reported a systematic line shift, every citation into the four named files and into
+  s_sound.cpp (about 370) was listed next to the first and last cited source line and read against its
+  sentence. The whole SNDINFO command table (section 2.1) and the SNDSEQ keyword table (section 9) were
+  matched row by row against the parser's case labels. One more off-by-one was found:
+  report L849  s_sndseq.cpp:766-777   range ends on a blank line; the three cases are 766-776.
+  No other shifted citation was found in those five files.
+
+FIXES TO CITATIONS (before -> after)
+  F1  L948  `:1821-1828` -> `:1822-1829`
+  F2  L849  `:766-777` -> `:766-776`
+
+CHALLENGED CLAIMS (code read by the checker)
+  (a) VR listener = console player's camera actor origin and yaw only.            HOLDS
+      d_net.cpp:2039 and d_main.cpp:1306 pass players[consoleplayer].camera; s_doomsound.cpp:778 copies
+      Angles.Yaw, :785 copies SoundPos() (actor.h:1482-1487 = X, Z, Y of the origin), :784 zero velocity.
+      oalsound.cpp:1754-1763 builds forward = (cos, 0, -sin) and up = (0, 1, 0). No VR or HMD symbol in
+      src/sound or src/common/audio (grep). S_SetListener is the only writer of the listener; alListener*
+      is only called in UpdateListener.
+  (b) CHAN_WEAPON rewritten to slot 5 for calls from the offhand weapon layer.    HOLDS on Quest, with two
+      limits now written into section 6.
+      vmthunks_actors.cpp:143-150, 171-178, 190-197, 214-222, 239-246, 271-278; CHAN_OFFWEAPON = 5
+      (s_soundinternal.h:156, base.zs:42); p_mobj.cpp:7528 for missile spawn sounds.
+      Limit 1: the state info reaches the native only for a call on implicit self from an action function;
+      `someactor.A_StartSound(...)` or a non-action helper passes null (codegen.cpp:10133-10143,
+      vm.h:772), so no rewrite.
+      Limit 2: only the layer with id exactly PSP_OFFHANDWEAPON (p_pspr.h:58).
+      Observation kept out of the report: A_SoundPitch, A_SoundVolume and A_StartSoundIfNotSame are
+      registered with a direct native pointer. The Quest makefile does not define HAVE_VM_JIT, so on Quest
+      the thunk body always runs. On a desktop JIT build of this source the direct call path may skip the
+      rewrite for those three. Not checked further; not relevant to a stock Quest install.
+  (c) The mobile build mixes every sound effect to mono at load.                   PARTLY WRONG - verdict
+      changed.
+      True for every file that goes through LoadSound (oalsound.cpp:1107-1108, 1135-1143, 1175-1205;
+      -D__MOBILE__ at Android_src.mk:9). DMX and raw lumps are mono by construction (s_sound.cpp:760, 767).
+      But a lump that starts with "Creative Voice File" goes to LoadSoundVoc (s_sound.cpp:753-756), which
+      reads the channel count from a type 9 block (i_sound.cpp:426-440) and calls LoadSoundRaw (:490);
+      LoadSoundRaw makes AL_FORMAT_STEREO8/16 for two channels and has no mobile downmix
+      (oalsound.cpp:1050-1060). So "WALL" was too strong. Changed to: WALL for decoder files, HACK (not
+      run) through a stereo PCM VOC, and added as "Not settled" 10.
+  (d) CheckSoundPlaying does not exist at this tag.                                HOLDS
+      grep -rn CheckSoundPlaying src wadsrc: no hit. IsActorPlayingSound is at actor.zs:1209.
+  (e) No music crossfade because there is a single music handle.                   HOLDS
+      One global mus_playing (music.cpp:71); S_ChangeMusic calls S_StopMusic(true) at :753 before opening;
+      S_StopMusic closes the handle (:889-905). The only other stream creator, S_CreateCustomStream
+      (music.cpp:174), has one caller, the movie player (movieplayer.cpp:105). Sentence added to 11.4.
+  (f) Default $limit is two copies within 256 units.                               HOLDS
+      AddSoundLump / FindSoundTentative default nearlimit = 2 (s_soundinternal.h:400-401), stored at
+      s_sound.cpp:1556; LimitRange = 256*256 (s_soundinternal.h:88); test at s_sound.cpp:826-855; redefinition
+      restores 2 / 256 (s_advsound.cpp:457-460). Added gotcha: $random resets the header's limit to -1
+      (s_sound.cpp:1708, s_advsound.cpp:1029), so $limit must come after $random.
+  (g) go/no-go 8 and walls: an unsourced sound cannot be stopped one by one.       MOSTLY HOLDS - one side
+      door found.
+      No ZScript export reaches SoundEngine::StopSound(int channel, ...) (s_sound.cpp:887-900). But the
+      line special SendToCommunicator (174) calls S_StopSound(CHAN_VOICE) (p_lnspec.cpp:3257) when the
+      activator is a local-view player holding a Communicator (p_lnspec.cpp:3245, 3255), and
+      Level.ExecuteSpecial is callable from ZScript (doombase.zs:489). Slot CHAN_VOICE only, with side
+      effects. Written into 5.4, the walls row and "Not settled" 11 as HACK, not run.
+  (h) go/no-go 22: SetMusicVolume from ZScript is not saved.                       HOLDS, and it is also reset
+      to 1 on every level change (g_level.cpp:781, 1873; p_setup.cpp:432). Sentence added to 11.2.
+  (i) go/no-go 13: doppler off.                                                   HOLDS (oalsound.cpp:1301, 1467;
+      s_doomsound.cpp:784).
+  (j) walls: System.PlayMusic not callable.                                        HOLDS (native at
+      vmnatives.cpp:1245; no declaration in wadsrc/static/zscript).
+  Also settled: "Not settled" 9. MatchString returns -1 on no match (sc_man.cpp:889-906); the report's
+  reading (arguments are then parsed as a name-lump mapping) is right. Row rewritten as settled.
+
+CONTENT FIXES (before -> after, one line each)
+  C1  go/no-go 31: "WALL on Quest: every decoded effect is mixed to mono at load"
+      -> "WALL for every file that goes through the decoder ... HACK, not run: a stereo Creative VOC file
+      skips that code"
+  C2  go/no-go 8: added "(one side door for slot CHAN_VOICE, HACK, not run)"
+  C3  section 1 fact 6: added "Creative VOC files do not pass through LoadSound either (7.4)."
+  C4  section 4.1: added "Write $limit after the $random line ..." with s_sound.cpp:1708, s_advsound.cpp:1029
+  C5  section 5.4: added the SendToCommunicator bullet
+  C6  section 6: added two bullets (action-function-only state info; exact layer id)
+  C7  section 7.4: "If you need stereo, it has to be the music track." -> "... the safe choice is the music
+      track." plus a new paragraph on stereo Creative VOC
+  C8  section 11.2: added "A level change also resets it to 1 ..."
+  C9  section 11.4: added the movie player as the only custom-stream caller
+  C10 section 12 example: parameter `line` renamed `voice` (precaution: `Line` is a ZScript type name;
+      nothing here was compiled)
+  C11 walls, "Stopping one unsourced or point sound": added the SendToCommunicator exception
+  C12 walls, "Stereo sound effects on Quest": limited to decoder files; VOC noted
+  C13 "Not settled" 9 rewritten as settled; rows 10 (stereo VOC on device) and 11 (SendToCommunicator on
+      device) added
+
+EXAMPLE CHECK
+  Every API name in the code blocks was grepped in wadsrc/static/zscript or read in its parser:
+  A_StartSound, A_StopSound, A_SoundPitch (actor.zs:1199, 1204, 1202); CHAN_6, CHAN_7, CHAN_BODY,
+  CHAN_VOICE, CHAN_WEAPON, CHANF_LOOPING, CHANF_OVERLAP, CHANF_DEFAULT, ATTN_NORM, ATTN_NONE (base.zs);
+  Sector.StartSoundSequence(int, Name, int), StopSoundSequence(int), SetEnvironment(String)
+  (mapdata.zs:599, 601, 595); CurSector; S_ChangeMusic, S_GetLength, MarkSound (doombase.zs:139-141);
+  musplaying.name (base.zs:230, 263-269); EventHandler.WorldTick (events.zs:177, 222);
+  Actor.MarkPrecacheSounds; DoomPlayer; Player.SoundClass. All exist.
+  `who.A_StartSound(...)` on another actor is a pattern the stock scripts use (inventory.zs:1247).
+  SNDINFO example: every command has a case in s_advsound.cpp:678-1139; $limit and $pitchset come after
+  $random, which is the order that works. $playersound / $playersounddup / $playeralias argument order
+  matches the parser comments.
+  SNDSEQ example: playrepeat, volume, attenuation static, stopsound, end are all in SSStrings
+  (s_sndseq.cpp:230-254); CHAN_WEAPON = CHAN_FLOOR (s_sndseq.h:13).
+  REVERBS example: format matches S_ReadReverbDef (s_environment.cpp:530-630); Environment 10 is Hangar
+  (:462-468); DecayTime 6.5 and Reverb 200 are inside the clamp ranges (:50, :58).
+  One precaution edit (C10). No example used a name that does not exist.
+
+TOTALS
+  Citations: 771 found, 40 sampled: 39 OK, 1 OFF, 0 WRONG, 0 MISSING. 1 more OFF found in the extra sweep.
+  Both fixed.
+  Verdicts changed: go/no-go 31 and its walls row (WALL -> WALL for decoder files + HACK by code reading
+  for stereo VOC); go/no-go 8 and its walls row (side door added, verdict otherwise kept).
+
+========================================================================================================
+SECOND PASS (QUEST AUDIO)
+Date: 2026-12-08. Trees: engine /home/claude/engines/qzd; wrapper /home/claude/engines/qzd_wrapper
+(prefix QuestZDoom:); ZMusic /home/claude/engines/zmusic (prefix ZMusic:). Nothing was run.
+
+1. EARLIER FIXES STILL IN THE FILE: yes, all of them (F1, F2, C1-C13 of the first pass were found by grep
+   in the amended file: stereo VOC paragraph and rows, SendToCommunicator bullet and rows, section 6
+   bullets, $limit-after-$random note, level-change volume reset, movie-player sentence, `voice`
+   parameter, "Not settled" 9-11).
+
+2. QuestZDoom: AND ZMusic: CITATIONS
+   Every prefixed citation and every shorthand one in the amended parts was opened (about 75 line
+   references on 37 report lines: header, section 3, 7.3-7.6, 11.1, 11.5, "Not settled" 1, 3, 10, 12).
+   OK: all but two.
+   OFF  section 7.3  openal/Alc/ALu.c:174-177   those lines are in CalcNonAttnSourceParams (the routine for
+        non-mono buffers). The mixer choice for a positioned mono source is ALu.c:677-680 and the pan
+        lookup is :754-755.  Fixed: `ALu.c:174-177` -> `ALu.c:677-680`, `:754-755`.
+   OFF  section 11.5 ZMusic:source/midisources/midisource.cpp:427-463   the MUS test starts at 425.
+        Fixed: `:427-463` -> `:425-463`.
+   WRONG / MISSING: none.
+
+3. CHALLENGED CLAIMS
+   - EFX with EAX reverb: HOLDS. ALC_EXT_EFX in the device list (ALc.c:346-349); alcReverb.c compiled
+     (openal/Android.mk:32); AL_EFFECT_EAXREVERB accepted (alEffect.c:1202); low-pass filter
+     (alFilter.c:158). The engine asks for EAX reverb first (oalsound.cpp:812).
+   - No ALC_SOFT_HRTF, so snd_hrtf does nothing; WALL in row 33: HOLDS. Every use of "hrtf" in the OpenAL
+     tree was listed. The only switch is GetConfigValueBool(NULL, "hrtf", AL_FALSE) at ALc.c:1251-1252;
+     the mixer picks the HRTF path only when device->Hrtf is set (ALu.c:174, 677). No environment variable
+     turns it on (getenv list: HOME, ALSOFT_CONF, ALSOFT_DRIVERS, ALSOFT_LOGLEVEL, ALSOFT_LOGFILE,
+     ALSOFT_TRAP_*, ALSOFT_DEFAULT_REVERB, two __ALSOFT_ ones). Config files: /etc/openal/alsoft.conf,
+     $HOME/.alsoftrc, $ALSOFT_CONF (alcConfig.c:230-249). The launcher sets only OPENXR_HMD
+     (GLES3JNIActivity.java:64). No HRTF path is on by default.
+   - No source radius: HOLDS (AL_EXT_SOURCE_RADIUS is not in alExtList, ALc.c:376-381).
+   - Backend OpenSL ES at 44100 Hz stereo 16-bit: HOLDS (config.h:10; ALc.c:76; opensl.c:279-281).
+   - 256-source limit: HOLDS (ALc.c:2481, 2615-2616, 2626-2627; context request handled at 1170-1176;
+     engine takes min(snd_channels, 256), oalsound.cpp:735-743).
+   - A stereo buffer is never positioned: HOLDS (alSource.c:591-594; ALu.c:64-70).
+   - All seven MIDI synths compiled in, default resolves to FluidSynth with the shipped soundfont: HOLDS
+     (zmusic_internal.h:19-26, no ZMUSIC_LITE at Android_zmusic.mk:10; device sources :34-41; libraries
+     :66; music_midi.cpp:233; i_soundfont.cpp:441; GLES3JNIActivity.java:295; fluidsynth-lite builds the
+     static module `fluidsynth-static`, fluidsynth-lite/src/Android.mk:5).
+   - MP3, modules, console formats compiled in: HOLDS (Android_zmusic.mk:10, 49, 50, 54, 60;
+     libmpg123/Android.mk:19; Android_gme.mk:26-55; zmusic.cpp:254-281).
+   - Loop tags only from Ogg and FLAC: HOLDS (music_libsndfile.cpp:385-394).
+
+4. "NOT SETTLED" 1 (OGG Vorbis, FLAC, WAV on Quest): settled as far as the build files go.
+   libsndfile-android/jni/Android.mk: -DHAVE_EXTERNAL_LIBS (:8), module sndfile (:12), libogg and libvorbis
+   sources (:14-20), flac.c and wav.c (:25-26), ogg.c and ogg_vorbis.c (:39), static library flac (:44).
+   config.h: HAVE_EXTERNAL_LIBS 1 (:44), version 1.0.25 (:213). android_external_flac/libFLAC/Android.mk:
+   module flac (:5) with stream_decoder.c (:21). jni/Android.mk includes both (:8-9). No Opus or MPEG
+   source in the libsndfile list. libsndfile's .c files are not checked out, so what the switch gates
+   inside them was not read.
+   Report changes: header paragraph on the two libraries; row 36 "Not settled" -> "EXISTS by the build
+   files ... .c files not read, nothing played"; section 3 last sentence; section 11.1 last sentence;
+   section 11.5 table row and the two "For a mod" bullets; "Not settled" 1 rewritten.
+
+5. "NOT SETTLED" 4 (room-scale movement and the listener): settled from source, yes horizontally.
+   hw_openxrdevice.cpp:665-687: each frame SetUp sets the pawn's velocity to the head's side/forward
+   movement times vr_vunits_per_meter, calls P_XYMovement, restores Z and the old velocity. Values come
+   from VR_GetMove (QzDoom_OpenXR.cpp:214-217), set at VrInputDefault.cpp:212-215 from
+   positionDeltaThisFrame (QzDoom_OpenXR.cpp:201-203). The listener copies the pawn's position
+   (s_doomsound.cpp:785). Report 22's statement is right. Netgame limit: P_UnPredictPlayer at
+   d_net.cpp:2017 restores the pawn; P_PredictPlayer does nothing outside a netgame (p_user.cpp:1486-1496).
+   Report changes: section 8 table row rewritten; "Not settled" 4 rewritten as settled.
+
+TOTALS, SECOND PASS
+  About 75 line references checked: 2 OFF (fixed), 0 WRONG, 0 MISSING.
+  Verdict changes: row 36 (Not settled -> EXISTS by the build files); "Not settled" 1 and 4 settled.
+  Rows 18, 33, 34, 35 hold.

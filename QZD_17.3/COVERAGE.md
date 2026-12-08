@@ -39,7 +39,7 @@ fully covered.
 | 3 | Events: every hook, netevents, ordering | **covered** | `15_EVENTS` (all 40 handler virtuals with call sites, registration, ordering, net events, Quest controller key events). Checked: `verification/15_corrections.log`. | Nine questions need a device; they are in its "Not settled" section. | done |
 | 4 | Rendering a mod can drive | **partly** | Models, skins, translations, render styles, materials, material and post-process shaders, lights on models, canvas and camera textures: `12_MODEL_LOOKS` §2-§12. Render-to-texture: `99_OVERLOOKED` §8. `00_CAPABILITIES` §6 is about ten lines. | Everything that is not a model: sprites and their flags, GLDEFS lights and glow on walls and flats, brightmaps on world textures, skyboxes, portals as a visual tool, fog, sector colours, TEXTURES and ANIMDEFS as a whole. Skyboxes appear in no report. | `16_RENDERING_WORLD` |
 | 5 | Particles and visual effects | **partly** | `12_MODEL_LOOKS` §13 (particles, VisualThinker) and §14 (decals on models). `10_TIME` uses VisualThinker. | Full `FSpawnParticleParams` surface, VisualThinker limits, DECALDEF and wall decals, trails, quake and flash effects. | `17_PARTICLES_FX` |
-| 6 | Sound and music | **missing** | `A_StartSound` is called in examples (`01`, `02`, `08`, `10`). SNDINFO appears in no report. | SNDINFO, sound properties on actors, `A_StartSound` flags and channels, attenuation, ambient sounds, SNDSEQ, reverbs, music control, what ZMusic plays. | `18_SOUND_MUSIC` |
+| 6 | Sound and music | **covered** | `18_SOUND_MUSIC` (SNDINFO, SNDSEQ, reverbs, every script sound function, channels and flags, the listener in VR, music, and what the Quest OpenAL and ZMusic builds contain). Checked: `verification/18_corrections.log`. | Listening checks on a device: see its "Not settled" section. Two HACK entries are code reading only. | done |
 | 7 | HUD and UI | **partly** | Psprite layers, hand-attached HUD models and layer ownership: `11_HUD_MODELS`, `00_CAPABILITIES` §2, `99_OVERLOOKED` §1-§2. | SBARINFO, ZScript status bars, `Screen` drawing, fonts, MENUDEF, ZScript menus, option menus in VR. `Screen.Draw` and SBARINFO appear in no report. | `19_HUD_UI` |
 | 8 | Maps and level features | **missing** | Slopes, 3D floors and polyobjects are mentioned as obstacles in `05`, `07`, `09`. | UDMF, line and sector specials, ACS and its bridge to ZScript, 3D floors, slopes, polyobjects, portals, MAPINFO, TERRAIN, level post-processing. ACS and TERRAIN appear in no report. | `20_MAPS_LEVELS` |
 | 9 | Input | **partly** | Buttons in the ticcmd and per-hand buttons: `00_CAPABILITIES` §1, `02_VEHICLES` §3. Free input bits: `99_OVERLOOKED` §3-§4. | KEYCONF, aliases, custom buttons, `InputProcess`, how VR controller buttons map to binds. KEYCONF appears once, in the melee deep dive. | `21_INPUT` |
@@ -54,7 +54,7 @@ fully covered.
 | 18 | Game flow: intermissions, cutscenes, services, bots | **missing** | None. | `screenjob.zs`, intermission scripts, the `Service` class for mod-to-mod calls, level changes, bots. | `30_GAME_FLOW` |
 | 19 | Model looks | **covered** | `12_MODEL_LOOKS` (30 capabilities, §0-§19). Its five device checks in §19 are still open. | Nothing in the source reading. The citation check (step 3) has not been run on it yet. | none |
 
-**Count:** 4 covered, 10 partly, 5 missing.
+**Count:** 5 covered, 10 partly, 4 missing.
 
 ---
 
