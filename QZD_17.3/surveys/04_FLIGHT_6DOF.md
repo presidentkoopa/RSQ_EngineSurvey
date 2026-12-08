@@ -1,7 +1,8 @@
 # 04 — Flight and 6DOF movement
 
-**Engine:** `qzd17.3`, `github.com/emawind84/gzdoom` (QuestZDoom PC edition). Read-only.
-All citations are repo-relative at that tag.
+**Engine:** `qzd17.3`, `github.com/emawind84/gzdoom` (QuestZDoom engine). Read-only.
+Unprefixed citations are repo-relative at that tag; `QuestZDoom:` marks the Quest wrapper repo
+`github.com/emawind84/QuestZDoom` at tag `qzd17.3` (corrected 2026-12-08; see 27_VR_LAYER §2).
 **Scope rule obeyed:** sprite layer only (weapon / psprite / inventory / EventHandler ZScript).
 No map changes, no PlayerPawn class replacement. Where a design needs a `PlayerPawn`
 override I say so and label it a WALL *under this rule*, not an engine wall.
@@ -42,9 +43,9 @@ is the single biggest finding in this report.
 |---|---|
 | `bFLY` = `MF2_FLY`, `bNOGRAVITY` = `MF_NOGRAVITY`, `bFLOAT` = `MF_FLOAT` | `src/scripting/thingdef_data.cpp:88,127,130` |
 | Engine fly toggle from the up/down axis | `player.zs:1564-1595` (`CheckMoveUpDown`) |
-| `Vel.Z = Speed * cmd.upmove / 128.`, `upmove` clamped to `±0x300` | `player.zs:1578-1581` |
+| `Vel.Z = Speed * cmd.upmove / 128.`, `upmove` clamped to `±0x300` | `player.zs:1580-1583` |
 | Entering fly sets **both** flags | `player.zs:1584-1587` (`bFly = true; bNoGravity = true;`) |
-| `upmove == -32768` (the Land command) clears `bNoGravity` only | `player.zs:1568-1573` |
+| `upmove == -32768` (the Land command) clears `bNoGravity` only | `player.zs:1570-1575` |
 | Flight drag: `Vel.Z *= FRICTION_FLY` each tic while `NOGRAVITY` and >2 units off the floor | `src/playsim/p_mobj.cpp:2631-2644` |
 | `FRICTION_FLY = 0xeb00/65536 ≈ 0.9180` | `src/doomdef.h:277` |
 | Fly-bob sine wobble, amplitude `FlyBob` / 8 | `p_mobj.cpp:2638`; property at `player.zs:81,133` |
@@ -62,8 +63,10 @@ is the single biggest finding in this report.
 `ON_HAND_STICK_Y`). So a throttle axis in the weapon hand is not something a mod has to
 invent — it is the shipped default binding.
 
-Caveat: `VR_GetMove` returns `*up = 0.0f` unconditionally
-(`src/QzDoom/qzdoom_common.cpp:117`), so the VR locomotion path contributes no up axis of
+Caveat: `VR_GetMove` gives no up value. On PC it returns `*up = 0.0f` unconditionally
+(`src/QzDoom/qzdoom_common.cpp:118`, a PC-only file); on Quest the wrapper's `VR_GetMove` returns a
+global that is only ever zeroed (`QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:215`, `:233`).
+(Corrected 2026-12-08; see 26_PHYSICS, Conflicts C9.) So the VR locomotion path contributes no up axis of
 its own; the vertical axis comes only through the joystick device above.
 
 ### 2.3 Both VR hands, full pose, readable from script — EXISTS
@@ -101,11 +104,14 @@ Angle conventions, from the assignments above:
 ### 2.4 Offhand-relative locomotion — EXISTS
 
 `ThrustAngleOffset` is a per-actor yaw offset added inside `AActor::Thrust`
-(`src/playsim/actor.h:1607-1612`). The VR layer sets it to the offhand controller's yaw minus
-the player yaw when `vr_move_use_offhand` is on (`gl_openvr.cpp:2601-2610`;
-`hw_openxrdevice.cpp:655-663`). That is a shipped "stick steers off the hand you hold it in"
-feature, and because it is a plain `DAngle` on the actor it composes with anything a mod does
-with `Thrust`.
+(`src/playsim/actor.h:1607-1612`). On PC (SteamVR) the VR layer sets it to the offhand
+controller's yaw minus the player yaw when `vr_move_use_offhand` is on (`gl_openvr.cpp:2601-2610`),
+so there it composes with anything a mod does with `Thrust`. **On Quest it is never written:** the
+OpenXR copy of that block is inside `#if 0` (`hw_openxrdevice.cpp:653-664`), and the wrapper instead
+rotates the stick vector itself (`QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:197-201`,
+`:254`). So on Quest `Thrust` has no hidden offset. The "stick steers off the hand you hold it in"
+feature exists on both builds. (Corrected 2026-12-08; see 27_VR_LAYER, Corrections, and 26_PHYSICS,
+Conflicts C6.)
 
 ### 2.5 Where a sprite-layer mod can inject — EXISTS
 
@@ -213,8 +219,8 @@ if (!vr_momentum && !player.keepmomentum && player.onground && friction == ORIG_
 ```
 — `player.zs:1373-1383`. `vr_momentum` defaults to **false**
 (`src/common/rendering/hwrenderer/data/hw_vrmodes.cpp:120`). It is gated on
-`player.onground`, which is `pos.z <= floorz + 2 || bOnMobj || CF_NOCLIP2`
-(`player.zs:1369`), so it does not fire in the air — but it fires hard on the launch tic and
+`player.onground`, which is `pos.z <= floorz + 2 || bOnMobj || bMBFBouncer || CF_NOCLIP2`
+(`player.zs:1369`; corrected 2026-12-08, see 26_PHYSICS, Conflicts C10), so it does not fire in the air — but it fires hard on the launch tic and
 whenever you skim within 2 units of the floor. `player.keepmomentum = true` is the documented
 escape hatch (`d_player.h:414`: *"keep momentum until velocity reach 0, override vr_momentum"*),
 cleared automatically once `|vel.x|` and `|vel.y|` fall under `vr_momentum_threshold`
@@ -325,8 +331,10 @@ single-tic delta, do not try to read the arc.
 **Knobs:** threshold; refractory tics; burst magnitude; whether the burst is along the hand
 normal or along the measured motion.
 **Label:** BUILDABLE. **Cost: M.**
-**Risk:** no haptics to confirm the burst fired — `VR_HapticEvent` is an **empty function
-body** on this PC build (`src/QzDoom/qzdoom_common.cpp:64-66`). Feedback must be audio/visual.
+**Risk:** no direct haptic call to confirm the burst fired. `VR_HapticEvent` is an empty function
+body only on PC (`src/QzDoom/qzdoom_common.cpp:65-67`); on Quest the controllers vibrate through the
+engine's own call sites, and a mod can provoke four of them (HACK; 27_VR_LAYER §8.4). (Corrected
+2026-12-08; see 27_VR_LAYER §8.) Otherwise feedback must be audio/visual.
 
 ### 4.7 Zero-g Descent-style 6DOF
 **Player does:** rolls, inverts, flies down a shaft upside-down.
@@ -382,13 +390,16 @@ Pitch is clamped to `±maxviewpitch` in three independent places
 (`player.zs:1484`, `p_mobj.cpp:3644-3661`, `r_utility.cpp:636`); you cannot pitch past
 vertical, and even if you could, §5.1 means the view would not follow. Roll never enters
 collision: `P_XYMovement` / `P_ZMovement` are axis-aligned and the actor is an upright
-cylinder. "Up" is `+Z` in world space, permanently. **Missing piece:** an orientation
+axis-aligned square box (`p_map.cpp:1418-1420`; corrected 2026-12-08, see 26_PHYSICS, Conflicts C16). "Up" is `+Z` in world space, permanently. **Missing piece:** an orientation
 quaternion on the actor and a collision volume that respects it — a different engine, not a
 patch.
 
 ### 5.3 WALL — room-scale head motion is XY-only and vertically discarded
 The VR layer applies positional tracking by temporarily overwriting the player's velocity and
 calling `P_XYMovement` with zero scroll, then **explicitly restoring Z**:
+
+(The quote is the SteamVR variant. The OpenXR line is `Z() <= floorz + 2`, `hw_openxrdevice.cpp:674`;
+corrected 2026-12-08, see 26_PHYSICS, Conflicts C8.)
 
 ```
 bool wasOnGround = player->mo->Z() <= player->mo->floorz;
@@ -402,8 +413,12 @@ else                                        player->mo->SetZ(oldZ);
 Head height reaches the renderer only as an eye offset
 (`hw_openxrdevice.cpp:221-222`: `eyeOffset[2] += getHmdAdjustedHeightInMapUnit() - ...`) and
 as crouch (`gl_openvr.cpp:2512-2517`, `player->crouchfactor = HmdHeight / defaultViewHeight`).
-So **ducking or standing up never moves your collision volume vertically.** You cannot duck
-under a flying obstacle; you cannot climb by standing. **Missing piece:** a Z component in
+So, with the default `vr_crouch_use_button` true, **ducking or standing up never moves your collision
+volume vertically.** You cannot duck under a flying obstacle; you cannot climb by standing. With
+`vr_crouch_use_button` false the renderer writes `crouchfactor` from head height
+(`hw_openxrdevice.cpp:574-579`) and the pawn's `Height` follows it every tic (`player.zs:150-153`), so
+a duck does shrink the box; its floor never moves in either case. (Corrected 2026-12-08; see
+26_PHYSICS, Conflicts C7.) **Missing piece:** a Z component in
 the positional-movement block.
 
 ### 5.4 WALL (under this survey's rule) — the movement functions are PlayerPawn virtuals
@@ -417,14 +432,15 @@ run, never by changing what they do. Practical cost: you inherit the `vr_momentu
 (§3.1), the `±0x300` upmove clamp, and `GetClassicFlight` behaviour whether you want them or
 not.
 
-### 5.5 WALL — no haptic confirmation
-`VR_HapticEvent` has an empty body on this PC build
-(`src/QzDoom/qzdoom_common.cpp:64-66`), and nothing in `wadsrc/static/zscript` calls
-`VRMode::Vibrate`. Confirms `_BASELINE_FACTS.md` §4. Thrust feedback is sound and sprite
-only.
+### 5.5 WALL — no direct haptic call
+`VR_HapticEvent` has an empty body only on PC (`src/QzDoom/qzdoom_common.cpp:65-67`), and nothing in
+`wadsrc/static/zscript` calls `VRMode::Vibrate`. On Quest the controllers really vibrate, and a mod can
+provoke four engine call sites for thrust feedback (HACK, cost S; 27_VR_LAYER §8.4). The direct call
+stays a WALL. (Corrected 2026-12-08; see 27_VR_LAYER §8 and `_BASELINE_FACTS.md` §4.)
 
 ### 5.6 Not a wall, but say it out loud — what "6DOF" costs here
-The world stays a 2.5D sector world: upright cylinder collision, floor/ceiling bound
+The world stays a 2.5D sector world: upright axis-aligned square-box collision (corrected 2026-12-08;
+see 26_PHYSICS, Conflicts C16), floor/ceiling bound
 (`p_mobj.cpp:2769` sets `Z = floorz` and zeroes `Vel.Z` on contact; `:2796-2812` sets
 `Z = ceilingz - Height` and zeroes upward `Vel.Z`), step-up by `MaxStepHeight`, and a view
 that is always level about the world Z axis. What survives:
@@ -469,15 +485,13 @@ not evidence.
 
 ## 7. Open questions
 
-1. **Which VR backend actually ships?** `ENABLE_OPENVR` defaults to `NO`
-   (`src/CMakeLists.txt:418`), and there is no OpenXR *input* code anywhere in this tree —
-   no `xrGetActionStateFloat`, no `XrActionStateVector2f` hits under `src/` or `libraries/`,
-   and `VR_HapticEvent` is a stub (`qzdoom_common.cpp:64`). `hw_openxrdevice.cpp` is the
-   render half only. **If the OpenXR path is the one in use, I could not find what fills
-   `weaponangles` / `offhandangles` / `hmdorientation`, and therefore could not verify that
-   `AttackPos`/`OffhandPos` are populated at all on that path.** Every §2.3 citation is from
-   `gl_openvr.cpp`. This needs answering before anyone builds §4.4 — ask the owner which
-   backend the shipped build links.
+1. **Which VR backend actually ships?** Settled for Quest (corrected 2026-12-08; see 27_VR_LAYER §2):
+   the Quest build is OpenXR (`mobile/Android_src.mk:15`), and its input code is in the wrapper repo,
+   which fills `weaponangles`, `offhandangles` and the head pose
+   (`QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:147-195`;
+   `QuestZDoom:Projects/Android/jni/QzDoom/TBXR_Common.cpp:1919-1928`), so `AttackPos`/`OffhandPos` are
+   populated there. `VR_HapticEvent` is a stub on PC only. Every §2.3 citation is from
+   `gl_openvr.cpp`, the PC path; the Quest writers are `hw_openxrdevice.cpp:587-609`.
 2. Is `level.aircontrol` writable from ZScript at this tag? It is bypassed while
    `bNoGravity` (`player.zs:1404`) so it only matters for the jetpack-with-gravity model; I
    did not chase the `LevelLocals` field declaration.
