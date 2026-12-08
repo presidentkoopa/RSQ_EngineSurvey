@@ -1,7 +1,9 @@
 # 01 — MELEE / FIGHTING / BLADES
 
-Engine surveyed: tag `qzd17.3` of `github.com/emawind84/gzdoom` (QuestZDoom PC edition).
-All citations are repo-relative at that tag. Base engine is GZDoom **4.14.3** (`src/version.h:44`).
+Engine surveyed: tag `qzd17.3` of `github.com/emawind84/gzdoom` (QuestZDoom engine).
+Unprefixed citations are repo-relative at that tag. `QuestZDoom:` marks the Quest wrapper repo
+`github.com/emawind84/QuestZDoom` at tag `qzd17.3`, which holds the Quest native VR layer. (Corrected
+2026-12-08; see 27_VR_LAYER §2.) Base engine is GZDoom **4.14.3** (`src/version.h:44`).
 
 ---
 
@@ -13,25 +15,27 @@ Independently confirmed here, and consistent with the revised `_BASELINE_FACTS.m
 
 | ZScript field | Declared | Native | Thunk |
 |---|---|---|---|
-| `Actor.AttackPos` (vector3, readonly) | `wadsrc/static/zscript/actors/actor.zs:268` | `src/playsim/actor.h:1655` | `src/scripting/vmthunks_actors.cpp:2187` |
-| `Actor.AttackPitch` (double, readonly) | `actor.zs:269` | `actor.h:1656` | `vmthunks_actors.cpp:2188` |
-| `Actor.AttackRoll` (double, readonly) | `actor.zs:270` | `actor.h:1658` | `vmthunks_actors.cpp:2189` |
-| `Actor.AttackAngle` (double, readonly) | `actor.zs:271` | `actor.h:1657` | `vmthunks_actors.cpp:2190` |
-| `Actor.OverrideAttackPosDir` (bool, readonly) | `actor.zs:276` | `actor.h:1651` | `vmthunks_actors.cpp:2186` |
-| `Actor.AttackDir(actor, angle, pitch)` | `actor.zs:858` | `actor.h:1660` (fn ptr) | `src/playsim/p_actionfunctions.cpp:5694` |
+| `Actor.AttackPos` (vector3, readonly) | `wadsrc/static/zscript/actors/actor.zs:268` | `src/playsim/actor.h:1654` | `src/scripting/vmthunks_actors.cpp:2187` |
+| `Actor.AttackPitch` (double, readonly) | `actor.zs:269` | `actor.h:1655` | `vmthunks_actors.cpp:2188` |
+| `Actor.AttackRoll` (double, readonly) | `actor.zs:270` | `actor.h:1657` | `vmthunks_actors.cpp:2189` |
+| `Actor.AttackAngle` (double, readonly) | `actor.zs:271` | `actor.h:1656` | `vmthunks_actors.cpp:2190` |
+| `Actor.OverrideAttackPosDir` (bool, readonly) | `actor.zs:276` | `actor.h:1652` | `vmthunks_actors.cpp:2186` |
+| `Actor.AttackDir(actor, angle, pitch)` | `actor.zs:858` | `actor.h:1659` (fn ptr) | `src/playsim/p_actionfunctions.cpp:5694` |
 
 `AttackPos` is written **per rendered frame from the dominant controller's tracked pose**, by exactly the
 same code that writes `OffhandPos`, three lines above it:
 
-- OpenVR path: `src/rendering/gl/stereo3d/gl_openvr.cpp:1732-1740` writes `weaponoffset[]`
-  (controller minus HMD, in metres, then yaw-rotated into the Doom frame);
+- Quest: `QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:147-176` writes `weaponoffset[]`
+  and `weaponangles[]` (controller minus HMD, in metres, then yaw-rotated into the Doom frame), and
+  `:183-195` does the identical thing for the off hand. (Corrected 2026-12-08; see 27_VR_LAYER §3.3.)
+- PC (OpenVR): `src/rendering/gl/stereo3d/gl_openvr.cpp:1732-1740` writes `weaponoffset[]`;
   `gl_openvr.cpp:1761-1769` does the identical thing for `offhandoffset[]`.
-- Consumed into the actor fields at `src/common/rendering/hwrenderer/data/hw_openxrdevice.cpp:588-596`
-  (main hand) and `:601-609` (offhand).
+- Consumed into the actor fields at `src/common/rendering/hwrenderer/data/hw_openxrdevice.cpp:587-596`
+  (main hand) and `:600-609` (offhand) on Quest.
 
 **You get two full 6-DOF hand poses: position (absolute world map units) and yaw/pitch/roll (degrees, world frame), for both hands, every tic.** Punch recognition for the weapon hand is the same code as for the offhand with four field names changed. Nothing in this topic is gated on single-hand tracking.
 
-**Haptics: the hardware path is real, but there is no ZScript binding.** `OpenVRMode::Vibrate` is a genuine implementation (`src/rendering/gl/stereo3d/gl_openvr.h:121-124` → `OpenVRHaptics::Vibrate` `gl_openvr.cpp:517-528` → `TriggerHapticPulse` `:546`, gated on `vr_enable_haptics`); only `VR_HapticEvent` is an empty stub on PC (`src/QzDoom/qzdoom_common.cpp:65-67`). Neither is bound to the VM. So the engine's own fire/damage/pickup buzzes fire, and a mod can *provoke* two of them (§3.7) — but **you cannot ask for a punch-landed thump of a chosen intensity and length.** For a boxing report that is a real loss, and it is the highest-value engine addition for this topic precisely because it is a *binding*, not a feature: see W2.
+**Haptics: the hardware path is real, but there is no ZScript binding.** On Quest, `OpenXRDeviceMode::Vibrate` (`src/common/rendering/hwrenderer/data/hw_openxrdevice.cpp:755-758`) drives the controllers through `QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:392-395` and `QuestZDoom:Projects/Android/jni/QzDoom/OpenXrInput.cpp:508-569`, and `VR_HapticEvent` sends a named event to an external haptics service (`QuestZDoom:.../QzDoom_OpenXR.cpp:379-390`); `vr_enable_haptics` has no Quest reader. (Corrected 2026-12-08; see 27_VR_LAYER §8.1.) On PC, `OpenVRMode::Vibrate` is a genuine implementation (`src/rendering/gl/stereo3d/gl_openvr.h:121-124` → `OpenVRHaptics::Vibrate` `gl_openvr.cpp:517-528` → `TriggerHapticPulse` `:546`, gated on `vr_enable_haptics`); only `VR_HapticEvent` is an empty stub on PC (`src/QzDoom/qzdoom_common.cpp:65-67`). Neither is bound to the VM. So the engine's own fire/damage/pickup buzzes fire, and a mod can *provoke* two of them (§3.7) — but **you cannot ask for a punch-landed thump of a chosen intensity and length.** For a boxing report that is a real loss, and it is the highest-value engine addition for this topic precisely because it is a *binding*, not a feature: see W2.
 
 ### 0.2 The five real asymmetries — design around these
 
@@ -39,10 +43,10 @@ Pose is symmetric. These are not, and they are what actually shapes the designs 
 
 1. **`OverrideAttackPosDir` gates everything.** When false (flatscreen, `puristmode`, `vr_override_weap_pos` off — `src/common/rendering/hwrenderer/data/hw_vrmodes.cpp:438`), `AttackPos` and `OffhandPos` are both overwritten with `player->mo->PosAtZ(shootz)` — i.e. **both hands collapse onto the player's centre and become identical** (`hw_vrmodes.cpp:442-443`). The engine itself branches on this flag throughout `src/playsim/p_map.cpp` (`:4597`, `:4647`, `:4784`, `:4888`, `:5185`) and `src/playsim/p_actionfunctions.cpp:1302`. Every mechanic in this document must early-out on `!OverrideAttackPosDir`.
 2. **`VRMode::SetUp()` resets both hands to the body centre every frame before the device code overwrites them** (`hw_vrmodes.cpp:431-446`). The device code only runs inside `if (gamestate == GS_LEVEL && menuactive == MENU_Off && !paused)` (`gl_openvr.cpp:1704`). On any frame where that guard fails, **both hands teleport to the player's centre.** This is the #1 false-positive source. Mandatory spike filter in every sampler (§3.2).
-3. **The player's `angle`/`pitch` follow the HEAD, not the weapon hand.** `VR_GetMove` returns `*yaw = hmdorientation[YAW] + snapTurn` (`src/QzDoom/qzdoom_common.cpp:119-121`). The weapon hand only overrides the *origin and direction inside* `P_LineAttack` / `P_AimLineAttack` / `P_LineTrace` (`src/playsim/p_map.cpp:4784-4800`, `:4597-4612`, `:5185-5200`). Autoaim still starts from the hand but the player's facing is the head's.
+3. **The player's `angle`/`pitch` follow the HEAD, not the weapon hand.** `VR_GetMove` returns `*yaw = hmdorientation[YAW] + snapTurn` (Quest: `QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:218-220`; PC: `src/QzDoom/qzdoom_common.cpp:119-121`). The weapon hand only overrides the *origin and direction inside* `P_LineAttack` / `P_AimLineAttack` / `P_LineTrace` (`src/playsim/p_map.cpp:4784-4800`, `:4597-4612`, `:5185-5200`). Autoaim still starts from the hand but the player's facing is the head's.
 4. **`weaponStabilised` — the single worst trap in this topic. Read this twice.**
 
-   When `vr_two_handed_weapons` is on and the player **presses the offhand grip button while the hands are within 0.50 m of each other**, the engine sets `weaponStabilised` (`gl_openvr.cpp:1716-1728`, distance test at `:1722`). It is **not gated on `+Weapon.TwoHanded`, not gated on what is in either hand, and not gated on anything a mod can set.** It is a raw grip-button-plus-proximity test.
+   When `vr_two_handed_weapons` is on and the player **presses the offhand grip button while the hands are within 0.50 m of each other**, the engine sets `weaponStabilised` (Quest: `QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:131-142`; PC: `gl_openvr.cpp:1716-1728`, distance test at `:1722`). It is **not gated on `+Weapon.TwoHanded`, not gated on what is in either hand, and not gated on anything a mod can set.** It is a raw grip-button-plus-proximity test.
 
    While it is set, **the offhand weapon goes completely dark**:
    - fires nothing — `player.zs:393-396` returns early out of the ready handler for `hand == 1`
@@ -53,7 +57,7 @@ Pose is symmetric. These are not, and they are what actually shapes the designs 
 
    Why this is lethal *specifically* for melee: a two-handed sword grip, a boxing guard with both fists at the face, hands brought together to block, a clinch, a two-handed overhead — **every one of them puts the hands inside 0.50 m.** If the player happens to be holding the offhand grip at that moment, their left hand's weapon silently stops firing and stops drawing, and you will spend a day debugging your own perfectly correct code.
 
-   It also hijacks the main hand's *angles* (not its position): `weaponangles[PITCH/YAW]` are overwritten with the hand-to-hand vector (`gl_openvr.cpp:1742-1754`), so `AttackAngle`/`AttackPitch` describe the two-hand line rather than the wrist. `AttackPos` is unaffected.
+   It also hijacks the main hand's *angles* (not its position): `weaponangles[PITCH/YAW]` are overwritten with the hand-to-hand vector (Quest: `QuestZDoom:.../VrInputDefault.cpp:163-176`; PC: `gl_openvr.cpp:1742-1754`), so `AttackAngle`/`AttackPitch` describe the two-hand line rather than the wrist. `AttackPos` is unaffected.
 
    Readable as `player.WeaponState & WF_TWOHANDSTABILIZED` (`wadsrc/static/zscript/constants.zs:1242`).
 
@@ -64,7 +68,7 @@ Pose is symmetric. These are not, and they are what actually shapes the designs 
 
 ### Build-configuration caveat you must verify on the target binary
 
-`VR_OPENXR_MOBILE` mode is guarded by `#ifdef USE_OPENXR` (`hw_vrmodes.cpp:264-267`), and **`USE_OPENXR` is not defined anywhere in this tree** (only `USE_OPENVR`, at `src/CMakeLists.txt:420`, behind `option(ENABLE_OPENVR ... NO)`). So on a PC build of this tag, the only live VR mode is **OpenVR/SteamVR, OpenGL only**, and all hand data comes from `gl_openvr.cpp`. `hw_openxrdevice.cpp` compiles (`src/CMakeLists.txt:992`) but its mode is unreachable. `weaponoffset`/`offhandoffset`/`weaponangles`/`offhandangles` are written by **nothing else in the repository**. If your target binary is built with OpenXR, that backend lives outside this tree and must be re-surveyed.
+`VR_OPENXR_MOBILE` mode is guarded by `#ifdef USE_OPENXR` (`hw_vrmodes.cpp:264-267`). **`USE_OPENXR` is defined for the Quest build** (`mobile/Android_src.mk:15`) and nowhere in the CMake (PC) build, which has only `USE_OPENVR` (`src/CMakeLists.txt:420`, behind `option(ENABLE_OPENVR ... NO)`). So on a PC build of this tag the only live VR mode is **OpenVR/SteamVR, OpenGL only**, and all hand data comes from `gl_openvr.cpp`; `hw_openxrdevice.cpp` compiles there (`src/CMakeLists.txt:992`) but its mode is unreachable. The Quest build is OpenXR: `weaponoffset`/`offhandoffset`/`weaponangles`/`offhandangles` are written by the wrapper (`QuestZDoom:.../VrInputDefault.cpp:147-195`). (Corrected 2026-12-08; see 27_VR_LAYER §2.1.)
 
 ### Units — the single most useful number in this document
 
@@ -90,7 +94,7 @@ nl.Z *= zfix;  nr.Z *= zfix;                      // now Z is on the same mu/m a
 ```
 Every threshold in §4 assumes this normalisation has already happened. Apply the inverse (`/ zfix`) only when you hand a Z back to the engine — i.e. when building the `offsetz` argument of a `LineTrace`/`LineAttack` (§3.5), which wants raw map-space Z.
 
-`HmdPosition` is **raw metres in play space, un-yaw-rotated** (`hw_vrmodes.cpp:445`, from `VR_SetHMDPosition` at `src/QzDoom/qzdoom_common.cpp:93-95`). It is **not** in the same frame or unit as `AttackPos`/`OffhandPos`, which are absolute world map units. Do not subtract one from the other. See §3.3 for the correct head reference.
+`HmdPosition` is **raw metres in play space, un-yaw-rotated** (`hw_vrmodes.cpp:445`, from `VR_SetHMDPosition`: Quest `QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:197-208`, fed from `QuestZDoom:Projects/Android/jni/QzDoom/TBXR_Common.cpp:1919-1928`; PC `src/QzDoom/qzdoom_common.cpp:93-95`). On Quest it is one frame behind the hands: the base `SetUp` writes it (`hw_openxrdevice.cpp:523`) before the new head pose is read (`:525`). (Corrected 2026-12-08; see 27_VR_LAYER §5.4.) It is **not** in the same frame or unit as `AttackPos`/`OffhandPos`, which are absolute world map units. Do not subtract one from the other. See §3.3 for the correct head reference.
 
 ---
 
@@ -119,7 +123,7 @@ Bluntly: the expensive part of this topic is **tuning**, not engine capability. 
 | `+Weapon.NoHandSwitch`, `SwitchWeaponHand(hand)` | `weapons.zs:99`, `player.zs:2488-2505` | Move a weapon between hands at runtime |
 | **Dedicated offhand input bits** | `constants.zs:866-868`: `BT_OFFHANDATTACK = 1<<26`, `BT_OFFHANDALTATTACK = 1<<27`, `BT_OFFHANDRELOAD = 1<<28`; `BT_MAINHANDRELOAD = 1<<20` (`constants.zs:869`) | Read via `player.cmd.buttons`. A real per-hand trigger. |
 | Per-hand ready/reload/user button routing | `src/playsim/p_pspr.cpp:100-116` (`ButtonChecks[]`), `:748-778` | `WRF_AllowUser1..4` give you four scripted per-hand buttons |
-| Two-handed grip detection | `gl_openvr.cpp:1706-1728`; exposed as `player.WeaponState & WF_TWOHANDSTABILIZED` (`constants.zs:1242`) | Grip button + hands within 0.50 m |
+| Two-handed grip detection | Quest `QuestZDoom:.../VrInputDefault.cpp:119-142`; PC `gl_openvr.cpp:1706-1728`; exposed as `player.WeaponState & WF_TWOHANDSTABILIZED` (`constants.zs:1242`) | Grip button + hands within 0.50 m |
 | Melee hitscan from the hand | `Actor.LineAttack` `actor.zs:804`; hand-origin logic `src/playsim/p_map.cpp:4784-4800` | `LAF_ISMELEEATTACK`, `LAF_ISOFFHAND`, `LAF_ABSPOSITION` (`constants.zs:938-947`) |
 | Non-damaging trace, hand-aware | `Actor.LineTrace` `actor.zs:805`; `src/playsim/p_map.cpp:5185-5215` | `TRF_USEWEAPON`, `TRF_ISOFFHAND`, `TRF_ABSPOSITION`, `TRF_SOLIDACTORS` (`constants.zs:948-962`) |
 | Rich trace result | `struct FLineTraceData` `actor.zs:36-61` — `HitActor`, `HitLine`, `HitLocation`, `HitDir`, `Distance`, `HitType` | `HitLocation.Z` is how you decide head vs body |
@@ -136,20 +140,21 @@ Bluntly: the expensive part of this topic is **tuning**, not engine capability. 
 | Collision override | `virtual bool CanCollideWith(Actor other, bool passive)` `actor.zs:562` | Required for grabs |
 | Missile reflection (passive) | `bReflective` + `A_SetReflective()` `actor.zs:962-965`; `P_ReflectOffActor` `src/playsim/p_map.cpp:3832-3872`; `MF7_AIMREFLECT`/`MF7_MIRRORREFLECT` branches at `:3845-3858` | Fires only when a missile's *move* is blocked by the actor |
 | **Physical duck already shrinks the hitbox** | `player->crouchfactor = HmdHeight / defaultViewHeight` `gl_openvr.cpp:2512-2517`; `Height = FullHeight * crouchfactor` `player.zs:152`; `viewheight = ViewHeight * crouchfactor` `player.zs:1181` | And it is **unclamped** on the VR path: the `clamp(0.5, 1.)` at `player.zs:1177-1180` is inside `if (direction != 0)`, and VR calls `CrouchMove(0)` (`player.zs:1211-1214`). |
-| **Physical lean already moves the player** | `positional_movementForward/Sideways` `gl_openvr.cpp:1779-1785`, consumed by `VR_GetMove` `src/QzDoom/qzdoom_common.cpp:116-117` | A real slip is a real world-space dodge for free. Note: only the OpenVR path writes these — the OpenXR device file never does. |
+| **Physical lean already moves the player** | Quest: `positional_movementForward/Sideways` written by the wrapper (`QuestZDoom:.../VrInputDefault.cpp:212-215`), applied at `hw_openxrdevice.cpp:666-687`. PC: `gl_openvr.cpp:1779-1785`, consumed by `VR_GetMove` `src/QzDoom/qzdoom_common.cpp:116-117` | A real slip is a real world-space dodge for free, on both builds. (Corrected 2026-12-08; see 27_VR_LAYER §3.4.) |
 | Script-reachable rumble, path A | `A_QuakeEx(...)` `actor.zs:1284` → `vr_quake_haptic_level` (default **0.8**, `hw_vrmodes.cpp:127`) → `vrmode->Vibrate` per frame, **left channel from intensityX, right from intensityY** — `src/rendering/r_utility.cpp:1084-1096` | Camera shake is *off* by default in VR (`r_quakeintensity` default `0.0f`, `r_utility.cpp:116` — comment: "Defaulted to 0 for VR"), so this is a pure haptic channel |
 | Script-reachable rumble, path B | Any `LineAttack`/`SpawnPlayerMissile`/railgun from a player with `damage > 0` fires a 150 ms, 0.8-intensity pulse on the **attacking hand**, picked by `LAF_ISOFFHAND` — `src/playsim/p_map.cpp:4762-4774`, `:5692-5704`, `src/playsim/p_mobj.cpp:7547-7562` | |
-| Rumble backend | `OpenVRMode::Vibrate` `src/rendering/gl/stereo3d/gl_openvr.h:121-124` → `OpenVRHaptics::Vibrate` `gl_openvr.cpp:517-528` → `TriggerHapticPulse` `:546`; gated by `vr_enable_haptics` | |
+| Rumble backend | Quest: `hw_openxrdevice.cpp:755-758` → `QuestZDoom:.../QzDoom_OpenXR.cpp:392-395` → `QuestZDoom:.../OpenXrInput.cpp:508-569`, not gated by `vr_enable_haptics`. PC: `OpenVRMode::Vibrate` `src/rendering/gl/stereo3d/gl_openvr.h:121-124` → `OpenVRHaptics::Vibrate` `gl_openvr.cpp:517-528` → `TriggerHapticPulse` `:546`; gated by `vr_enable_haptics` | (Corrected 2026-12-08; see 27_VR_LAYER §8.1.) |
 | Visual effects without actors | `class VisualThinker` `wadsrc/static/zscript/visualthinker.zs:1-62` | Cheap trails, sparks, blood |
 | Events | `WorldThingDamaged`, `WorldThingDied`, `WorldTick`, `PlayerSpawned`, `NetworkCommandProcess` — `wadsrc/static/zscript/events.zs:160-205` | |
 
 ### Haptics limitation, stated precisely
 
-`OpenVRHaptics::Vibrate` **early-returns if a pulse is already running on that channel** (`gl_openvr.cpp:519-523`). Consequences:
+The vibrate call **early-returns if a pulse is already running on that channel** (Quest: `QuestZDoom:.../OpenXrInput.cpp:515-516`; PC: `gl_openvr.cpp:519-523`). Consequences:
 
 - A 150 ms `LineAttack` impact pulse **blocks all other rumble on that hand for 150 ms.**
 - `A_QuakeEx`'s per-frame 10 ms pulses are self-expiring and therefore chainable — this is the usable continuous channel.
 - `QuakePower` returns a **random** value in `[-intensity, +intensity] × factor` (`r_utility.cpp:911-921`), so quake rumble is noise, not a waveform. Use `QF_WAVE` if you want it to breathe. Set `damage: 0` and `damrad: 0` on every cosmetic `A_QuakeEx` call.
+- On Quest the quake pulses are sent per rendered frame, not per tic, and the amplitude reaches OpenXR unclamped, so it can be negative or above 1. (Corrected 2026-12-08; see 27_VR_LAYER §8.4 C.)
 
 ---
 
@@ -254,7 +259,7 @@ Head *world* motion (for slips) is `p.pos - headPos[prev]` — because physical 
 | Side effects | **None** | Damage, puff, kickback, obituary, **haptic pulse** | None | Full actor: thinker, collision, missile rules |
 | Hits | First only (or override `LineTracer.TraceCallback()`, `doombase.zs:313-328`) | **First `MF_SHOOTABLE` actor, with no intended-target test** — `p_map.cpp:4919-4920`, filter `:4673-4700`. A teammate or a barrel between your fist and the enemy eats the punch. | All in the box | First blocking |
 | Arbitrary start point | `TRF_ABSPOSITION` → `startpos = (offsetforward, offsetside, sz)` — `p_map.cpp:5206-5208` | `LAF_ABSPOSITION` — `p_map.cpp:4876-4884` | Native | Native |
-| Auto hand origin + direction | `TRF_USEWEAPON \| TRF_ISOFFHAND` — `p_map.cpp:5185-5200` | `LAF_ISOFFHAND` (always, when `OverrideAttackPosDir`) — `p_map.cpp:4784-4800` | — | — |
+| Auto hand origin + direction | `TRF_USEWEAPON \| TRF_ISOFFHAND` — `p_map.cpp:5185-5200`; only with `offsetforward` and `offsetside` both zero: with a non-zero offset the hand origin is not applied (`p_map.cpp:5215-5241`). (Corrected 2026-12-08; see 13_ACTORS, Conflicts row 4.) | `LAF_ISOFFHAND` (always, when `OverrideAttackPosDir`) — `p_map.cpp:4784-4800` | — | — |
 | Cost | One `FPathTraverse` — same order as a hitscan bullet | Same plus puff spawn + damage path | One blockmap walk; radius 96 ≈ a 2×2 or 3×3 cell sweep (cells are 128 mu) | Spawn + destroy + a full `P_XYMovement` per tic |
 | Cost at 2 hands × 3 sub-samples × 35 Hz | ~210 traces/s. Nothing. | n/a (one per landed hit) | ~70 iterations/s. Nothing. | 70 actor spawn/destroy per second. Measurable, and it pollutes `ThinkerIterator` for every other mod. |
 
@@ -388,11 +393,11 @@ rumbleTics--;
 ```
 
 **Caveats, all of which must be in the code:**
-- `vr_quake_haptic_level` is a **user cvar** (default 0.8, `hw_vrmodes.cpp:127`). Read it with `CVar.GetCVar` (`doombase.zs:82`), and if it is 0, degrade gracefully — fall back to sound and hit-stop, and do not pretend the feedback happened.
+- `vr_quake_haptic_level` is a local client cvar, `CVAR_ARCHIVE | CVAR_GLOBALCONFIG`, not a userinfo cvar (default 0.8, `hw_vrmodes.cpp:127`); the value is the local machine's, not per player. (Corrected 2026-12-08; see 24_CVARS, Conflicts item 4.) Read it with `CVar.GetCVar` (`doombase.zs:82`) or by its bare name, and if it is 0, degrade gracefully — fall back to sound and hit-stop, and do not pretend the feedback happened.
 - A user who has **raised `r_quakeintensity`** gets camera shake along with every one of your punches. Keep `tremrad` tight (512) and intensities modest so that is survivable rather than emetic.
 - `QuakePower` returns a **random** value in `[-intensity, +intensity]` (`r_utility.cpp:911-921`), so a single frame is noise; the *envelope* across tics is what the hand feels. Do not expect a clean waveform.
-- This is the OpenVR backend (`OpenVRHaptics::Vibrate` `gl_openvr.cpp:517-528`), so it inherits the backend caveat in §0 and `00_CAPABILITIES.md` §0.
-- Do not stack this with a `LineAttack` impact pulse on the same hand in the same tic — the 150 ms pulse holds the channel (`gl_openvr.cpp:519-523`) and silently swallows your envelope. **Pick one per hand per event.** For melee, prefer the quake envelope and pass `damage` through `DamageMobj` rather than `LineAttack` when you want full control.
+- On Quest this reaches the controllers through `hw_openxrdevice.cpp:755-758` → `QuestZDoom:.../OpenXrInput.cpp:508-569`; the pulses are per frame and the amplitude can be negative. On PC it is `OpenVRHaptics::Vibrate` (`gl_openvr.cpp:517-528`). (Corrected 2026-12-08; see 27_VR_LAYER §8.4 C.)
+- Do not stack this with a `LineAttack` impact pulse on the same hand in the same tic — the 150 ms pulse holds the channel (Quest `QuestZDoom:.../OpenXrInput.cpp:515-516`; PC `gl_openvr.cpp:519-523`) and silently swallows your envelope. **Pick one per hand per event.** For melee, prefer the quake envelope and pass `damage` through `DamageMobj` rather than `LineAttack` when you want full control.
 
 **What you still cannot do:** set an explicit duration and intensity in one call. `VRMode::Vibrate(duration, channel, intensity)` has no VM thunk; there are zero hits for haptic/rumble/vibrate in all of `wadsrc/static/zscript`. The envelope above is a per-tic reconstruction of something the engine could expose directly, and it costs you a 28 ms quantisation floor. See W2.
 
@@ -1043,7 +1048,7 @@ Use a **deterministic** table, not `A_Jump`. Punch-Out is about learnability; ra
 
 ## 7. OPEN QUESTIONS
 
-1. **Which VR backend does the target binary actually use?** `USE_OPENXR` is undefined in this tree (`hw_vrmodes.cpp:264-267`, no definition anywhere), so only OpenVR/SteamVR is live here. If the shipping binary is OpenXR, the hand-pose writer lives outside this repository and §0's citations describe a code path that is compiled but unreachable. **Answer this before writing a line of code** — it decides whether `positional_movementForward/Sideways` (and therefore free physical dodging, §4.4) exists at all, since only `gl_openvr.cpp:1779-1785` writes them.
+1. **Which VR backend does the target binary actually use?** Settled for Quest: the Quest build defines `USE_OPENXR` (`mobile/Android_src.mk:15`), its hand-pose writer is the wrapper (`QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:147-195`), and it writes `positional_movementForward/Sideways` too (`:212-215`), so free physical dodging (§4.4) exists there. A PC build is OpenVR/SteamVR only. (Corrected 2026-12-08; see 27_VR_LAYER §2.1.)
 2. **Sign conventions for `fwd` / `right` / `roll`.** Derived in §3.3 and §4.9 but *not verified at runtime*. The double negation through `weaponoffset[0] → -X` plus the `v.Y`/`v.X` swap (`gl_openvr.cpp:1737-1740`) is exactly where a sign flips. One `Console.Printf` session settles it; do not ship on the derivation.
 3. **Does `AttackRoll` carry usable wrist roll on this hardware,** or is it noisy/clamped? It is passed through raw (`hw_openxrdevice.cpp:591`), but the edge-vs-flat mechanic (§4.9) lives or dies on it. Measure the noise floor while holding still.
 4. **How often does a real boxer accidentally trip `weaponStabilised`?** The trigger is the offhand *grip* button plus 0.50 m (`gl_openvr.cpp:1716-1728`). Guarding puts the hands close together; whether the player's grip finger is also closed depends entirely on their controller and their habit. If it happens often, `AttackAngle`/`AttackPitch` become the hand-to-hand line (`gl_openvr.cpp:1742-1754`) and `yawSweep` in §4.2 goes nonsense during guard-break counters. Measure it in the probe (§6), and if it is common, gate hook classification on `!(WeaponState & WF_TWOHANDSTABILIZED)` and fall back to lateral displacement alone.
