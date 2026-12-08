@@ -41,7 +41,7 @@ fully covered.
 | 5 | Particles and visual effects | **partly** | `12_MODEL_LOOKS` §13 (particles, VisualThinker) and §14 (decals on models). `10_TIME` uses VisualThinker. | Full `FSpawnParticleParams` surface, VisualThinker limits, DECALDEF and wall decals, trails, quake and flash effects. | `17_PARTICLES_FX` |
 | 6 | Sound and music | **covered** | `18_SOUND_MUSIC` (SNDINFO, SNDSEQ, reverbs, every script sound function, channels and flags, the listener in VR, music, and what the Quest OpenAL and ZMusic builds contain). Checked: `verification/18_corrections.log`. | Listening checks on a device: see its "Not settled" section. Two HACK entries are code reading only. | done |
 | 7 | HUD and UI | **partly** | Psprite layers, hand-attached HUD models and layer ownership: `11_HUD_MODELS`, `00_CAPABILITIES` §2, `99_OVERLOOKED` §1-§2. | SBARINFO, ZScript status bars, `Screen` drawing, fonts, MENUDEF, ZScript menus, option menus in VR. `Screen.Draw` and SBARINFO appear in no report. | `19_HUD_UI` |
-| 8 | Maps and level features | **missing** | Slopes, 3D floors and polyobjects are mentioned as obstacles in `05`, `07`, `09`. | UDMF, line and sector specials, ACS and its bridge to ZScript, 3D floors, slopes, polyobjects, portals, MAPINFO, TERRAIN, level post-processing. ACS and TERRAIN appear in no report. | `20_MAPS_LEVELS` |
+| 8 | Maps and level features | **covered** | `20_MAPS_LEVELS` (UDMF keys, all 262 line special names, the map data and `Level` script API, 3D floors, slopes, polyobjects, portals, ACS and its 122 function ids, MAPINFO, TERRAIN, level post-processing). Checked: `verification/20_corrections.log`. | Three code-reading-only items (the runtime post-processor side door, runtime mirrors, map markers) and headset checks: see its "Not settled" section. | done |
 | 9 | Input | **covered** | `21_INPUT` (the ticcmd and every button bit, KEYCONF, binds, input events, and the Quest controller traced control by control to the key or ticcmd field it becomes). Checked: `verification/21_corrections.log`. | One device confirmation (first-launch binds) and cinema mode on device: see its "Not settled" section. | done |
 | 10 | Netplay and sync rules for mods | **covered** | `22_NETPLAY_SYNC` (the lockstep model, every `DEM_` command, what is machine-local, RNG rules, net events, and the VR pose traced through both source trees and through prediction). Checked: `verification/22_corrections.log`. | A two-machine test of the VR findings, and one uncompiled example: see its "Not settled" section. | done |
 | 11 | Save games | **covered** | `23_SAVEGAMES` (the save format, what serializes by type, load hooks, what a mod update does to old saves, VR state, save and config paths on Quest). Checked: `verification/23_corrections.log`. | Device checks only: see its "Not settled" section. | done |
@@ -54,7 +54,7 @@ fully covered.
 | 18 | Game flow: intermissions, cutscenes, services, bots | **missing** | None. | `screenjob.zs`, intermission scripts, the `Service` class for mod-to-mod calls, level changes, bots. | `30_GAME_FLOW` |
 | 19 | Model looks | **covered** | `12_MODEL_LOOKS` (30 capabilities, §0-§19). Its five device checks in §19 are still open. | Nothing in the source reading. The citation check (step 3) has not been run on it yet. | none |
 
-**Count:** 8 covered, 8 partly, 3 missing.
+**Count:** 9 covered, 8 partly, 2 missing.
 
 ---
 

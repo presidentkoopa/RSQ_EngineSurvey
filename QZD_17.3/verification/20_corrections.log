@@ -1,0 +1,408 @@
+20_MAPS_LEVELS.md - independent citation check (deeper check requested)
+Date: 2026-12-08
+Engine: /home/claude/engines/qzd, tag qzd17.3. Wrapper: /home/claude/engines/qzd_wrapper (emawind84/QuestZDoom, tag qzd17.3).
+Read-only source reading; nothing was run (no engine binary, no device).
+Seeds: 20 (prose citations), 2020 (line specials), 2021 (ACSF), 2022 (key/line pairs), 2023 (declarations).
+Scripts: /home/claude/work/v20/{cite,ls,acsf,keys,decl}.py
+
+STEP 1 - CITATIONS
+Every backticked `path:line` or shorthand `:line` outside code fences: 667 as delivered
+(492 with a file name, 175 shorthand resolved from the preceding named file). All 667 resolve to an
+existing file and an in-range line. The report as delivered had 0 `QuestZDoom:` citations, so the
+"at least 5 wrapper citations" rule did not apply; the reverse check (step 4g) was done instead.
+After my edits the report has 720 citations, 6 of them `QuestZDoom:` (each opened and read).
+
+STEP 2/3 - 20 SAMPLED PROSE CITATIONS  (random.seed(20); random.sample(range(667), 20))
+ #  report line  citation (resolved)                               verdict
+ 1  L92    wadsrc/static/zscript/mapdata.zs:404-405                OK   floorplane/ceilingplane are native readonly
+ 2  L143   src/maploader/maploader.cpp:3045-3110                   OFF  3045-3104 is only the node LOAD; the build is 3116-3143 and CheckNodes 3171. Right range 3043-3171 (fix 2)
+ 3  L231   src/maploader/udmf.cpp:511-862                          OFF  ParseThing is 511-856; 858-862 is the next function's comment banner (fix 3)
+ 4  L247   src/maploader/udmf.cpp:810-817                          OK   user_ key pushed to MapThingsUserData
+ 5  L635   wadsrc/static/zscript/doombase.zs:489                   OK   native play int ExecuteSpecial(...)
+ 6  L673   src/maploader/specials.cpp:814                          OK   case Static_Init
+ 7  L697   src/maploader/specials.cpp:645                          OK   if (!keepspecial) sector->special = 0
+ 8  L1163  wadsrc/static/zscript/mapdata.zs:274                    OK   //native void ChangeHeight(double hdiff)
+ 9  L1425  wadsrc/static/zscript/doombase.zs:667-668               OK   class MovingFloor : Mover native {}
+10  L1635  src/playsim/p_lnspec.cpp:2430                           OK   FUNC(LS_Sector_SetGravity); 216 in table and actionspecials.h
+11  L1727  wadsrc/static/mapinfo/common.txt:32-33                  OK   1500/1501 Vavoom slope things
+12  L1728  wadsrc/static/mapinfo/common.txt:36-37                  OK   1504/1505 vertex height things
+13  L1741  src/maploader/postprocessor.cpp:136-141                 OK   zero normal_z falls back to a flat plane
+14  L2043  src/playsim/p_acs.cpp:5212-5225                         OK   three I_Error calls: unknown class, unknown function, non-static
+15  L2047  src/playsim/p_acs.cpp:5244-5268                         OK   int/Color, bool, double, Name, String, Sound
+16  L2185  src/gamedata/g_doomedmap.cpp:418-422                    OK   ParseSpawnNums
+17  L2244  wadsrc/static/zscript/level_compatibility.zs:1-6        OK   class LevelCompatibility : LevelPostProcessor; 197 case labels counted
+18  L2490  src/playsim/p_teleport.cpp:198                          OK   if (player) resetDoomYaw = true
+19  L2493  src/playsim/p_map.cpp:4597-5694                         OK   hand origin in the aim/line attack code through P_RailAttack (broad range, supports the row)
+20  L2581  src/playsim/mapthinkers/dsectoreffect.cpp:129           OK   DMovingCeiling::Construct sets the interpolation
+Result: 20 checked. OK 18 / OFF 2 / WRONG 0 / MISSING 0.
+
+EXTRA CHECK 1 - LINE-SPECIAL TABLES (seed 2020)
+All 262 rows were checked by script against actionspecials.h (number, name, min-max), the
+LineSpecials[] table line and the FUNC( line: 262 OK, 0 wrong. (Two script flags were false alarms:
+"FUNC( LS_Teleport_NoStop )" has spaces at p_lnspec.cpp:1131; PointPush_SetForce prints "not callable (-1)".)
+25 named + 24 unnamed LS_NOP slots, 285 slots 0-284, 262 DEFINE_SPECIAL lines: all as the report says.
+The 30 logged rows (report line, number, name, args, FUNC or actionspecials.h line, table line):
+ L396 193 Ceiling_LowerInstant 3-5 777 3785 OK        L593 1 Polyobj_StartLine (ah 2) 3593 LS_NOP OK
+ L578 53 Line_SetTextureOffset 5 2638 3645 OK         L599 57 Sector_SetPortal (ah 58) 3649 LS_NOP OK
+ L525 176 Thing_ChangeTID 2 1323 3768 OK              L561 171 Sector_SetFloorScale2 3 2550 3763 OK
+ L388 45 Ceiling_CrushRaiseAndStay 3-4 744 3637 OK    L490 83 ACS_LockedExecute 5 1971 3675 OK
+ L325 35 Floor_RaiseByValueTimes8 3-5 414 3627 OK     L429 113 Light_Fade 3 2116 3705 OK
+ L546 224 Scroll_Ceiling 4 2376 3816 OK               L363 250 Floor_Donut 3 537 3842 OK
+ L586 281 Line_SetAutomapFlags 3 2793 3874 OK         L355 238 Floor_RaiseToLowestCeiling 2-4 471 3830 OK
+ L411 264 Ceiling_LowerToNearest 2-4 861 3857 OK      L508 120 Radius_Quake 5 2172 3712 OK
+ L354 236 Floor_TransferNumeric 1 531 3828 OK         L481 244 Exit_Secret 1 1093 3836 OK
+ L340 96 FloorAndCeiling_RaiseByValue 3 2049 3688 OK  L432 116 Light_Strobe 5 2137 3708 OK
+ L427 111 Light_LowerByValue 2 2102 3703 OK           L328 46 Floor_CrushStop 1 426 3638 OK
+ L517 134 Thing_Projectile 5 1570 3726 OK             L603 102 Scroll_Texture_Up (ah 103) 3694 LS_NOP OK
+ L343 172 Plat_UpNearestWaitDownStay 3 1015 3764 OK   L442 2 Polyobj_RotateLeft 3 142 3594 OK
+ L570 278 Sector_SetCeilingGlow 5 3520 3871 OK        L491 84 ACS_ExecuteWithResult 1-5 1989 3676 OK
+ L454 91 Polyobj_OR_RotateRight 3 199 3683 OK         L528 180 Thing_SetTranslation 2 1880 3772 OK
+Result: 30/30 OK.
+
+EXTRA CHECK 2 - ACSF TABLE (seed 2021)
+All 122 rows checked by script against enum EACSFunctions (p_acs.cpp:4683-4824; ids recomputed from
+the explicit values) and the first case label after the enum: 122 OK, 0 wrong, no enum entry missing.
+The 20 logged rows (report line, id, name, enum line, handler line):
+ L1986 208 ACSF_Round 4802 6744 OK                 L1930 52 ACSF_SetHUDWrapWidth 4736 5884 OK
+ L1988 210 ACSF_ScriptCall 4804 6748 OK            L1959 81 ACSF_GetArmorInfo 4765 5536 OK
+ L1948 70 ACSF_SoundVolume 4754 6029 OK            L1914 36 ACSF_SpawnForced 4720 5832 OK
+ L1910 32 ACSF_SoundSequenceOnPolyobj 4716 5749 OK L1991 213 ACSF_GetLineHealth 4807 6785 OK
+ L1960 82 ACSF_DropInventory 4766 6217 OK          L1883 5 ACSF_GetSectorUDMFInt 4689 5354 OK
+ L1935 57 ACSF_SetCVarString 4741 5896 OK          L1939 61 ACSF_PlaySound 4745 5958 OK
+ L1952 74 ACSF_DropItem 4758 6183 OK               L1887 9 ACSF_GetActorVelX 4693 5370 OK
+ L1919 41 ACSF_ACS_NamedTerminate 4725 5838 OK     L1913 35 ACSF_CheckSight 4719 5786 OK
+ L1916 38 ACSF_SetPointer 4722 5392 OK             L1888 10 ACSF_GetActorVelY 4694 5375 OK
+ L1995 300 ACSF_GetLineX 4813 6802 OK              L1992 214 ACSF_SetSubtitleNumber 4808 6819 OK
+Result: 20/20 OK.
+
+EXTRA CHECK 3 - `key (line)` PAIRS (seed 2022)
+All 1059 pairs in the report (UDMF, EDATA, MAPINFO blocks, skill, gameinfo, damagetype, automap,
+intermission, UMAPINFO, compatibility options, TERRAIN, USDF) were checked by script: the key text
+must appear on the cited line of the parser file. 1059 OK, 0 wrong. UDMF case counts recounted:
+vertex 4, linedef 70, sidedef 77, sector 119, thing 84 + 19 renderstyle strings; 77 DEFINE_MAP_OPTION lines.
+The 20 logged pairs (pool: UDMF + MAPINFO family + UMAPINFO):
+ g_mapinfo.cpp spawnwithweaponraised (1846) OK    udmf.cpp skill10 (596) OK
+ g_mapinfo.cpp brightfog (1570) OK                g_mapinfo.cpp nofogofwar (1860) OK
+ udmf.cpp class16 (622) OK                        g_mapinfo.cpp compat_explode1 (1901) OK
+ udmf.cpp automapstyle (1149) OK                  g_mapinfo.cpp teamplayon (1832) OK
+ am_map.cpp SpecialWallColor (382) OK             gi.cpp addinfoPage (390) OK
+ gi.cpp defKickback (404) OK                      g_mapinfo.cpp enterpic (1276) OK
+ gi.cpp titleTime (383) OK                        g_skill.cpp damagefactor (119) OK
+ udmf.cpp single (637) OK                         intermission_parse.cpp CastName (437) OK
+ udmf.cpp arg2 (923) OK                           gi.cpp statscreen_coop (461) OK
+ g_mapinfo.cpp mapbackground (1455) OK            udmf.cpp class15 (621) OK
+Result: 20/20 OK.
+
+EXTRA CHECK 4 - DECLARATION TABLES (seed 2023)
+All 567 `| line | declaration |` rows (mapdata.zs 276, doombase.zs 241, level_postprocessor.zs 50) were
+compared by script with the source line, whitespace-insensitive: 567 OK, 0 wrong. No native declaration
+inside the covered structs of mapdata.zs or level_postprocessor.zs is missing from the tables.
+The 20 logged rows (pool: mapdata.zs + doombase.zs):
+ doombase.zs:493 MakeAutoSave OK            doombase.zs:618 MoveFactor OK
+ doombase.zs:499 IsJumpingAllowed OK        doombase.zs:427 totaltime OK
+ doombase.zs:445 skytexture2 OK             mapdata.zs:320 master OK
+ mapdata.zs:364 SeqName OK                  doombase.zs:369 teamdamage OK
+ doombase.zs:367 RedirectType OK            mapdata.zs:518 SetXOffset OK
+ mapdata.zs:578 FindLowestFloorSurrounding OK   mapdata.zs:515 LowestFloorAt OK
+ mapdata.zs:69 mSinRot OK                   mapdata.zs:552 SetPlaneTexZ OK
+ doombase.zs:471 infinite_flight OK         mapdata.zs:232 getPortalDestination OK
+ mapdata.zs:368 thinglist OK                mapdata.zs:135 GetTextureFlags OK
+ mapdata.zs:540 SetFogDensity OK            mapdata.zs:484 PortalGroup OK
+Result: 20/20 OK.
+
+STEP 4 - CHALLENGED CLAIMS (code read independently)
+(a) Geometry is fixed after load; script cannot add, delete or move vertices, lines, sectors, or change tags.
+    PARTLY HOLDS; TWO WALLS DOWNGRADED.
+    Holds for topology: every native export on Sector, Line, Side, Vertex, SecPlane and LevelLocals was
+    listed (grep of DEFINE_ACTION_FUNCTION*); none resizes an array, writes a vertex position or re-wires a
+    line. _Secplane.ChangeHeight exists in C++ but is commented out of mapdata.zs:274. FraggleScript
+    SF_ChangeTag is declared (t_script.h:629) but never registered. Polyobjects move their own vertices (known).
+    Does NOT hold as written for plane tilt and tags. LevelPostProcessor is not abstract
+    (level_postprocessor.zs:2; postprocessor.cpp:65), so play code can new a subclass (codegen.cpp:5839-5857,
+    5870-5891). Its field `level` is protected native, not readonly (level_postprocessor.zs:4;
+    postprocessor.cpp:618), so the subclass can point it at the live level. SetSectorPlane, OffsetSectorPlane
+    and the four tag natives use only that pointer (postprocessor.cpp:99-186) and would then act on the running
+    map. SetVertex, SetLineVertexes, FlipLineSideRefs, SetLineSectorRef, the vertex-Z and thing natives
+    dereference `loader`, which is null on such an object (postprocessor.cpp:61, 188-192, 470, 561, 586, 607):
+    native crash, so the vertex and re-wiring walls stand. Tag ADD does not work at runtime (HashTags runs once,
+    maploader.cpp:2776; p_tags.cpp:48-75, 161-193); tag CLEAR does (p_tags.cpp:83-119).
+    Not run. Report changed: new §8.7, go/no-go rows 11 and 15, walls table, §8.5, §8.6, §10, §16.2, fact 1,
+    new Not settled item 5.
+(b) The 25 named load-time specials are no-ops at runtime.                                  HOLDS
+    All 25 map to LS_NOP (script check of all rows; spot-checked by eye: 160 Sector_Set3DFloor 3752,
+    181 Plane_Align 3773, 156 Line_SetPortal 3748, 209 Transfer_Heights 3801, 190 Static_Init 3782).
+    LS_NOP returns false (p_lnspec.cpp:137-140); P_ExecuteSpecial is a plain table call (3991-4005).
+    Nuance added to §4.3: Line_Mirror and Line_Horizon numbers are read live from Line.special by the renderer
+    and, for Line_Horizon, by the playsim (p_mobj.cpp:1620, p_map.cpp:3626), so ASSIGNING the number matters.
+(c) A_SetAngle / A_SetPitch do nothing on a VR player's own pawn; A_SetRoll has no such guard.
+    FIRST HALF HOLDS, SECOND HALF WRONG.
+    Guards at p_actionfunctions.cpp:2905-2910 and 2936-2941 are as cited. A_SetRoll HAS a guard, and a wider
+    one: 2966-2971 returns for any player's own pawn with no PlayInVR test. The report's "only two PlayInVR
+    tests" search was true but proved the wrong thing. Also sharpened: all three guards test self->player, so
+    a call made by another actor with a pointer to the player is not stopped (by code reading).
+(d) Within one archive ZMAPINFO hides MAPINFO and either hides UMAPINFO.                     HOLDS
+    g_mapinfo.cpp:2718-2736. Fact 10 cited 2725-2745; corrected to 2718-2736 (§14.1 already had it right).
+(e) ACS needs only compiled bytecode; ScriptCall errors are fatal.                           HOLDS
+    Header check p_acs.cpp:2255-2275 accepts ACS\0 / ACSE / ACSe only; SCRIPTS is commented out of the map lump
+    table (p_openmap.cpp:85); no compiler source in src/playsim. ScriptCall uses I_Error at 5214, 5219, 5224,
+    5240, 5271, 5279.
+(f) A script-stepped plane is not interpolated (report: "not settled").                      SETTLED BY CODE: not interpolated
+    sector_t::MoveFloor/MoveCeiling (dsectoreffect.cpp:154-274, 289-401) never call SetInterpolation. All callers
+    of sector_t::SetInterpolation: mover constructors (dsectoreffect.cpp:119, 129), scrollers (a_scroll.cpp:342,
+    347), linked sectors (p_linkedsectors.cpp:231, 235). The frame code only moves registered interpolations
+    (d_main.cpp:416; r_interpolate.cpp:248-265). No script export (mapdata.zs:395 commented). Only the look in
+    the headset is left unrun.
+(g) Quest "not settled" items.
+    - Headset after a scripted yaw change: SETTLED BY CODE. View yaw is doomYaw, advanced by headset deltas and
+      re-read from the camera angle only when resetDoomYaw is set (hw_openxrdevice.cpp:554-566, 702-716, 739-750;
+      file is in the Quest build, mobile/Android_src.mk:281). Wrapper sets the flag on snap turn and start-up
+      (QuestZDoom VrInputDefault.cpp:277-288; QzDoom_OpenXR.cpp:229). Plain `angle` write: view does not follow.
+      With player.resetDoomYaw = true it does (stock 180 turn, player.zs:1347-1353; cleared each tic at 1344).
+    - use_mode on a fresh install: SETTLED AS FAR AS SOURCE GOES. Default 0 (p_map.cpp:105); no file in the
+      wrapper tree names use_mode; shipped command lines set no cvar (QuestZDoom assets/commandline.txt:1 and
+      assets/profiles/*). The two bundled mods (extracted copy at /home/claude/engines/qzd_bundled_mods, which
+      appeared during this check) do not name use_mode either: laser-sight has mapinfo.txt (gameinfo
+      AddEventHandlers = "m8f_ls_EventHandler"), keyconf.txt, cvarinfo.txt, menudef.txt and three ZScript files;
+      Ultimate-Cheat-Menu is a single Menudef.txt. Only a device check of the menu value is left, and it is not needed.
+    - Automap and conversation menu in VR: SETTLED BY CODE (which layer). hw_openxrdevice.cpp:540-549, 262-266;
+      hw_vrmodes.cpp:139-145; p_conversation.cpp:409, 434-435; QuestZDoom QzDoom_OpenXR.cpp:83-86, 107-110;
+      TBXR_Common.cpp:2121.
+
+STEP 5 - CODE EXAMPLES
+All 11 fenced examples checked name by name. Present at the tag: GetUDMFInt (mapdata.zs:619), SetLightLevel,
+WorldLoaded; Door_Open 2-3, Floor_LowerByValue 3-4, Level.ExecuteSpecial, Line.Activate, Line.front
+(mapdata.zs:169), SPAC_Use (constants.zs:1268); Thinker.Tick, Sector.MoveFloor (574), Sector.MOVE_PASTDEST (476);
+ML_BLOCK_PLAYERS, ML_BLOCKMONSTERS, ML_REPEAT_SPECIAL, args[]; Get3DFloorCount, Get3DFloor, F3DFloor.FF_EXISTS,
+top, model; Polyobj_Move 4, Polyobj_MoveTo 4; ACS_NamedExecuteWithResult, ACS_NamedExecuteAlways (actor.zs:1400,
+1404), CallACS (codegen_doom.cpp:451); ScriptCall rules; doomednums syntax (g_doomedmap.cpp:191-242);
+SetLineSpecial, AddSectorTag, AddThing, ClearLineIDs, AddLineID, SetLineFlags (level_postprocessor.zs); a
+min -1 special name as a constant resolves (codegen_doom.cpp:299-312 has no min test); TERRAIN keywords.
+No invented name found.
+
+STEP 6 - FIXES (before -> after, one line each)
+ 1 header: (no wrapper note) -> added the one-line meaning of the `QuestZDoom:` prefix
+ 2 L143: `maploader.cpp:3045-3110` -> `maploader.cpp:3043-3171`
+ 3 L186-231 headings: udmf.cpp 2336-2378, 864-1261, 1262-1636, 1637-2335, 511-862 -> 2336-2371, 864-1254, 1262-1629, 1637-2328, 511-856
+ 4 fact 10: `g_mapinfo.cpp:2725-2745` -> `g_mapinfo.cpp:2718-2736`
+ 5 fact 1: "There is no add or delete." -> same, plus pointer to the side door in §8.7
+ 6 fact 12: A_SetAngle/A_SetPitch only -> adds "A_SetRoll does the same for any player's own pawn (:2967-2971)"
+ 7 go/no-go 11: "WALL at runtime; EXISTS at load" -> "WALL through the supported API; EXISTS at load. Unsupported side door (clear only), not run: §8.7"
+ 8 go/no-go 15: "WALL (only parallel movement)" -> "WALL through the supported API ... HACK side door by code reading, not run: §8.7"
+ 9 go/no-go 29: "for the player's own pawn" -> "when called on the VR player's own pawn (A_SetRoll is blocked on any player's own pawn)"
+10 §4.3: added that Line_Mirror / Line_Horizon numbers are read live (p_mobj.cpp:1620, p_map.cpp:3626)
+11 §8.1 Direct step row: "Not settled ... confirm on device" -> "no", with the interpolation citations
+12 §8.5: "No writer exists at runtime" -> "No supported writer exists at runtime (§8.6; side door in §8.7)"
+13 §8.6 rows vertex, tag, tilt: added null-loader crash, tag hash built once, side-door pointers
+14 new §8.7: the runtime LevelPostProcessor side door, what works, what crashes, what is not traced
+15 §10: "Its tilt cannot change ... WALL." -> "cannot change through the supported API ... WALL, with one unsupported side door (§8.7)"
+16 §16.2: added that the class can be instantiated at runtime (§8.7)
+17 §19: "was not read for this report" -> which layer the automap and menus use in the headset, with citations
+18 §22 table: teleport row "not traced further here" -> line-portal crossing named; A_SetAngle row rewritten (caller test, A_SetRoll guard, other-actor case)
+19 §22: new paragraph and table on what the headset does after each kind of yaw change
+20 §22 consequences: "A_SetRoll has no VR guard either" -> "A_SetRoll on a player's own pawn is blocked for every player"
+21 §22 consequences: use_mode bullet now says default 0, menu option, nothing in the wrapper sets it
+22 walls table: tag row, tilt row, A_SetAngle row updated to match
+23 Not settled 1: interpolation question -> only the look in the headset
+24 Not settled 5: scripted yaw (settled, moved to §22) -> the §8.7 side door
+25 Not settled 6: use_mode -> removed (settled; bundled mods read too); items 7-10 renumbered 6-9
+26 Not settled 8: automap/menu in VR -> only legibility
+27 Conflicts row 02_VEHICLES: "A_SetRoll has no such guard" -> "A_SetRoll returns the same way for any player's own pawn"
+
+VERDICT CHANGES
+ - A_SetRoll "no guard": WRONG -> guarded for all players.
+ - "Change a slope at runtime": WALL -> WALL on the supported API, HACK side door (not run).
+ - "Change tags at runtime": WALL -> WALL on the supported API; clear-only side door (not run).
+ - Script-stepped plane interpolation: not settled -> settled (not interpolated).
+ - Headset after scripted yaw, use_mode default, automap/menu layer: not settled -> settled by code.
+
+
+================================================================================
+THIRD PASS (FULL AUDIT)
+Date: 2026-12-08. Third reader. Source reading only; nothing was run (no engine binary, no device).
+Scripts and working files: /home/claude/work/v20b/
+  cite.py       extracts every backticked `path:line` / `:line` citation outside code fences, resolves
+                shorthand from the last named file, prints claim + cited source lines + enclosing function
+  overshoot.py  flags ranges that start or end on blank/comment lines, on a neighbouring function header,
+                or one line short of a closing brace
+  fix_cites.py, fix_prose.py   the edits made (exact before/after strings)
+  all.txt       the full listing that was read; 20_before_third_pass.md is the report as received
+Report line numbers below are those of the report AS RECEIVED (before this pass). After this pass
+everything below old line 1680 sits 51 lines lower (section 8.7 grew).
+
+PART 1 - EVERY PROSE CITATION
+Found: 721 citations outside the generated tables and key lists (718 into the two source trees, 3 into
+sibling reports). All 721 were opened and read against the sentence or row that cites them.
+For ranges longer than 14 lines the listing shows the first and last lines, the enclosing function and
+every function header inside the range; where the head and tail did not settle the claim the range was
+opened in the source.
+Result: OK 687 / OFF 33 / WRONG 1 / MISSING 0.
+The three sibling-report citations (09_MOVEMENT.md:832, 07_SHIELDS_PARRY.md:345-346 and 808-809,
+02_VEHICLES.md:208) were opened: OK.
+Rule used for ranges: OK when the range covers what the sentence names and is padded by at most one
+blank or comment line, or stops only short of closing braces. OFF when it runs two or more lines into a
+neighbouring function or its banner, or stops before code the sentence names.
+
+Fixes, one per line (report line | before -> after | why):
+ L132  maploader.cpp:3050-3107 -> 3050-3143 | sentence ends with "then the internal node builder"; the builder is 3116-3143
+ L132  :781-795 -> :785-796 | P_CheckV4Nodes; old range began in the comment banner
+ L250  maploader.cpp:1253-1272 -> 1247-1281 | SetMapThingUserData; old range stopped before the int/bool branch
+ L253  udmf.cpp:2225-2228 -> 2226-2229 | one line early (2225 is a closing brace); sibling rows L251, L252 were exact
+ L642  p_spec.cpp:162-188 -> 162-197 | "flips the switch texture" is at 191-197
+ L679  :1427-1445 (specials.cpp) -> :1427-1449 | Scroll_Texture_Down body
+ L703  :1082-1129 (specials.cpp) -> :1076-1136 | SpawnLights whole function
+ L1644 specials.cpp:1174-1192 -> 1174-1220 | point pushers are 1192-1220
+ L1720 specials.cpp:958-1009 -> 935-1009 | type/flag decoding starts at 935
+ L1762 slopes.cpp:450-556 -> 450-550 | ran into the CopySlopes banner
+ L1764 slopes.cpp:52-119 -> 52-113 | ran into the next banner
+ L1764 :156-204 -> :156-197 | same
+ L1765 slopes.cpp:121-154 -> 121-148 | same
+ L1766 slopes.cpp:206-250 -> 206-244 | same
+ L1767 slopes.cpp:252-376 -> 252-370 | same
+ L1795 src/playsim/po_man.cpp:293-693 -> 293-706 | ended on the EV_StopPoly header line
+ L1859 skies.zs:99-137 -> 101-136 | SkyPicker.PostBeginPlay
+ L2087 p_acs.cpp:5283-5300 -> 5283-5322 | return-type handling goes on to 5322
+ L2175 src/intermission/intermission_parse.cpp:807-875 -> 807-881 | CheckEndSequence
+ L2225 :372-410 (g_doomedmap.cpp) -> :372-416 | ParseSpawnMap
+ L2246 :798 (am_map.cpp) -> :799 | `showlocks` is on 799; 798 is a closing brace
+ L2251 :60-551 (intermission_parse.cpp) -> :75-545 | began inside DeinitIntermissions, ended in a banner
+ L2261 umapinfo.cpp:328-332 -> 328-343 | the skip loop
+ L2425 :1830-1862 (player.zs) -> :1828-1862 | DoFootstep header
+ L2447 g_level.cpp:871-880 -> 871-883 | GetSecretExitMap
+ L2470 p_lnspec.cpp:2826-2838 -> 2826-2841 | LS_Line_SetAutomapStyle
+ L2473 mapmarker.zs:1-20 -> 20-52 (:42-50 for Activate/Deactivate) | WRONG, see below
+ L2473 am_map.cpp:3190-3193 -> 3188-3201 | now includes the dormant test the row relies on
+ L2478 statusbar.zs:704-711 -> 704-717 | the virtual DrawAutomapHUD is 713-717
+ L2481 am_map.cpp:215-269 -> 215-275 | ended on the CCMD(am_zoom) header line
+ L2505 usdf.cpp:203-218 -> 203-220 | arg assignment at 219-220
+ L2508 p_lnspec.cpp:3389-3420 -> 3389-3426 | LS_StartConversation
+ L2596 p_saveg.cpp:290-339 -> 290-341 | terrain is written at 340-341
+ L2649 maploader.cpp:1253-1272 -> 1247-1281 | as L250
+
+WRONG (1):
+ L2473 "a MapMarker actor; activate to show, deactivate to hide". The code is the other way round:
+       MapMarker.Activate sets bDormant = true and Deactivate sets it false (mapmarker.zs:42-50), and the
+       automap skips markers with MF2_DORMANT (am_map.cpp:3198-3201). Row rewritten to say so, "not run".
+
+Systematic shifts:
+ - No file has a constant line offset. Single-line citations were exact everywhere except L2246.
+ - slopes.cpp: all six function ranges ended 5 to 7 lines late, in the next function's comment banner
+   (the same pattern the second reader found in udmf.cpp). All six fixed.
+ - Truncated function ranges: the range stops at the last `case` label or part-way through the body
+   (specials.cpp x4, p_acs.cpp, g_doomedmap.cpp, umapinfo.cpp, usdf.cpp, p_lnspec.cpp x2, g_level.cpp,
+   intermission_parse.cpp). Fixed where the missing lines hold something the sentence names.
+ - Left as they are (cover the claim; padded by one blank/comment line or short only of closing braces):
+   specials.cpp:470-645, :448-459, :473-481; thingdef_states.cpp:55-92; edata.cpp:517-545, 660-664;
+   portal.cpp:341-374; skies.zs:61-78, 123-132; g_mapinfo.cpp:2425-2608, 974-996, 2694-2705, 2760-2776,
+   1765-1916; p_terrain.cpp:274-283; level_compatibility.zs:1-6; postprocessor.cpp:99-619, :188-192,
+   147-186; p_lnspec.cpp:3991-4005, 3974-3980; codegen_doom.cpp:299-312, 458-459; maploader.cpp:2873-2896,
+   2860-2864, 2955-2973, 3043-3171; p_acs.cpp:6837-6840, 7021-7024, 85-473, 4784-4792; p_acs.h:43-54;
+   constants.zs:1267-1282, 1326-1332; p_map.cpp:6154-6190; udmf.cpp:1926-1965; strifedialogue.cpp:100-147;
+   mapdata.zs:664-665, 259-260; hw_openxrdevice.cpp:540-549, :702-716; p_actionfunctions.cpp:2926-2941;
+   GLES3JNIActivity.java:268-294; p_setup.cpp:610-618; codegen.cpp:5839-5857; compatibility.cpp:214-216.
+
+After the edits the report has 767 prose citations. The 46 added in this pass were each opened
+(listing in the session; every one resolves to the line named).
+
+PART 2 - THE SECOND READER'S NEW CLAIMS, RE-READ FROM THE CODE
+(a) Runtime LevelPostProcessor side door (section 8.7).                         HOLDS, WITH ADDITIONS
+  Class: `class LevelPostProcessor native play`, no `abstract` (level_postprocessor.zs:2); native
+    IMPLEMENT_CLASS(DLevelPostProcessor, false, false) (postprocessor.cpp:65).
+  `new`: FxNew::Resolve refuses only an abstract class or a scope mismatch (codegen.cpp:5839-5857);
+    BuiltinNew the same at run time (5870-5891). The class is play scope, so `new` from play code is legal.
+    A new object is zero-filled (dobjtype.cpp:426-433) and the native class has no constructor
+    (postprocessor.cpp:57-63): loader and Level start null.
+  `level` field: `protected native LevelLocals level`, not readonly (level_postprocessor.zs:4; export
+    postprocessor.cpp:618). A native struct type in a field or parameter is a pointer
+    (zcc_compile.cpp:2229-2233). Pointer sources: a LevelLocals parameter (scriptutil.zs:154 does this) or
+    any thinker's `Level` field (doombase.zs:187).
+  What each native dereferences:
+    OffsetSectorPlane, SetSectorPlane: Level->sectors behind a bounds test (postprocessor.cpp:106, 126).
+    ClearSectorTags, ClearLineIDs: Level->tagManager (151, 172); the manager tests the index
+      (p_tags.cpp:85, 107).
+    None of the four reads `loader`. With a valid `level` none crashes for any argument. With a null
+      `level` all four are a native null dereference.
+    AddSectorTag, AddLineID (postprocessor.cpp:155-166, 176-187): no immediate crash, but at runtime the
+      entry goes after the end marker and is never hashed (p_tags.cpp:48-75, 161-193); for a sector with no
+      tags the per-sector scan then reads past the end of the array (p_tags.cpp:231-243). Corrupts; do not use.
+    SetVertex, SetLineVertexes, FlipLineSideRefs, SetLineSectorRef, vertex-Z and thing natives: null
+      `loader` dereference (postprocessor.cpp:192, 470, 561, 586, 607). Crash.
+    ClearSectorTags side effect found: the start index still points at the blanked entries, so
+      GetFirstSectorTag returns -1 instead of 0 (p_tags.cpp:213-222).
+  Stale after a plane equation is rewritten at runtime (the second reader had these as "not traced"):
+    1 drawn flat: vertices are re-made only when the plane's TexZ differs from the cached value
+      (hw_vertexbuilder.cpp:454-466, 419-434). SetSectorPlane does not change TexZ (postprocessor.cpp:116-145),
+      so the flat stays where it was while walls (hw_walls.cpp:2206-2209) and physics use the new plane.
+      Sector.SetPlaneTexZ(pos, z, true) with a new z forces the rebuild (mapdata.zs:552; r_defs.h:995-1000).
+    2 per-vertex height lists: re-made only for dirty vertices (hw_walls.cpp:2161-2162;
+      p_sectors.cpp:1632-1661); only the TexZ setters dirty them (r_defs.h:1002-1007, 1126-1136).
+    3 actor floorz/ceilingz: refreshed by P_ChangeSector (p_map.cpp:7308-7464), which every mover step
+      calls (dsectoreffect.cpp:175) and this path never does. No re-seating, no crush test.
+    4 3D floors and light lists: P_Recalculate3DFloors is called from P_ChangeSector (p_map.cpp:7344, 7369).
+    5 sector portals: CheckPortalPlane from P_ChangeSector (p_map.cpp:7366, 7430); script can call
+      Sector.CheckPortalPlane itself (mapdata.zs:513).
+    6 attached 3D midtextures and linked sectors: only through MoveAttached (dsectoreffect.cpp:132-146).
+    7 SECMF_OVERLAPPING: re-tested only by the TexZ setters (r_defs.h:995-1007; p_sectors.cpp:1341-1351).
+    8 no interpolation.
+    Also: the normal is stored as given, no normalising, no sign test (postprocessor.cpp:127-141).
+    Plane equations are saved fields (p_saveg.cpp:290-291); what a load shows afterwards was not traced.
+  Not traced: whether a ZScript compiler rule outside the lines read rejects the subclass (nothing run).
+  Report: section 8.7 rewritten with the above; go/no-go row 15, walls table tilt row and Not settled 5
+  now name the stale state.
+(b) A_SetRoll / A_SetAngle / A_SetPitch guards.                                 HOLDS
+  A_SetAngle 2907-2910 and A_SetPitch 2938-2941 test player->PlayInVR; A_SetRoll 2967-2971 does not, so it
+  returns for any player's own pawn. All three read `self->player` and compare player->mo with the resolved
+  pointer (p_actionfunctions.cpp:2903-2907, 2934-2938, 2964-2968), so a call from another actor with a
+  pointer to the player is not stopped. Added: that call reaches AActor::SetAngle, which also raises the
+  yaw reset for a player (p_mobj.cpp:3717-3720), so the view follows.
+(c) doomYaw / resetDoomYaw.                                                     HOLDS
+  ZScript: `native bool resetDoomYaw;` in struct PlayerInfo, not readonly (player.zs:3060). Native export
+  DEFINE_FIELD_X(PlayerInfo, player_t, resetDoomYaw) (p_user.cpp:1867); member d_player.h:362. Stock scripts
+  write it (weaponfist.zs:85 and nine other weapon/monster files; player.zs:1344, 1353). So it is exposed
+  and writable.
+  Engine: doomYaw is advanced by the headset delta and written to the view (hw_openxrdevice.cpp:739,
+  745-750); re-read from the camera actor only when the global is set (554-557); the global is raised by
+  the per-player field, menus, console, pause (559-566), level set-up (p_setup.cpp:590), teleports
+  (p_teleport.cpp:198, 447, 642), AActor::SetAngle for a player when the angle changes
+  (p_mobj.cpp:3695-3721; ACS SetActorAngle calls it, p_acs.cpp:5077-5085), and a line-portal crossing
+  (p_map.cpp:2694). A plain ZScript `angle` write sets nothing.
+  Wrapper: owns the global (QuestZDoom QzDoom_OpenXR.cpp:44), sets it at start-up (229) and on each snap
+  turn (VrInputDefault.cpp:278, 288), and gives the engine one yaw = headset yaw + snap-turn total
+  (QzDoom_OpenXR.cpp:218). It never reads the pawn angle.
+  MovePlayer clears the per-player field at the start of each tic (player.zs:1344), so the report's advice
+  to set it after the pawn's own tick stands.
+  Report: section 22 now cites the native export, the level set-up raiser and the wrapper yaw line.
+(d) Line_Mirror and Line_Horizon read live from Line.special.                   HOLDS
+  Renderer: hw_walls.cpp:1346 (mirror; also needs a one-sided mid-texture wall and gl_mirrors) and 2211
+  (horizon). Playsim, Line_Horizon only: p_mobj.cpp:1620, 2378, 6986; p_map.cpp:3626, 4951-4975, 5814;
+  p_destructible.cpp:806. Nothing under src/maploader names either special, so nothing clears the number.
+  Both table slots are LS_NOP (p_lnspec.cpp:3601, 3774), so calling does nothing; assigning does.
+  Report: section 4.3 extended; walls table "load-time special" row now names the two exceptions.
+
+PART 3 - GO/NO-GO TABLE AND WALLS TABLE AGAINST THEIR SECTIONS
+All 29 go/no-go rows and all 13 walls rows were read against the section each points to.
+No verdict (EXISTS / BUILDABLE / HACK / WALL) changed. Six rows did not agree in detail and were edited:
+ - go/no-go 3: "236 working line specials" -> 236 with a handler, one of which (PointPush_SetForce) only
+   returns false (section 4.1 says so).
+ - go/no-go 14: "six ways" to author slopes -> seven in the map plus one from a mod at load (section 10
+   lists eight rows).
+ - go/no-go 15 and walls "tilt" row: side door now says what is not refreshed (section 8.7).
+ - go/no-go 29: added the third path the walls table and section 22 already give (angle write +
+   player.resetDoomYaw = true).
+ - walls "use a load-time special at runtime": added the Line_Mirror / Line_Horizon exception that
+   sections 4.3 and 12.4 state.
+Other prose edits: fact 12 "three places only" -> "a few places only (full list in section 22)" (section 22
+lists six); section 22 teleport row names the three functions (the old text called line 642 a
+"height-adjusting teleport"; it is EV_SilentLineTeleport); section 19 MapMarker row (WRONG above).
+
+VERDICT CHANGES IN THIS PASS
+ - MapMarker "activate to show": WRONG -> reversed by code reading.
+ - Side-door stale state: "not traced" -> traced (flat, vertex heights, actor heights, 3D floors, portals,
+   attached midtextures, overlap flag are not refreshed).
+ - No go/no-go or walls verdict changed.
+
+NOT DONE
+ - Nothing was run. The side door, the MapMarker direction and the runtime mirror are code reading only.
+ - The generated tables and `key (line)` lists were not re-checked (second reader: all rows by script).
+ - Long ranges were not read line by line unless listed above as opened in full.
+ - Statements of the form "search run: grep ..." were re-run only for P_Add3DFloor, SetInterpolation,
+   Line_Mirror/Line_Horizon and resetDoomYaw.
