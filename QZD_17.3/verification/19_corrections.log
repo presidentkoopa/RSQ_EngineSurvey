@@ -1,0 +1,187 @@
+19_HUD_UI.md - independent citation check (round 2; no earlier checker of this report)
+Date: 2026-12-08
+Engine: /home/claude/engines/qzd, tag qzd17.3. Wrapper: /home/claude/engines/qzd_wrapper (QuestZDoom, tag qzd17.3).
+Also read: /home/claude/engines/qzd_wrapper/assets/, /home/claude/engines/qzd_bundled_mods/.
+Read-only, source reading only; nothing was compiled or run.
+Seed: 19  (random.seed(19); random.sample(engine, 32) + random.sample(wrapper, 8))
+
+STEP 1 - CITATIONS
+Extracted with a script: every backticked `path:line` and shorthand `:line` outside code fences,
+shorthand resolved from the nearest file named before it on the line or above (table columns resolved
+by hand where the script picked the wrong column).
+Total 1787 before the fixes (report header says 1785), 1789 after. 47 point into the wrapper
+(QuestZDoom: prefix or a wrapper file name: TBXR_Common, QzDoom_OpenXR, VrInputDefault, VrInputCommon,
+OpenXrInput, assets/commandline, bundled mods).
+
+STEP 2/3 - THE 40 SAMPLED CITATIONS
+ #  line  citation (resolved)                                             verdict
+ 1  L76   QuestZDoom:.../TBXR_Common.cpp:2150-2180                          OK  quad layer 4.0 x 4.5, both eyes
+ 2  L148  src/p_conversation.cpp:435                                        OK  menuactive = MENU_OnNoPause
+ 3  L153  QuestZDoom:.../QzDoom_OpenXR.cpp:107-110                          OK  VR_UseScreenLayer = virtual screen || cinemamode
+ 4  L158  QuestZDoom:.../TBXR_Common.cpp:2176                               OK  size {4.0f, 4.5f}
+ 5  L213  gl_postprocess.cpp:138-143                                        OK  one AdjustHud then Draw2D(false) per eye
+ 6  L322  base.zs:560                                                       OK  Screen.DrawTexture decl
+ 7  L342  base.zs:581                                                       OK  Screen.ClearStencil decl
+ 8  L345  shared_sbar.cpp:205                                               OK  _Screen DrawFrame native
+ 9  L361  v_drawtext.cpp:437                                                OK  HasBegun2D abort in DrawText
+10  L405  base.zs:409                                                       OK  DTA_ShadowColor
+11  L457  v_draw.cpp:1373                                                   OK  case DTA_ViewportWidth
+12  L459  v_draw.cpp:1194                                                   OK  case DTA_CenterOffsetRel
+13  L460  v_draw.cpp:1174                                                   OK  case DTA_TopLeft
+14  L573  statusbarcore.zs:58                                               OK  DI_ITEM_VOFFSET 0x180000
+15  L574  statusbarcore.zs:59                                               OK  DI_ITEM_VMASK
+16  L588  statusbarcore.zs:75                                               OK  DI_ITEM_OFFSETS
+17  L633  vmthunks.cpp:2053                                                 OK  DBaseStatusBar Tick native
+18  L667  statusbar.zs:478                                                  OK  GetSelectedInventoryAmount
+19  L704  statusbar.zs:100                                                  OK  HUDMessageBase.Tick
+20  L705  hudmessages.cpp:77                                                OK  ScreenSizeChanged native
+21  L748  sbarinfo_commands.cpp:3596                                        OK  SBARINFO_DRAWMUGSHOT dispatch
+22  L814  shared_hud.cpp:107-111                                            OK  hud_althud_forceinternal
+23  L853  base.zs:235                                                       OK  NotifyFontScale
+24  L980  optionmenuitems.zs:1097                                           OK  TextField Init
+25  L989  reverbedit.zs:123                                                 OK  ReverbSelect Init
+26  L1005 listmenuitems.zs:102                                              OK  StaticPatch Init (desc first)
+27  L1036 menu.zs:143                                                       OK  GetCurrentMenu
+28  L1065 optionmenu.zs:185                                                 OK  OnUIEvent override
+29  L1069 imagescroller.zs:35                                               OK  ImageScrollerDescriptor
+30  L1074 menu.cpp:1057-1060                                                OK  CCMD closemenu
+31  L1137 v_draw.cpp:1020-1038                                              OFF the tags only set virtWidth/virtHeight; the
+                                                                                scaling of position and size is at :763-767
+32  L1410 alt_hud.zs:39                                                     OK  hudwidth, hudheight
+33  L1951 menu.zs:96                                                        OK  class Menu native ui
+34  L1967 QuestZDoom:.../VrInputCommon.cpp:34-37                            OK  buttons -> Joy_GenerateButtonEvents (key events)
+35  L1980 QuestZDoom:.../VrInputDefault.cpp:344-347                         OK  KEY_PAD_A
+36  L1986 QuestZDoom:.../OpenXrInput.cpp:363                                OK  backAction bound to left menu click only (Touch profile)
+37  L1986 menu.cpp:853                                                      OK  untranslated key-down eaten after CallResponder
+38  L1988 QuestZDoom:.../VrInputDefault.cpp:526-564                         OK  KEY_JOYAXIS5-8 with grip held
+39  L2220 hw_openxrdevice.cpp:541-549                                       OK  screen layer switch
+40  L2221 QuestZDoom:.../TBXR_Common.cpp:2168-2177                          OK  quad position and size
+Result: 40 checked (32 engine, 8 wrapper). OK 39 / OFF 1 / WRONG 0 / MISSING 0.
+OFF+WRONG = 1, under the round-2 threshold of 2, so no full audit.
+
+STEP 4 - CHALLENGED CLAIMS (code read independently, both trees)
+(a) HUD quad 28 x 33 degrees; stock notify / centre-print text only a few buffer pixels tall.
+    HOLDS, numbers corrected.
+    getHUDProjection (hw_openxrdevice.cpp:268-316): pixels -> [-1,1] (:308-309), x vr_hud_scale (:301-305),
+    pushed to vr_hud_distance (:299-300), rotations about the head (:284-294), y x pixelstretch 1.2
+    (:281-282), identity view (:335). Defaults hw_vrmodes.cpp:131-136 (0.25, 1.4, 1.0, 10, false, true);
+    no __MOBILE__/Android override, nothing in the wrapper, commandline.txt, profiles or bundled mods sets
+    any vr_hud_*, uiscale, con_scaletext or hud_scale. Width 2*atan(0.25) = 28.1 deg; height with the
+    10-degree swing and stretch: top +4.8, bottom -28.2 = 33.0 deg. Canvas = eye buffer pixel count
+    (TBXR_Common.cpp:1486-1487 -> glvideo.cpp:227-241; eye viewport hw_openxrdevice.cpp:391-403).
+    Error found: the report used "a quarter, in each direction". Vertically the quad is 1.2 x taller, so
+    with t ~ 1 a canvas pixel is ~0.3 of a buffer pixel down, not 0.25. Notify line (GetUIScale 2 at the
+    report's assumed 1800 x 1980, v_draw.cpp:152-170; 8 px font, c_notifybuffer.cpp:147-161, sbar.h:49-52)
+    = 16 canvas px = ~5 buffer px (report said ~4); HUD digits 40 px = ~12 (report ~10). Conclusion
+    ("a few buffer pixels", edge of legibility) holds.
+(b) Clip rectangles mis-clipped on the HUD quad.                                        HOLDS
+    Scissor set only when the quad crosses the clip (v_2ddrawer.cpp:507-518), applied in window pixels via
+    ScreenToWindowX/Y (hw_draw2d.cpp:141-158, v_framebuffer.cpp:232-240); the HUD matrix moves only the
+    vertices. Worked example: a bar at canvas centre is drawn inside the unchanged scissor (no clip); near
+    the edge it lands outside the scissor (removed).
+(c) Canvas as wrist panel: VR replay skips the canvas's viewport and projection, drops Dim.
+    HOLDS (19 is right; 12 §11 and 16 §15 overstate - see "Corrections for other reports").
+    Canvas pass: hw_entrypoint.cpp:376-389 calls Draw2D(&canvas->Drawer, ..., 0, 0, w, h) with
+    outside2D false (default, v_draw.h:340). Draw2D sets viewport and Set2D projection only when
+    !IsVR() (hw_draw2d.cpp:66-72); GetVRMode(true) on Quest is the OpenXR mode (vr_mode forced 15,
+    hw_vrmodes.cpp:56-61; mono only for the software renderer, hw_vrmodes.cpp:223, d_main.cpp:2879-2882),
+    IsVR true (hw_openxrdevice.h:74). RenderTextureView binds the texture FBO and sets no GL viewport
+    (gl_framebuffer.cpp:262-276, gles_framebuffer.cpp:240-254, gl_hwtexture.cpp:301-308);
+    SetViewportRects(&bounds) only stores rects (v_framebuffer.cpp:166-176). Viewpoint buffer was just
+    Clear()ed (hw_entrypoint.cpp:366, hw_viewpointbuffer.cpp:120-136) with nothing bound for the canvas,
+    so the stale binding from the last flush is used; last glViewport is the previous frame's eye-sized
+    present (gl_postprocess.cpp:193, wrapper TBXR_Common.cpp:2018). Both backends share hw_draw2d.cpp.
+    Canvas.Dim tagged outside-2D in VR (v_draw.cpp:1740-1742, :1788-1798), skipped (hw_draw2d.cpp:125-132).
+(d) 2D crosshair is a WALL in VR.                                                       HOLDS for the engine crosshair; one sentence softened
+    DrawCrosshair returns when IsVR() (shared_sbar.cpp:997-1003); only callers d_main.cpp:1100,
+    shared_sbar.cpp:1093; nothing else draws one (AdjustHud's crosshair comment has no code,
+    hw_openxrdevice.cpp:327). The report said a mod-drawn crosshair "would sit at the centre"; a mod can
+    place it anywhere on the quad, but it stays head-locked at the quad's stereo depth. Reworded as a HACK.
+(e) Menu input: A/B/X, sticks, thumb rest; only the left menu click bound on Touch; menu button eaten;
+    WantEscape null; B closes.                                                          HOLDS
+    OpenXrInput.cpp:363 (Touch: left only; Pico binds both, :308-309; read into xrButton_Enter :458, :476;
+    posted as KEY_ESCAPE VrInputDefault.cpp:48-49). d_event.cpp:91 WantEscape test; slot 49 in
+    i_interface.h maps to the nullptr at d_main.cpp:3774. C_Responder ignores non-GUI events
+    (c_console.cpp:1155-1161). M_Responder: KEY_ESCAPE not in the table (menu.cpp:770-831), goes to
+    OnInputEvent, key-down eaten (:853). Default OnInputEvent returns false (menu.zs:265-268); only message
+    boxes and the bind prompt override it. KEY_PAD_B -> MKEY_Back -> Menu.MenuEvent closes (menu.zs:177-184);
+    OptionMenu/ListMenu/ImageScroller/TextEnter pass MKEY_Back to Super. Defaults checked:
+    vr_secondary_button_mappings true, vr_two_handed_weapons true, vr_snapTurn 45 (hw_vrmodes.cpp:115-119);
+    the report's table conditions match. 30_GAME_FLOW §15.5 already says the same now: settled, no conflict.
+(f) Text entry through a capitals-only 13 x 5 grid; no pointer or keyboard.             HOLDS, one WALL row corrected
+    textentermenu.zs:37-42, :61-66, :225-236. No EV_GUI/D_PostEvent/mouse in the wrapper; Java has no
+    KeyEvent/InputMethod handling; nosdl i_input.cpp:34-52 empty. But "lower-case text" was listed as a
+    WALL: a mod can write its own grid menu (GenericMenu + MenuEvent) with any characters. Moved to
+    BUILDABLE in §11.7 and the walls row.
+(g) Automap uses its own larger quad.                                                  HOLDS
+    getHUDValue (hw_openxrdevice.cpp:262-266) with automapactive && !vr_automap_use_hud; defaults
+    hw_vrmodes.cpp:139-145 -> 0.8 x 0.96 m at 1 m = 43.6 x 51.3 deg; whole 2D list switches.
+(h) Menu/cutscene: base VRMode::SetUp overwrites AttackPos/OffhandPos with a body fallback. HOLDS
+    hw_vrmodes.cpp:432-447 writes PosAtZ(shootz) and view angles whenever r_viewpoint.camera has a player;
+    called by super::SetUp at hw_openxrdevice.cpp:523, which runs from RenderViewpoint
+    (hw_entrypoint.cpp:143) in a level with a menu open and from the flush for non-level states
+    (gl_postprocess.cpp:125-126); the hand copy is gated at :568. 30_GAME_FLOW §15.2 now agrees.
+(i) SBARINFO keyword lists match the parser; the 54 menu item classes are complete.   HOLDS
+    Script compared every sc.Compare string inside each command class's range with the report's list:
+    all 27 commands match exactly, class lines match. Top-level (sbarinfo.cpp:400-416), bar types
+    (:418-430), command table (sbarinfo_commands.cpp:3558-3570), gamemode names (:1861-1864), createpopup
+    (none is TK_None) match. Menu items: grep of "class OptionMenuItem*/ListMenuItem*/ImageScrollerPage*"
+    in wadsrc/static/zscript gives 54 classes; all 54 appear in the report (37 option rows, 12 list rows,
+    2 scroller rows, plus the three bases in the text). No item classes in wadsrc_extra/bm/lights.
+(j) Notify lines drawn only when the console is closed.                                HOLDS
+    c_console.cpp:592-596: ConsoleState == c_up && gamestate == GS_LEVEL; called each frame from
+    DrawOverlays (d_main.cpp:920-924).
+
+STEP 5 - CODE EXAMPLES
+Names grepped in wadsrc/static/zscript and the parsers: RenderOverlay/UiTick/InterfaceProcess
+(events.zs:181, :195, :200), SendNetworkEvent/SendInterfaceEvent (:225, :228), Screen/Canvas calls
+(base.zs:522-583), TexMan.GetCanvas/GetScaledSize (base.zs:325, :320), HUDFont.Create, BeginHUD,
+DrawString, FormatNumber, GetArmorAmount, GetCurrentAmmo (multi-return, first value used),
+DrawInventoryIcon (statusbar.zs:345, :431, :796), DrawHudText (alt_hud.zs:120), AttachMessage, ProcessNotify,
+GenericMenu.Init (menu.zs:383), DontBlur (:138), DrawOptionText (:361), OptionMenuItem.Init/mLabel
+(optionmenuitems.zs:37-45), Draw/Selectable (menuitembase.zs:24, :37), InputEvent.Type_KeyDown and
+Key_Pad_RTrigger (inputevents.zs:90, :232; = KEY_PAD_RTRIGGER 0x1BF keydef.h:132), PlayerNumber
+(actor.zs:725), ui field qualifier (zcc_compile.cpp:1532), resetcvar takes several names
+(c_cvars.cpp:1656-1676), SBARINFO drawnumber alignment(...) form (sbarinfo_commands.cpp:1244-1257).
+One error: §4.4 RSDrawBar passed DTA_SrcWidth as a 0..1 fraction; the parser divides the value by the
+texture's display width (v_draw.cpp:1142-1143; default srcwidth 1.0 at :907 is already normalised), so
+the example drew a sliver. Fixed. All other examples use only names that exist at the tag.
+
+FIXES (before -> after)
+1. §1 fact 7: "about a quarter of an eye-buffer pixel, so text needs a scale of 4 or more"
+   -> "about a quarter ... across and about 0.3 of one down, so text needs a scale of 3 to 4 or more".
+2. §2.5: "covers vr_hud_scale/(vr_hud_distance x t) of the buffer width ... one quarter" -> adds "and 1.2
+   times that of the buffer height ... one quarter across and about 0.3 down"; bullets: "in each
+   direction" -> "across and about 0.3 of one down"; "scale of about 4" -> "about 3 to 4"; "about 2
+   buffer pixels" -> "about 2 to 3".
+3. §2.5: HUD digits "about 10 buffer pixels" -> "about 12"; notify "about 4" -> "about 5".
+4. §4.2 (OFF #31): "(v_draw.cpp:1020-1038)" -> "(v_draw.cpp:1020-1038, applied at :763-767)".
+5. §4.4 example: "DTA_SrcWidth, frac, // source rectangle is in 0..1 units (defaults at v_draw.cpp:905-908)"
+   -> "DTA_SrcWidth, frac * TexMan.GetScaledSize(tex).X, // in texture pixels; the parser divides by the
+   display width (v_draw.cpp:1142-1143)".
+6. §8.1: "it would sit at the centre of the head-locked HUD quad, not where the gun points" -> lies on the
+   head-locked quad, at the quad's stereo depth (~0.71 m), inside 28 x 33 deg: at best a HACK.
+7. §11.7: added that the stock grid cannot take other characters (Chars const, private Init,
+   textentermenu.zs:42, :61) but a mod's own GenericMenu grid can: BUILDABLE, S.
+8. Walls table: "Keyboard input on Quest (hotkeys, console typing, lower-case text)" -> "(hotkeys, console
+   typing)"; workaround adds "lower case through a mod's own grid menu (§11.7)".
+9. §12 last bullet: "30_GAME_FLOW §15.2 says "not written"" -> "now says the same".
+10. Conflicts 5 and 6 (30_GAME_FLOW §15.5 and §15.2): rewritten as "no conflict now"; that report has been
+    corrected since 19 was written and now matches §11.1 and §11.6 here.
+No "not settled" items were added. No "not in this repository" claims exist in the report; the wrapper
+items it leaves open (canvas size, FOV) come from the OpenXR runtime and are not in either tree.
+
+Corrections for other reports
+- 12_MODEL_LOOKS §0 row 22 and §11: "A ZScript-drawn canvas texture as a model skin | EXISTS" -> "declared
+  API EXISTS; on Quest the canvas replay runs with no viewport or 2D projection of its own and drops Dim,
+  by code reading; confirm on device (19_HUD_UI Not settled 1)". Citation: hw_draw2d.cpp:66-72, :125-132;
+  hw_entrypoint.cpp:376-389; gl_framebuffer.cpp:262-276; hw_vrmodes.cpp:56-61; hw_openxrdevice.h:74.
+- 16_RENDERING_WORLD §15, third bullet: "A ZScript canvas texture ... is the way to draw 2D content into the
+  world" -> add "but on Quest the canvas pass is unverified: viewport and projection are not set when the
+  VR mode is active and Dim is dropped (19_HUD_UI §10.2)". Citation: as above.
+- 30_GAME_FLOW: none; §15.2 and §15.5 already agree with the source.
+
+VERDICT
+Fit to publish with the fixes above. The go/no-go and walls verdicts hold on the code; the only verdict
+that changed is lower-case text entry (WALL -> BUILDABLE). The two numerical claims (quad size, text
+size in buffer pixels) were redone; the conclusions stand with slightly larger pixel counts.
