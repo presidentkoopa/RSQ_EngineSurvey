@@ -1,0 +1,225 @@
+29_LUMPS.md - independent citation check (round 2)
+Date: 2026-12-08
+Engine: /home/claude/engines/qzd, tag qzd17.3. Wrapper: /home/claude/engines/qzd_wrapper (QuestZDoom, tag qzd17.3).
+Bundled mods: /home/claude/engines/qzd_bundled_mods. Read-only, source reading only; nothing was run.
+Seed: 29  (random.seed(29); random.sample(<citations outside section 2>, 40))
+
+STEP 0 - COMPLETENESS AGAINST THE WRITER'S PARTS
+/home/claude/work/29_parts/a.md..g.md concatenated (one blank line between parts) is byte-identical to the
+report as found (diff shows only the trailing newline). Nothing from the parts was missing. Sections 0-14,
+"The walls", "Not settled" and "Conflicts with other reports" were all present and complete. No TODO or
+placeholder text. Section 2 (master list) and section 3 (archive formats) were complete as text but section 2
+missed some names (see STEP 4a) and had two wrong rows (see STEP 2).
+
+STEP 1 - CITATIONS
+Extracted with the writer's script /home/claude/work/29_audit/audit.py (run unchanged into /tmp/v29), which
+resolves shortened names from the last full path or a unique basename. Every basename resolved to exactly one
+file; no backticked `x:NN` string escaped the pattern.
+Total 954 before the fixes (all resolved, 0 missing lines). 994 after the fixes (all resolved).
+Section 2 holds 161 of the 954 (report lines 121-288); the other 793 are the pool for the sample.
+
+STEP 2 - EVERY CITATION IN SECTION 2 (161), read beside its sentence
+Line content: 161 / 161 point at the code they describe (OK). Three single-line citations land on comments
+on purpose (p_openmap.cpp:85 the commented-out SCRIPTS entry; p_interaction.cpp:140-146 and
+GLES3JNIActivity.java:336-337 elsewhere) and are correct.
+Merge rule ("all" FindLump loop / "last" CheckNumForName) re-derived for every row from the call: holds for
+every row except:
+  WRONG  PNAMES/TEXTURE1/TEXTURE2 row "per archive: the copy in this archive or the nearest earlier one".
+         Only PNAMES uses exact=false; TEXTURE1/2 use the default exact=true (fs_filesystem.h:58), so they
+         come only from the archive being scanned (texturemanager.cpp:914, 926-927; filesystem.cpp:503-531).
+  WRONG  DEFBINDS row placed after KEYCONF under "Rows are in the order the engine parses them". DEFBINDS is
+         read in C_SetDefaultKeys (c_bind.cpp:737-776) from C_SetDefaultBindings (gameconfigfile.cpp:821),
+         i.e. DoKeySetup at d_main.cpp:3356, right after CVARINFO and before LANGUAGE. Row moved.
+  WRONG  Header "The first search gives 320 call sites, 111 of them with a literal name". Re-running the
+         stated grep: 273 lines outside src/common/filesystem/ (323 with it), 129 with a literal in the call.
+         The writer's 320 came from 29_lookups.txt, which also counted ReadFile lines.
+Also checked by reading: IWADINFO (temporary file system of base archives, d_iwad.cpp:321-341), GAMEINFO
+(CheckGameInfo, last one), DEFCVARS (loop breaks at the first lump past GetLastEntry(GetMaxIwadNum)),
+COMPLVL (Doom only), MAPINFO/ZMAPINFO/UMAPINFO skips, TEXTURES/HIRESTEX per archive, SBARINFO (all parsed;
+bar chosen by shared_sbar.cpp:321-329), GLDEFS + per-game name in one FindLumpMulti pass, DEHSUPP (archive 0
+only; LoadDehSupp false disables patching), XHAIRS rename, S_SKIN anyns, SNDINFO directory walk, fonts
+(atomic folder, newest archive), shaders (CheckNumForFullName(name, 0) = archive 0 only), after_iwad.
+
+STEP 3 - THE 40 SAMPLED CITATIONS (outside section 2; 5 are QuestZDoom:)
+ #  report line  citation                                                         verdict
+ 1  L104   src/scripting/thingdef.cpp:434-438                                      OK  I_Error after ZScript errors
+ 2  L296   filesystem.cpp:339                                                      OK  directory test
+ 3  L369   filesystem.cpp:170-171                                                  OK  cut at last dot
+ 4  L392   src/r_data/colormaps.cpp:107-111                                        OK  colormaps namespace consumer
+ 5  L393   p_acs.cpp:1933                                                          OK  ACS library lookup
+ 6  L429   file_wad.cpp:171-178                                                    OK  WAD marker pairs
+ 7  L530   resourcefile.cpp:503                                                    OK  "filter/" + name + "/" prefix
+ 8  L583   gl_shader.cpp:385-388                                                   OK  archive-0 shader lookup
+ 9  L590   resourcefile.cpp:253-282                                                OK  NormalizeFileName
+10  L615   d_main.cpp:1918-2042                                                    OK  ParseGameInfo
+11  L622   d_main.cpp:2457-2473                                                    OK  renameAll = -oldsprites || nospriterename
+12  L688   findfile.cpp:224-285                                                    OK  BaseFileSearch order
+13  L707   d_main.cpp:3349-3354                                                    OK  exec->ExecCommands after CVARINFO
+14  L715   texturemanager.cpp:937-1046                                             OK  AddTexturesForWad order
+15  L752   gldefs.cpp:2114                                                         OK  InitializeActorLights
+16  L789   stringtable.cpp:297-305                                                 OK  [ header, 2/3 chars
+17  L790   stringtable.cpp:319-324                                                 OK  default selects default_table
+18  L791   stringtable.cpp:333                                                     OK  other codes dropped after * / default
+19  L878   stringtable.cpp:606-607                                                 OK  $$ redirect
+20  L897   QuestZDoom:assets/mods/laser-sight-0.5.5-vr.pk3:keyconf.txt:1           OK  AddKeySection "$M8F_LS_COMMANDS_CAPTION"
+21  L901   p_acs.cpp:8533-8539                                                     OK  PCD_PRINTLOCALIZED
+22  L906   s_advsound.cpp:676-678                                                  OK  $ starts a SNDINFO command
+23  L912   stringformat.cpp:283-298                                                OK  LocalizeString
+24  L953   p_interaction.cpp:280-286                                               OK  GetObituary after the two labels
+25  L982   thingdef_parse.cpp:307-353                                              OK  ParseEnum
+26  L983   thingdef_parse.cpp:1044-1146                                            OK  ParseActorHeader
+27  L1087  thingdef_parse.cpp:1322-1346                                            OK  old decorations
+28  L1108  d_dehacked.cpp:2487                                                     OK  PatchMisc
+29  L1128  d_dehacked.cpp:3427-3440                                                OK  DEHSUPP refused outside archive 0
+30  L1182  p_acs.cpp:1923-1944                                                     OK  LoadDefaultModules
+31  L1184  maploader.cpp:3002                                                      OK  per-map LoadDefaultModules
+32  L1199  QuestZDoom:GLES3JNIActivity.java:209-225                                OK  all-files access request
+33  L1222  QuestZDoom:GLES3JNIActivity.java:335-338                                OK  hasIWADs from wads/
+34  L1279  profiledef.cpp:70                                                       OK  "No profile" with empty name
+35  L1311  QuestZDoom:...laser-sight-0.5.5-vr.pk3:zscript/m8f_ls_laser.zs:16-47    OFF only 3 of the 5 classes named are
+           there; m8f_ls_EventHandler is at zscript/m8f_ls_event_handler.zs:16, m8f_ls_Settings at
+           zscript/m8f_ls_settings.zs:16. Both added.
+36  L1312  QuestZDoom:...laser-sight-0.5.5-vr.pk3:menudef.txt:44                   OK  AddOptionMenu OptionsMenu
+37  L1389  resourcefile.cpp:694-699                                                OK  READER_CACHED reads whole entry
+38  L1419  texturemanager.cpp:971-974                                              OK  root images in zips skipped
+39  L1429  stringtable.cpp:166                                                     OK  allMacros.Clear per LMACROS lump
+40  L1479  thingdef_parse.cpp:1130                                                 OK  ScriptMessage, non-fatal
+Result: 40 checked (35 engine, 5 wrapper/bundled). OK 39 / OFF 1 / WRONG 0 / MISSING 0.
+Two or fewer OFF/WRONG, so the round-2 full-audit trigger did not fire; section 2 was audited in full anyway
+(STEP 2), and the task's challenges (STEP 4) found further errors by reading the code.
+
+STEP 4 - CHALLENGES (code read independently, both trees)
+(a) Master list complete?  NO, now fixed. Grep of src/ for the listed functions found names the report missed:
+    - MAP01, maps/map01.wad, maps/map01.map: IWAD-only probe setting GI_MAPxx (d_main.cpp:2082-2084, call
+      d_main.cpp:3321). Added to 2.1.
+    - FONTA33, STCFN033, STCFN065, STBFN033: graphics-namespace font probes (doomfont.h:21, 35-38, 66). Added
+      to the font row.
+    - D_LOGO: Strife title music probe (d_main.cpp:1429-1436). Added to 2.2.
+    - STARTUP0 and STRTPA1..STRTBOT: raw start pictures recognised by name (startuptexture.cpp:55-64,
+      122-150). Added to the STARTUP row.
+    - palette.dat + tilesNNN.art: Build tiles (buildloader.cpp:258-296; also r_swcolormaps.cpp:354 with
+      blood.pal, but the Quest build has -DNO_SWRENDERER, mobile/Android_src.mk:15). Added to 2.3.
+    - shaders_gles/glsl/func_defaultmat.fp, func_defaultmat2.fp, func_defaultlight.fp: archive 0 only
+      (gles_shader.cpp:438-471). Added to the shaders row.
+    - USDF dialogue `include = "...";` (usdf.cpp:603-608): added to the include row (the walls table list of
+      parsers without includes is still right: MENUDEF, SNDINFO, LANGUAGE, CVARINFO, KEYCONF, ANIMDEFS,
+      DECALDEF have none).
+    - Names taken from other lumps: automap arrows/keys (am_map.cpp:863, 898-901), gameinfo statusbar
+      (sbarinfo.cpp:446-448), intermission script / id24 animation (wi_stuff.cpp:520, 752-760), DEMOn and
+      -playdemo (d_main.cpp:1536, 1585-1586; g_game.cpp:3052). Added to 2.4.
+    Not added (no mod-facing content): ARTIINVU (Hexen sprite rename, d_main.cpp:2476), DSEMPTY (sound 0
+    name, s_advsound.cpp:598), binary map lump names skipped by the texture scan (texturemanager.cpp:977-990,
+    now named in the section 2 header), console listing commands (d_main.cpp:4180-4191).
+(b) DEFCVARS refused outside IWAD/base files.  HOLDS. d_defcvars.cpp:46-54: FindLump loop in ascending order;
+    the first lump past GetLastEntry(GetMaxIwadNum()) prints the red line and breaks, so every mod copy is
+    ignored and base copies before it are read. (Edge: lastlump is lump+1, so a DEFCVARS that is the very last
+    entry of the last base archive is also refused. Not material.) No DEFCVARS ships in the engine repo.
+(c) pk3 folder-to-namespace mapping; zscript/ not special.  HOLDS. filesystem.cpp:135-150: exactly twelve
+    prefixes; any other path with a slash is ns_hidden with no short name. zscript/ is in neither the
+    namespace list nor reservedFolders (d_main.cpp:2046-2047). The root ZSCRIPT lump is the only entry point
+    (thingdef.cpp:425); a mod file at an engine include path is fatal (zcc_parser.cpp:492-497).
+(d) filter/ mechanism and filter names.  HOLDS. resourcefile.cpp:357-409, 495-562: each FilterLumps call
+    moves its block to the absolute end (Entries + NumLumps - count), so later (more specific) filters land
+    later and win "last" lookups; leftovers are erased. Order of names d_main.cpp:3275-3295 confirmed. The
+    46-row autoname table was regenerated from wadsrc_extra/static/iwadinfo.txt by script: every record,
+    autoname, game, IWADName and line matches. Required lines 140/206/560 and Names/Order ranges correct.
+(e) Start-up load order.  HOLDS except DEFBINDS (fixed, see STEP 2). Every step line in 4.2 re-read in
+    d_main.cpp:3315-3717; P_Init order (p_setup.cpp:645-651) and sprites/VOXELDEF/skins/MODELDEF
+    (sprites.cpp:1001-1039) confirmed; ZSCRIPT before DECORATE (thingdef.cpp:455-464). Step 7 now names the
+    bind presets and DEFBINDS.
+(f) LANGUAGE syntax and CSV format.  HOLDS. stringtable.cpp:50-460 re-read: content-based format choice,
+    header rules, default/global handling, $ifgame, escapes, DeleteForLabel by archive, CSV columns, empty
+    cell deletes, LMACROS cleared per lump. Lookup order 485-489; first hit wins (the bestItem test in
+    CheckString is never armed because bestItem is never assigned), so DEHACKED override beats LANGUAGE.
+(g) Quest layout, IWAD paths, bundled mods, re-copy.  HOLDS, with two corrections.
+    GLES3JNIActivity.java:268-351 re-read: four res/ archives and two mods copied with force=true every
+    start; commandline.txt and the six profiles only when missing. IWAD search defaults ., ./wads,
+    $DOOMWADDIR, then ./games/qzdoom etc. (GetDataPath returns ".", i_specialpaths_android.cpp:65-68).
+    Bundled mod lumps re-read (13 cvars, keyconf 1-7, mapinfo handler, menudef, language, textures, cheat
+    menu with 34 cheat_Options_ menus). Corrections: (1) a profile in a file-search folder other than the
+    program folder or profiles/ is listed but `reload` copies nothing (GLES3JNIActivity.java:113-114); (2)
+    the file-finding statements below.
+(h) Start-up message table.  Every "Printed at" line re-read: each prints the text shown. One row WRONG in
+    meaning: "Can't find '<file>'" is not what a modder sees for a missing -file, LOAD or autoload name on
+    this build (see fix 9). Replaced by two rows.
+
+Settled from source (was "Not settled" 4): __unix__ is defined on the Quest build. b_game.cpp:498 calls
+GetUserFile, which is declared only under __unix__/__HAIKU__ (i_specialpaths.h:5-6), and b_game.cpp is
+compiled for Quest (mobile/Android_src.mk:161). Consequences traced:
+  - -file and ini autoload go through D_AddWildFile (findfile.cpp:131-156): BaseFileSearch first; only a
+    found file reaches D_AddFile; otherwise a case-sensitive wildcard scan; no match = silently dropped,
+    no message. The ignore-case retry in D_AddFile never runs for them.
+  - GAMEINFO LOAD: the "same folder as the archive" path is built from GetResourceFileName, which strips the
+    folder (filesystem.cpp:1323-1334), so it is just the name relative to /sdcard/QuestZDoom; D_AddFile's
+    __unix__ block then returns before BaseFileSearch, so LOAD = "rs_assets.pk3" is NOT found in mods/
+    (prints "Can't open directory 'rs_assets.pk3'", findfile.cpp:97-101). LOAD = "mods/rs_assets.pk3" works.
+Also found: zip64 "is too large" `continue` sits inside the extra-field while loop (file_zip.cpp:274-294), so
+the entry is not skipped; it is kept with placeholder sizes.
+
+FIVE CLAIMS A MODDER WOULD BUILD ON (go/no-go and walls)
+1. Row 6 WALL, definition lump in a sub-folder is never parsed.            HOLDS (filesystem.cpp:147-150, 910)
+2. Row 21 WALL, DEFCVARS refused in a mod.                                 HOLDS (d_defcvars.cpp:49-54)
+3. Row 23 WALL, base archives and bundled mods re-copied on every start.   HOLDS (GLES3JNIActivity.java:280-286, 341-351)
+4. Row 12 EXISTS, GAMEINFO forces IWAD and pulls in archives.              HOLDS, NARROWED: IWAD ignored with -iwad
+   (d_iwad.cpp:679-704); LOAD names must carry their folder on Quest. Row text and example updated.
+5. Row 18 WALL, shipping DEHSUPP disables patching.                        HOLDS (d_dehacked.cpp:3363-3370, 3427-3440)
+Also: row 7 "most specific filter wins" HOLDS; rows 24-25 profiles EXISTS HOLD (with the reload folder note).
+
+STEP 5 - CODE EXAMPLES
+ZScript: Wads.FindLump(name, startlump, ns), Wads.ReadLump, Wads.CheckNumForFullName (base.zs:889-892),
+StringTable.Localize(String, bool prefixed = true) (base.zs:851): all exist. DECORATE example: BOUNCEONFLOORS
+(thingdef_data.cpp:397), Inventory.PickupMessage (inventory.zs:37), NoDelay (thingdef_states.cpp:277),
+assignment in an action block (thingdef_exp.cpp:104-107, thingdef_states.cpp:533-537): all exist. LANGUAGE,
+CSV and GAMEINFO examples match their parsers (GAMEINFO example LOAD path corrected). Command lines match
+the shipped profiles.
+
+FIXES (before -> after, one line each)
+ 1. S2 header: "320 call sites, 111 ... Every literal is in the tables" -> "273 call sites outside
+    src/common/filesystem/ (323 with it), 129 with a literal ... only ones left out are the binary map lump
+    names (texturemanager.cpp:977-990)".
+ 2. S2.1: added row MAP01 / maps/map01.wad / maps/map01.map (d_main.cpp:2082-2084, 3321).
+ 3. S2.1: DEFBINDS row moved from after KEYCONF to after CVARINFO; entry point now names C_SetDefaultKeys
+    (c_bind.cpp:737-776) called from gameconfigfile.cpp:821 at d_main.cpp:3356.
+ 4. S2.1 PNAMES row: "the copy in this archive or the nearest earlier one" -> "TEXTURE1/TEXTURE2 only from
+    the archive being scanned; PNAMES from that archive or the nearest earlier one (filesystem.cpp:503-531)".
+ 5. S2.1 font row: added FONTA33, STCFN033, STCFN065, STBFN033 probes (doomfont.h:21, 35-38, 66).
+ 6. S2.2: STARTUP row adds STARTUP0 and STRT* raw pictures (startuptexture.cpp:55-64, 122-150); new D_LOGO row.
+ 7. S2.3: shaders row adds the three func_default*.fp pieces (gles_shader.cpp:438-471); include row adds
+    USDF dialogue (usdf.cpp:603-608); new row palette.dat + tilesNNN.art (buildloader.cpp:258-296).
+ 8. S2.4: four new rows (automap arrows, gameinfo statusbar, intermission script/id24 anim, demo lumps).
+ 9. S3.9 lump size: "zip64 entry over 2 GB is skipped" -> "prints 'is too large' and cannot be read
+    correctly; the continue only leaves the extra-field loop (file_zip.cpp:274-294)".
+10. S3.9 command-line row: "a name that does not exist as typed is looked up again ignoring case" ->
+    "-file and autoload names must exist as typed; the ignore-case retry only helps names passed to D_AddFile
+    directly, such as GAMEINFO LOAD (findfile.cpp:131-156)".
+11. S3.9: added paragraph settling __unix__ on Quest (b_game.cpp:498; i_specialpaths.h:5-6; Android_src.mk:161).
+12. S3.10 LOAD row: "tried next to the archive that holds the GAMEINFO, then through the normal file search"
+    -> "built from the archive name without its folder, so relative to /sdcard/QuestZDoom; bare names are not
+    found in mods/; write mods/rs_assets.pk3 (filesystem.cpp:1323-1334; findfile.cpp:59-104)".
+13. S3.10 example: LOAD = "rs_assets.pk3" -> LOAD = "mods/rs_assets.pk3" with a comment line.
+14. S0 row 12: added "LOAD= names must include their folder (mods/...)".
+15. S4.1 note: added "if none of that finds it ... nothing is added and nothing is printed (findfile.cpp:131-156)".
+16. S4.2 step 7: "key bindings from the ini" -> "default binds first (commonbinds, preset, DEFBINDS;
+    c_bind.cpp:737-776), then key bindings from the ini".
+17. S9.3: "retried ignoring case ... prints Can't find" -> "must exist as typed; dropped without a message;
+    check for one 'adding <file>, N lumps' line per archive (filesystem.cpp:377)".
+18. S9.3 profiles: added "reload only looks in /sdcard/QuestZDoom and profiles/ (GLES3JNIActivity.java:113-114);
+    a profile kept in mods/ is listed but picking it leaves commandline.txt unchanged".
+19. S9.4: class citation adds zscript/m8f_ls_event_handler.zs:16 and zscript/m8f_ls_settings.zs:16.
+20. S13 item 18: added "give the path from /sdcard/QuestZDoom (mods/rs_assets.pk3)".
+21. S13 item 22: "A missing archive is only a log line (findfile.cpp:106-113)" -> "a -file archive that is
+    not found leaves no message; check for its 'adding' line (findfile.cpp:131-156; filesystem.cpp:377)".
+22. S14: row "Can't find '<file>' ... findfile.cpp:111" -> two rows: "(no message)" for -file/autoload, and
+    "Can't open directory '<name>'" for a LOAD name without a folder (findfile.cpp:97-101).
+23. Not settled 4 (__unix__) removed as settled; items 5-11 renumbered 4-10 (only items 1 and 3 are referred
+    to by number elsewhere; unchanged). Item 1 now also mentions -file names in the wrong case.
+
+Corrections for other reports
+None. 24_CVARS (DEFCVARS refused, +set after CVARINFO, stock command lines) and 21_INPUT (DEFBINDS gated by
+cl_custombinds) agree with this report. No committed report makes a claim about -file or GAMEINFO LOAD
+file finding.
+
+VERDICT
+Fit to publish after these fixes. Section 2 is now a complete list for every literal name a mod can ship,
+with each row's merge rule checked against its call. Section 3 is complete. The remaining open items are
+the ten in "Not settled", all of which need the headset or a desktop run.
