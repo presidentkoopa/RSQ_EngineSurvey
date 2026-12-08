@@ -1706,7 +1706,10 @@ What this means for a world look:
 - `Screen.Dim` is the one call that covers the eye image (§10.1).
 - A ZScript canvas texture (`TexMan.GetCanvas`) is the way to draw 2D content into the world: draw to the
   canvas, show the canvas on a wall, flat, sprite or model (see `12_MODEL_LOOKS` §11). Changed canvases are
-  rendered once per frame before the eyes (`hw_entrypoint.cpp:376-389`).
+  rendered once per frame before the eyes (`hw_entrypoint.cpp:376-389`). But on Quest the canvas pass is
+  unverified: viewport and projection are not set when the VR mode is active
+  (`src/common/rendering/hwrenderer/hw_draw2d.cpp:66-72`) and `Canvas.Dim` is dropped (`hw_draw2d.cpp:125-132`);
+  see `19_HUD_UI` §10.2 and test on the device. (Corrected 2026-12-08; see verification/19_corrections.log.)
 
 HUD and menu detail is for report 19; psprite and HUD-model layers are in `11_HUD_MODELS`.
 
