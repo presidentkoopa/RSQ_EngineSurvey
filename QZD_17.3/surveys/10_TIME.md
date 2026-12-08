@@ -1,7 +1,8 @@
 # 10 — TIME MANIPULATION
 
-**Engine surveyed:** tag `qzd17.3` of `github.com/emawind84/gzdoom` (QuestZDoom PC edition).
-All paths below are repo-relative at that tag. Ground truth: `_BASELINE_FACTS.md`.
+**Engine surveyed:** tag `qzd17.3` of `github.com/emawind84/gzdoom` (QuestZDoom engine).
+Unprefixed paths below are repo-relative at that tag; `QuestZDoom:` marks the Quest wrapper repo
+`github.com/emawind84/QuestZDoom` at tag `qzd17.3` (corrected 2026-12-08; see 27_VR_LAYER §2). Ground truth: `_BASELINE_FACTS.md`.
 
 **Goal of this survey:** the Matrix lobby scene, built as a mod, efficiently.
 
@@ -9,8 +10,8 @@ All paths below are repo-relative at that tag. Ground truth: `_BASELINE_FACTS.md
 > The main hand is readable as `Actor.AttackPos` / `AttackPitch` / `AttackRoll` / `AttackAngle`
 > (`wadsrc/static/zscript/actors/actor.zs:268-271`, all `native readonly`; thunks
 > `src/scripting/vmthunks_actors.cpp:2187-2190`), filled from the real controller transform at
-> `src/common/rendering/hwrenderer/data/hw_openxrdevice.cpp:586-597` (OpenVR path:
-> `src/rendering/gl/stereo3d/gl_openvr.cpp:2525-2537`), symmetric with the offhand.
+> `src/common/rendering/hwrenderer/data/hw_openxrdevice.cpp:587-596` (OpenVR path:
+> `src/rendering/gl/stereo3d/gl_openvr.cpp:2527-2537`), symmetric with the offhand.
 > `hw_vrmodes.cpp:442-443` is the **non-VR fallback** where `AttackPos` is merely set equal to
 > `OffhandPos`; gate on `Actor.OverrideAttackPosDir` (`actor.zs:276`, set at
 > `hw_vrmodes.cpp:438`) — false means not in VR.
@@ -260,7 +261,7 @@ Everything in this section is ZScript-reachable with no engine change.
 |---|---|
 | `EventHandler.WorldTick()` — runs **before** `RunThinkers` each tic | `events.zs:177`; ordering proven at `src/p_tick.cpp:171` vs `:173` |
 | `WorldThingDied(WorldEvent)` — on-kill meter | `events.zs:163` |
-| `WorldThingDamaged(WorldEvent)` (has `NewDamage`, writable) | `events.zs:166`, fields `:80-95` |
+| `WorldThingDamaged(WorldEvent)` (fires after the damage; reads nothing back, so writing `NewDamage` here has no effect) | `events.zs:166`, fields `:80-95`; `NewDamage` is read back only for `WorldSectorDamaged` and `WorldLineDamaged` (`src/events.cpp:2015-2023`, `:2038-2046`). (Corrected 2026-12-08; see 15_EVENTS, Conflicts row 1.) |
 | `WorldHitscanPreFired(WorldEvent) -> bool` — **return true cancels the hitscan** | `events.zs:168`; honoured at `src/playsim/p_map.cpp:4718`; full attack params in `WorldEvent` at `events.zs:98-108` |
 | `WorldHitscanFired`, `WorldRailgunPreFired/Fired` | `events.zs:169-171` |
 | `NetworkProcess(ConsoleEvent)` / `EventHandler.SendNetworkEvent(name,a,b,c)` | `events.zs:201`, `:225` |
@@ -592,8 +593,12 @@ while the player is leaning (it should — it is the reward).
 *r* of `HmdPosition` without hitting. That is the dodge trigger, and it is exact — no gesture
 recognition required.
 
-**On damage avoided:** `WorldThingDamaged` (`events.zs:166`) has a writable `NewDamage`
-(`events.zs:97`) if you want a graze to cost less instead of nothing.
+**On damage avoided:** `WorldThingDamaged` (`events.zs:166`) cannot make a graze cost less: it
+fires after the damage is applied and reads nothing back (`src/playsim/p_interaction.cpp:1611-1612`,
+`:1630-1634`); its `NewDamage` field is only honoured for sector and line damage
+(`src/events.cpp:2015-2023`, `:2038-2046`). To reduce the damage, use an `Inventory.ModifyDamage`
+override on an item the player carries (`inventory.zs:1174`) or a `DamageMobj` override on the player
+class (`actor.zs:801`). (Corrected 2026-12-08; see 15_EVENTS, Conflicts row 1.)
 
 **On button:** `PlayerInfo.cmd.buttons` read in `WorldTick`, or a bound CCMD →
 `EventHandler.SendNetworkEvent(name, a, b, c)` (`events.zs:225`) → `NetworkProcess`
@@ -645,7 +650,7 @@ distinct, reliable gesture worth using as the trigger for a throw.
 
 **It is a wall, and here is exactly why.** Rewind requires snapshotting and restoring actor
 state. The engine has exactly one mechanism that does this — the savegame serialiser
-(`AActor::Serialize`, `src/playsim/p_mobj.cpp:251-360`) — and **it is not exposed to ZScript in
+(`AActor::Serialize`, `src/playsim/p_mobj.cpp:215-418`) — and **it is not exposed to ZScript in
 any form.** There is no `Actor.Clone()`, no snapshot object, no `Thinker` copy constructor, no
 script-reachable serialisation. Searched: all of `wadsrc/static/zscript`, and the VM thunks in
 `src/scripting/vmthunks_actors.cpp`.
@@ -750,10 +755,12 @@ thinker loop rather than the clock. Do not build around it.
 
 A rumble on the freeze transition would sell it enormously. `VRMode::Vibrate` exists
 (`src/common/rendering/hwrenderer/data/hw_vrmodes.h:94`) and is wired through
-(`hw_openxrdevice.cpp:754-757`) but has **no ZScript binding**. Worse, the event-driven entry
-point is a **do-nothing stub**: `VR_HapticEvent` at `src/QzDoom/qzdoom_common.cpp:65` has an
-empty body. Confirmed independently by a second survey. Treat as unavailable; do not design a
-transition that needs it.
+(`hw_openxrdevice.cpp:754-757`) but has **no ZScript binding**. The event-driven entry point
+`VR_HapticEvent` is an empty stub only on PC (`src/QzDoom/qzdoom_common.cpp:65-67`); on Quest it sends
+a named event to an external haptics service, and controller vibration is real
+(`QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:379-395`). A mod can still provoke a pulse on
+the freeze transition through one of four engine call sites, each a HACK (27_VR_LAYER §8.4); a direct
+call stays a WALL. (Corrected 2026-12-08; see 27_VR_LAYER §8.)
 
 ---
 
@@ -857,8 +864,10 @@ Steps 1–2 are the go/no-go. Steps 3–5 are polish and can be cut.
    happens to be awake for. It will probably look fine; it is not something I could prove by
    reading.
 
-5. **Whether `ChangeStatNum` to a sub-32 statnum is safe across a savegame.** Thinkers
-   serialise by statnum list; a parked actor should restore parked. Not verified.
+5. **Whether `ChangeStatNum` to a sub-32 statnum is safe across a savegame.** Settled from source:
+   every statnum list is written and restored by index (`src/playsim/dthinker.cpp:312-323`,
+   `:330-366`), so a parked actor restores parked. (Corrected 2026-12-08; see 23_SAVEGAMES, Conflicts
+   item 2.)
 
 6. **Catch radius and throw threshold for §4.6.** The capability is confirmed; the numbers are
    a tuning exercise with a human in a headset, not something readable from source. Start at a
