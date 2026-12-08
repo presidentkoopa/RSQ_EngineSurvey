@@ -1,0 +1,217 @@
+15_EVENTS.md - independent citation check
+Date: 2026-12-08
+Engine: /home/claude/engines/qzd, tag qzd17.3 (read-only, source reading only; nothing was run)
+Seed: 15  (random.seed(15); random.sample(range(846), 20))
+
+STEP 1 - CITATIONS
+Extracted with a script: every backticked `path:line` or shorthand `:line` outside code fences.
+Total 846 (482 with a file name, 364 shorthand resolved from context). This count includes the
+cross-report citations in "Conflicts with other reports" (e.g. 10_TIME.md:263).
+
+STEP 2/3 - THE 20 SAMPLED CITATIONS
+ #  report line  citation (resolved)                          verdict
+ 1  L63    src/events.cpp:335-338                              OK   static handler gets OF_Transient on register
+ 2  L69    src/g_game.cpp:1381                                 OK   RunNetSpecs runs before UiTick (1429) and P_Ticker (1436)
+ 3  L100   src/events.cpp:1687-1695                            OK   EventHandler.Find walks the level list, exact class
+ 4  L107   src/events.cpp:1651-1658                            OK   SendNetworkBuffer native
+ 5  L143   src/events.cpp:1064                                 OK   WorldTick looper; macro at 638-643 is static first
+ 6  L155   src/g_game.cpp:1470                                 OK   PostUiTick call
+ 7  L159   src/d_net.cpp:2789                                  OK   NetCommand call under DEM_ZSC_CMD
+ 8  L188   src/events.cpp:2013                                 OK   DamageSource set in WorldSectorDamaged
+ 9  L199   src/events.cpp:2041                                 OK   DamagePosition set in WorldLineDamaged
+10  L199   src/events.cpp:1890                                 OK   DamagePosition set in WorldHitscanFired (wording sharpened, fix 3)
+11  L261   wadsrc/static/zscript/engine/inputevents.zs:1       OK   struct UiEvent native ui version("2.4")
+12  L285   wadsrc/static/zscript/events.zs:16-22               OK   the seven reader natives
+13  L300   src/events.cpp:2435                                 OK   netevent only in GS_LEVEL
+14  L409   src/p_setup.cpp:465                                 OK   P_FreeLevelData call; 401-407 reaches ClearLevelData (385)
+15  L506   src/playsim/dthinker.cpp:602-621                    OK   JustSpawned: CallPostBeginPlay then CallTick
+16  L891   src/g_game.cpp:1139-1158                            OK   chat, status bar, automap, bindings come after 1091
+17  L948   src/common/engine/d_event.cpp:162                   OK   DispatchEvent callback; set to System_DispatchEvent at d_main.cpp:3757
+18  L976   src/d_protocol.cpp:493-513                          OK   RunNetSpecs -> Net_DoCommand
+19  L1077  src/gamedata/info.cpp:618-626                       OK   handlers asked before skill and static chain
+20  L1267  src/playsim/p_interaction.cpp:1630-1634             OK   non-lethal WorldThingDamaged after the damage code
+Result: 20 checked. OK 20 / OFF 0 / WRONG 0 / MISSING 0.
+
+STEP 4 - CHALLENGED CLAIMS (code read independently)
+(a) WorldThingDamaged cannot change damage and fires after damage is applied.          HOLDS
+    Only two call sites in the tree (p_interaction.cpp:1612, 1633). Health is subtracted at
+    1392-1399 (players) and 1523 (others), before both. The dispatcher (events.cpp:1942-1959)
+    fills fields, calls the VM and reads nothing back. NewDamage is only set and returned in
+    the sector and line functions (2015/2023, 2038/2046).
+(b) On a save load MAPINFO handlers are not created; handlers are those in the save.     HOLDS
+    events.cpp:591-593 returns when savegamerestore is set; g_game.cpp:2263-2296 sets it around
+    G_InitNew. The old list was emptied by Shutdown (p_setup.cpp:385 via 465). The list head and
+    tail are then read from the archive (p_saveg.cpp:1026-1027) and OnRegister is called (1028).
+(c) Static handler fields are never saved.                                              HOLDS
+    OF_Transient is set at events.cpp:337. The serializer skips transient objects
+    (src/common/engine/serializer.cpp:649) and writes null for references to them (:1274). The
+    static list itself is never passed to an archive (grep of staticEventManager: no serializer use).
+(d) SendNetworkCommand / SendNetworkBuffer / NetworkCommandProcess exist at this tag.     HOLDS
+    events.zs:226, 227, 202 (all version("4.12")); natives events.cpp:1641-1658; writers
+    397-539 (DEM_ZSC_CMD); reader d_net.cpp:2775-2790; NetworkCommand and NetworkBuffer at
+    events.zs:11, 37.
+(e) Render hooks run once per frame, not per eye, in VR.                                 HOLDS
+    Only callers: shared_sbar.cpp:1197 and 1234, from D_Display (d_main.cpp:1096-1116), which has
+    one caller (d_main.cpp:1319). The eye loop is inside RenderView (hw_entrypoint.cpp:146-210),
+    before 2D begins (d_main.cpp:1074). The 2D list is replayed per eye in Flush
+    (gl_postprocess.cpp:130-145, gles_postprocess.cpp:126-141). RenderEvent has no eye field.
+(f) version.h allows version "4.14.3" while zscript.txt:1 declares 4.14.2.               HOLDS, wording corrected
+    version.h:51-53 is 4/14/3; zscript.txt:1 is version "4.14.2". But zcc_parser.cpp:469-473 only
+    prints a warning for a higher number; it is not an error. The report said "accepts versions up
+    to 4.14.3" and "the highest version a mod may declare". Fixed (fixes 1, 2).
+(g) Go/no-go 19: registering a handler at runtime from script is a WALL.                HOLDS
+    Seven natives on the two classes (events.cpp:1632-1706), none creates or links a handler.
+    RegisterHandler / InitHandler have no caller outside events.cpp.
+(h) Go/no-go 8: a StaticEventHandler cannot change destructible damage.                  HOLDS
+    events.cpp:837 and 846 drop the static list's return value; the level list chains it.
+(i) Go/no-go 6 and 7: PreFired veto and line-activation veto.                            HOLD
+    p_map.cpp:4718-4721 returns null first thing; p_spec.cpp:170-172 returns before the key check.
+    Last writer wins for ShouldActivate (events.cpp:1984-1987); one sentence in 5.5 said "any
+    handler", fixed (fix 4).
+No verdict in the go/no-go table or the walls table changed.
+
+STEP 5 - EXAMPLE CHECK
+Every API name in the code examples was found at the tag: Console.Printf, Screen.DrawText,
+Screen.GetWidth, smallfont, Font.CR_GOLD, String.Format (engine/base.zs); players, playeringame,
+Level.time, Level.MapName, gametic, consoleplayer, MAXPLAYERS; Actor.Spawn, FindInventory,
+GiveInventoryType, PlayerNumber, Health, Player, Pos, bIsMonster; PlayerInfo.mo and .health;
+InputEvent.Type_KeyDown, KeyScan, Key_Pad_A; UiEvent.Type_KeyDown, KeyChar, Key_Escape; all
+WorldEvent / PlayerEvent / ConsoleEvent / ReplaceEvent / ReplacedEvent fields used; NET_DOUBLE,
+NET_INT, NET_STRING; NetworkBuffer.AddVector3, AddName; NetworkCommand.Command, ReadDouble,
+ReadInt, ReadString, ReadVector3, ReadName; the five EventHandler statics; SetOrder, IsUiProcessor;
+ZombieMan, ShotgunGuy. All 40 virtual signatures match events.zs:155-209.
+Checked one doubt: passing a Name (e.DamageType) to %s in Console.Printf. It is fine: the compiler
+casts Name arguments of vararg calls to strings (src/common/scripting/backend/codegen.cpp:9962-9965).
+Names beginning RS / rs are the mod's own and are expected not to exist. Examples were not compiled.
+
+STEP 6 - FIXES MADE TO THE REPORT (4, all wording; no citation was OFF, WRONG or MISSING)
+1. Section 2.4
+   before: The parser accepts versions up to 4.14.3 (`src/version.h:51-53`, `...zcc_parser.cpp:469`).
+   after:  ...; a higher number is not an error, it only prints a red warning (`zcc_parser.cpp:469-473`).
+2. Conflicts row 7
+   before: ...that is the highest `version` a mod may declare. | `src/version.h:51-53`; `zcc_parser.cpp:469`
+   after:  ...that is the highest `version` a mod may declare without the parser's mismatch warning. | ...; `zcc_parser.cpp:469-473`
+3. Section 2.3, DamagePosition row
+   before: the trace hit point for HitscanFired `:1890` and RailgunFired `:1907`
+   after:  the puff position for HitscanFired `:1890` (`p_map.cpp:5106`) and the trace hit point for RailgunFired `:1907` (`p_map.cpp:5838`)
+   reason: the hitscan call passes puffpos, which can be the wall-offset or bleed position (p_map.cpp:4932, 4963, 5012).
+4. Section 5.5
+   before: If any handler leaves `ShouldActivate` false, it returns false before the
+   after:  If `ShouldActivate` is false after the last handler, it returns false before the
+   reason: a later handler can set it back to true (events.cpp:1984-1987); the next paragraph already said so.
+
+Nothing was added to "Not settled".
+
+VERDICT
+Fit to publish. The sample found no bad citation and every challenged verdict holds. Limits of
+this check: 20 of 846 citations were opened as a sample (about 60 more were read while challenging
+claims); nothing was run on a headset or compiled.
+
+==========================================================================================
+SECOND PASS (QUEST SECTIONS)
+Date: 2026-12-08
+Scope: the parts the writer amended after the first pass, using the wrapper repo at
+/home/claude/engines/qzd_wrapper (github.com/emawind84/QuestZDoom, tag qzd17.3; cited with the
+`QuestZDoom:` prefix): header, section 0 rows 13-14, "In VR" in 5.10, all of 5.11, three new walls
+rows, Not settled 1/2/4/5, Conflicts row 2. Source reading only; nothing was run.
+No seed: this pass checked every wrapper citation, not a sample.
+
+(1) EARLIER FIXES
+All four first-pass fixes are still in the file (now at report lines 206, 284, 735, 1373).
+
+(2) WRAPPER CITATIONS - ALL CHECKED
+12 `QuestZDoom:`-prefixed citations on 12 lines, 18 more by short file name in prose, and the 16
+rows of the KeyScan table (41 line ranges in VrInputDefault.cpp). Every one opened.
+Prose citations                                                       verdict
+ header  mobile/Android_src.mk:558-562 names the wrapper files         OK
+ 5.10    QzDoom_OpenXR.cpp:83-86, :107-110 (screen-layer test)         OK
+ 5.10    TBXR_Common.cpp:2121-2149 (projection layer)                  OK
+ 5.10    TBXR_Common.cpp:2150-2179 (quad layer 4.0 x 4.5)              OK, description incomplete (fix 5)
+ 5.10    QzDoom_OpenXR.cpp:197-208 (headset travel)                    OK
+ 5.10    VrInputDefault.cpp:211-215 (travel to map axes)               OK
+ 5.11    TBXR_Common.cpp:1934-1939, :2003 (once-per-frame guard)       OK
+ 5.11    TBXR_Common.cpp:1995-1999 (VR_HandleControllerInput call)     OK
+ 5.11    OpenXrInput.cpp:430-500 (actions into button words)           OK
+ 5.11    QzDoom_OpenXR.cpp:397-417, :401-415 (scheme switch)           OK
+ 5.11    VrInputCommon.cpp:32-37, VrInputDefault.cpp:39                OK
+ 5.11    doomkeys.h:131 KEY_PAD_A 0x1C0 = inputevents.zs:233           OK
+ 5.11    VrInputDefault.cpp:83-94 (scheme 11 swap)                     OK
+ 5.11    OpenXrInput.cpp:463-464, :469-470 (half travel)               OK (left hand; right is 481-482, 487-488)
+ 5.11    VrInputDefault.cpp:57-71 (vr_switch_sticks)                   OK
+ 5.11    VrInputDefault.cpp:241-257, :263-303, :144-202, :120-121      OK
+ 5.11    OpenXrInput.cpp:460-472 (touch states)                        OK
+ walls   VrInputCommon.cpp:32-37; VrInputDefault.cpp:241-257           OK
+ n.s. 1  VrInputDefault.cpp:52-106                                     OK
+ confl 2 TBXR_Common.cpp:2150-2179                                     OK, wording corrected (fix 6)
+KeyScan table: all 16 rows match VrInputDefault.cpp at the cited lines, including the odd ones
+(stick right posts KEY_MWHEELLEFT, stick left posts KEY_MWHEELRIGHT; off-hand grip + dominant grip
+posts KEY_PAD_DPAD_UP only without vr_two_handed_weapons). One row needed a note (fix 8).
+Key codes: all 43 codes used by VrInputDefault.cpp were compared by script between the wrapper's
+doomkeys.h and the engine's src/common/console/keydef.h: 39 identical; KEY_JOY5-8 are not
+separately named in keydef.h but equal KEY_FIRSTJOYBUTTON+4..7, the same as Key_Joy5..8 in
+inputevents.zs:175. No mismatch.
+Engine citations in the amended parts were also opened (hw_openxrdevice.cpp:212-219, 268-316,
+325-340, 521-525, 541-549, 574-578, 665-687, 727-731, 740-741, 744-751; hw_vrmodes.cpp:131-136;
+d_main.cpp:369, 371-394; hw_drawinfo.cpp:153; hw_entrypoint.cpp:161-162, 182; g_game.cpp:834-841,
+849, 942-964, 1150-1158; m_joy.cpp:328-345; posix/nosdl/i_input.cpp:34-52; menu.cpp:730-737,
+772-777; events.cpp:916-968; gl_openvr.cpp:1494-1508; Android_src.mk:15; inputevents.zs:161-168,
+188-191): all OK.
+Result: OK all / OFF 0 / WRONG 0 / MISSING 0. Four wording fixes.
+
+(3) CHALLENGED CLAIMS
+(j) Quest buttons reach InputProcess as key events via Joy_GenerateButtonEvents.        HOLDS
+    VrInputDefault.cpp calls the engine function directly and through handleTrackedControllerButton
+    (VrInputCommon.cpp:34-37); m_joy.cpp:328-345 posts EV_KeyDown / EV_KeyUp with D_PostEvent.
+    Qualification added: the Menu button's KEY_ESCAPE key-down is taken by the menu before the
+    handlers (menu.cpp:860-865).
+(k) Both sticks also post key events past 0.7.                                          HOLDS
+    VrInputDefault.cpp:308-331 and 486-564. The mouse-wheel codes are skipped in cinema mode (:308).
+(l) Nothing in the Quest build creates GUI events, so UiProcess gets nothing (WALL).    HOLDS
+    Every writer of EV_GUI_Event in the engine tree: platform/win32, platform/posix/cocoa,
+    platform/posix/sdl, and gl_openvr.cpp:1506. None is in mobile/Android_src.mk (it builds
+    posix/nosdl, lines 116-123, where the event pump and capture functions are empty).
+    WantGuiCapture is only read by those desktop platform files. The wrapper has no D_PostEvent
+    and no EV_ use at all; its only path into the event queue is Joy_GenerateButtonEvents. The
+    JNI exports (QzDoom_OpenXR.cpp:547-768) are lifecycle and surface calls only; none carries a
+    key or motion event. Responder gives UiProcess only EV_GUI_Event (events.cpp:939-952).
+(m) RenderEvent.ViewPos lacks the per-eye shift.                                         HOLDS
+    The shift is added to a per-eye copy (hw_drawinfo.cpp:153, hw_entrypoint.cpp:182);
+    SetupRenderEvent reads r_viewpoint (events.cpp:2078-2079).
+(n) A RenderOverlay draw lands on a head-relative HUD quad in normal play.              HOLDS
+    Identity view matrix (hw_openxrdevice.cpp:335), HUD projection 268-316, screen layer off in
+    a level with no menu (541-549).
+(o) ...and on a play-space-fixed quad layer with a menu open.                            PARTLY WRONG, corrected
+    It is a quad layer (TBXR_Common.cpp:2150-2179), but not fixed in the play space. Its yaw is
+    frozen while the layer is on (QzDoom_OpenXR.cpp:187-195), and its position is recomputed
+    from the head position every frame (TBXR_Common.cpp:2169-2173), 4 m out
+    (QzDoom_OpenXR.cpp:112-115) at a fixed 1.0 height. So it follows a walking player but does
+    not turn with the head. Fixes 5 and 6.
+(p) hud_toggled defaults off.                                                           HOLDS
+    d_main.cpp:369. The sentence "only changes through D_ToggleHud" was too strong: it is an
+    archived cvar and can be set directly. Fix 7.
+Verdict changes in the go/no-go and walls tables: none. Row 14 (WALL on Quest) and the three new
+walls rows hold.
+
+(4) FIXES MADE IN THIS PASS (numbering continues from the first pass)
+5. Section 5.10, "Screen layer on" bullet
+   before: ...a quad layer 4.0 by 4.5 metres, standing in front of the player along the stored yaw (`TBXR_Common.cpp:2150-2179`).
+   after:  ...standing 4 m in front of the player along the stored yaw (`TBXR_Common.cpp:2150-2179`, `QzDoom_OpenXR.cpp:112-115`). The yaw is frozen while the layer is on (`QzDoom_OpenXR.cpp:187-195`), but the quad's position is taken from the head's position every frame (`TBXR_Common.cpp:2169-2173`): it does not turn with the head, yet it follows a player who walks.
+6. Conflicts row 2
+   before: ...the menu and cinema-mode screen layer, which is a quad fixed in the play space (...)
+   after:  ...the menu and cinema-mode screen layer, but only in part: that quad's yaw is frozen while it shows, and its position still follows the head (...)
+7. Section 5.10, hud_toggled bullet
+   before: It only changes through `D_ToggleHud`, which the `togglehud` console command calls (`d_main.cpp:371-394`).
+   after:  It changes through `D_ToggleHud`, which the `togglehud` console command calls (`d_main.cpp:371-394`), or when the cvar is set directly.
+8. Section 5.11 KeyScan table, Menu button row
+   before: | Menu button, either hand | `KEY_ESCAPE` | same | `:48-49` |
+   after:  | Menu button, either hand | `KEY_ESCAPE`; the key-down opens the menu before any handler sees it (`src/common/menu/menu.cpp:860-865`, `d_event.cpp:95-98`) | same | `:48-49` |
+Nothing was added to "Not settled".
+
+Left as is, noted for the writer: the header still says "Not settled (section 10)" though that
+section has no number, and Not settled jumps from item 1 to item 3 (item 2 became the UiProcess
+wall).
+
+VERDICT
+Fit to publish after the four fixes above. Limits: source reading only; the KeyScan table is
+verified against the code for all three control schemes' call path, but no button was pressed
+on a headset (the report's own Not settled 1 says the same).

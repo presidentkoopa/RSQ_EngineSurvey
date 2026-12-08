@@ -3,6 +3,13 @@
 **Engine:** tag `qzd17.3` of `github.com/emawind84/gzdoom`. `wadsrc/static/zscript.txt:1` says
 `version "4.14.2"`, so every GZDoom 4.14.2 mod feature is in scope, not only the VR layer.
 
+**The Quest build has a second source tree.** The engine repo does not hold the Quest's native
+OpenXR layer (controller input, hand poses, haptics, the launcher). That code is in the wrapper
+repo `github.com/emawind84/QuestZDoom`. Its tag `qzd17.3` (commit `acb37cd3`) pins the engine
+submodule at `9afc7509`, which is engine tag `qzd17.3`, so the two match exactly. Reports from
+13 on cite it with a `QuestZDoom:` prefix. The October reports (00 to 11) were written without
+it and say the Quest layer is "absent from this repository"; report 27 corrects them.
+
 **What this file is.** One row per engine area. Each row says whether a mod author can answer
 questions about that area from this folder today.
 
@@ -29,7 +36,7 @@ fully covered.
 |---|---|---|---|---|---|
 | 1 | Actors: flags, properties, states, thinkers, iterators, tracers | **partly** | Iterators and tracers as used by mechanics: `00_CAPABILITIES` §3, `01_MELEE` §3, `05_GRAPPLE_ROPES` §3, `06_GRAB_INTERACTION` §3, `10_TIME` §3 | No list of actor flags, properties or state rules. No thinker list or stat numbers. `ActorIterator` appears only in the melee deep dive. | `13_ACTORS` |
 | 2 | ZScript language and VM limits | **missing** | `clearscope` appears once in report 12. Maps, dictionaries and function pointers appear nowhere. | Version ceiling and what each `version` unlocks, structs, dynamic arrays, maps, function pointers, scopes, serialization of script types, VM limits. | `14_ZSCRIPT_LANGUAGE` |
-| 3 | Events: every hook, netevents, ordering | **partly** | `WorldTick`, `RenderOverlay`, `WorldThingSpawned` and `NetworkProcess` are used in designs (`01`, `05`, `09`, `10`, melee deep dive). | No list of hooks. `WorldLoaded`, `NewGame`, `InputProcess` and `UiProcess` are barely or never mentioned. No ordering rules, no handler registration rules. | `15_EVENTS` |
+| 3 | Events: every hook, netevents, ordering | **covered** | `15_EVENTS` (all 40 handler virtuals with call sites, registration, ordering, net events, Quest controller key events). Checked: `verification/15_corrections.log`. | Nine questions need a device; they are in its "Not settled" section. | done |
 | 4 | Rendering a mod can drive | **partly** | Models, skins, translations, render styles, materials, material and post-process shaders, lights on models, canvas and camera textures: `12_MODEL_LOOKS` §2-§12. Render-to-texture: `99_OVERLOOKED` §8. `00_CAPABILITIES` §6 is about ten lines. | Everything that is not a model: sprites and their flags, GLDEFS lights and glow on walls and flats, brightmaps on world textures, skyboxes, portals as a visual tool, fog, sector colours, TEXTURES and ANIMDEFS as a whole. Skyboxes appear in no report. | `16_RENDERING_WORLD` |
 | 5 | Particles and visual effects | **partly** | `12_MODEL_LOOKS` §13 (particles, VisualThinker) and §14 (decals on models). `10_TIME` uses VisualThinker. | Full `FSpawnParticleParams` surface, VisualThinker limits, DECALDEF and wall decals, trails, quake and flash effects. | `17_PARTICLES_FX` |
 | 6 | Sound and music | **missing** | `A_StartSound` is called in examples (`01`, `02`, `08`, `10`). SNDINFO appears in no report. | SNDINFO, sound properties on actors, `A_StartSound` flags and channels, attenuation, ambient sounds, SNDSEQ, reverbs, music control, what ZMusic plays. | `18_SOUND_MUSIC` |
@@ -47,7 +54,7 @@ fully covered.
 | 18 | Game flow: intermissions, cutscenes, services, bots | **missing** | None. | `screenjob.zs`, intermission scripts, the `Service` class for mod-to-mod calls, level changes, bots. | `30_GAME_FLOW` |
 | 19 | Model looks | **covered** | `12_MODEL_LOOKS` (30 capabilities, §0-§19). Its five device checks in §19 are still open. | Nothing in the source reading. The citation check (step 3) has not been run on it yet. | none |
 
-**Count:** 1 covered, 11 partly, 7 missing.
+**Count:** 2 covered, 10 partly, 7 missing.
 
 ---
 
