@@ -1,6 +1,6 @@
 # 11 — HUD models owned by a non-weapon actor
 
-**Engine:** `qzd17.3` of `github.com/emawind84/gzdoom` (QuestZDoom PC edition), read-only.
+**Engine:** `qzd17.3` of `github.com/emawind84/gzdoom` (QuestZDoom engine; the Quest native layer is in the wrapper repo `github.com/emawind84/QuestZDoom`, see `27_VR_LAYER`), read-only.
 All `path:line` citations are repo-relative at that tag.
 
 **The one question this report answers:** is a HUD model whose owning actor is an ordinary
@@ -275,8 +275,12 @@ The whole recipe, as the brief asks for it:
 6. **Hand:** the **main** hand, always (`models.cpp:221`). On the main hand there is a weapon model
    too, so offset the panel back along the forearm rather than placing it at the grip.
 7. **Content:** the readout itself is the model's skin or a per-frame sprite set, selected by
-   calling `SetPsprite` again with a different state. There is no script route to draw text onto a
-   HUD model.
+   calling `SetPsprite` again with a different state. A script route to draw text onto a HUD model
+   does exist in the API: draw it on a ZScript canvas texture (`wadsrc/static/zscript/engine/base.zs:325`,
+   `:522-549`) and use the canvas as the model's skin. But in VR the canvas pass sets no viewport or
+   projection of its own and drops `Dim` (`src/common/rendering/hwrenderer/hw_draw2d.cpp:66-72`,
+   `:125-132`), so on Quest it is unverified; see `19_HUD_UI` §10. (Corrected 2026-12-08; see 19_HUD_UI,
+   Conflicts item 1.)
 
 **Label: BUILDABLE / S.** Every piece is shipped. VR-path-only for the hand matrix; on a non-VR
 build the panel renders in view space (§2.3).
