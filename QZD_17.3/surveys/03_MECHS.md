@@ -1,7 +1,9 @@
 # 03 — MECHS / GIANT ROBOTS
 
-**Engine surveyed:** tag `qzd17.3` of `github.com/emawind84/gzdoom` (QuestZDoom PC edition).
-All paths repo-relative at that tag. Builds on the **corrected** `_BASELINE_FACTS.md` (§1a rewrite:
+**Engine surveyed:** tag `qzd17.3` of `github.com/emawind84/gzdoom` (QuestZDoom engine).
+Unprefixed paths are repo-relative at that tag; `QuestZDoom:` marks the Quest wrapper repo
+`github.com/emawind84/QuestZDoom` at tag `qzd17.3`, which holds the Quest native VR layer (corrected
+2026-12-08; see 27_VR_LAYER §2). Builds on the **corrected** `_BASELINE_FACTS.md` (§1a rewrite:
 both hands are readable). **§0 records where I disagree with an inference handed to me.**
 **Constraint honoured:** sprite layer only — no map edits, no world-geometry changes. Spawned
 actors are treated as "things", not geometry, and are flagged where used.
@@ -42,9 +44,9 @@ actors are treated as "things", not geometry, and are flagged where used.
    `WF_TWOHANDSTABILIZED` is re-asserted on every state set (`p_pspr.cpp:512-515`). Folded into
    §4.4 and W11. One addition to your note: it is **also** gated on the `vr_two_handed_weapons`
    cvar, which a mod cannot clear outside menu code (W8) — so "just turn it off" is not available
-   to the mod either. Note too that `weaponStabilised` is written **only** on the OpenVR path
-   (`gl_openvr.cpp:1723`, `:1726`; the global lives at `qzdoom_common.cpp:19` and the OpenXR device
-   never touches it) — which, given item 7 below, is the live path anyway.
+   to the mod either. Note too that `weaponStabilised` is written on both builds: on PC at `gl_openvr.cpp:1723`, `:1726`,
+   and on Quest by the wrapper (`QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:131-142`).
+   (Corrected 2026-12-08; the October text said OpenVR only. See 27_VR_LAYER §7.1.)
 6. **Haptics — correction accepted in part; I hold one half.** Agreed: `VR_HapticEvent` is an empty
    stub (`src/QzDoom/qzdoom_common.cpp:65-67`) and **neither** entry point is ZScript-bound.
    `OpenVRHaptics::Vibrate` is genuinely implemented (`gl_openvr.cpp:517-528`, override
@@ -66,9 +68,12 @@ actors are treated as "things", not geometry, and are flagged where used.
    OpenXR citations; the OpenVR equivalents are cited alongside them throughout
    (`gl_openvr.cpp:279-294`, `:786-795`, `:2515-2517`, `:1282-1292`) and say the same thing, so **no
    conclusion in this report changes** — but read the `gl_openvr.cpp` citations as the operative
-   ones. It also means `QzDoom_Vibrate`, which the OpenXR `Vibrate` override calls
-   (`hw_openxrdevice.cpp:757`), is **declared but defined nowhere in this repo**: that path is
-   Quest-side glue, absent here.
+   ones **for a PC build**. The Quest build is the OpenXR path: `USE_OPENXR` is defined in the Android
+   makefile (`mobile/Android_src.mk:15`), so on Quest the `hw_openxrdevice.cpp` citations are the
+   operative ones. `QzDoom_Vibrate`, which the OpenXR `Vibrate` override calls
+   (`hw_openxrdevice.cpp:757`), is defined in the Quest wrapper
+   (`QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:392-395`) and drives the controllers.
+   (Corrected 2026-12-08; see 27_VR_LAYER §2 and §8.1.)
 8. **Units, recorded for cockpit geometry:** `vr_vunits_per_meter` = 34 (`hw_vrmodes.cpp:94`); Z
    additionally divides by `level.pixelstretch` (`gl_openvr.cpp:1282-1292`; same division at
    `hw_openxrdevice.cpp:151-155`), default 1.2. One real metre is **34 map units horizontally,
@@ -225,13 +230,14 @@ the way to the eye.
 
 This **qualifies the caution in BASELINE §4** for one specific case: a mod *can* fire controller
 rumble, by raising a quake whose intensity it chooses, left and right separately. It is a HACK
-(the only lever is a quake) over a cited call path, and its liveness is **path-dependent**:
+(the only lever is a quake) over a cited call path, and it is live on both builds:
 `VRMode::Vibrate` is a real implementation on OpenVR (`gl_openvr.cpp:517-528`, gated
-`vr_enable_haptics`), while the OpenXR override calls `QzDoom_Vibrate`
-(`hw_openxrdevice.cpp:757`), which has **no definition in this repo**. `VR_HapticEvent` — the
-other call in that same block — is an **empty stub** (`qzdoom_common.cpp:65-67`) and does nothing
-at all. Given §0.7 (OpenVR is the compiled path here), the rumble should work; verify before
-shipping a mechanic that depends on it.
+`vr_enable_haptics`), and on Quest the OpenXR override calls `QzDoom_Vibrate`
+(`hw_openxrdevice.cpp:757`), defined at `QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:392-395`.
+`VR_HapticEvent` — the other call in that same block — is an empty stub on PC only
+(`qzdoom_common.cpp:65-67`); on Quest it sends a named event to an external haptics service. On Quest
+the quake pulses are per frame and the amplitude can be negative. (Corrected 2026-12-08; see
+27_VR_LAYER §8.1 and §8.4 C.) Verify before shipping a mechanic that depends on it.
 
 ### 2.5 Engine cvars are menu-only for a mod
 
@@ -659,14 +665,16 @@ wrong and the mech is dead on this engine.
 7. **The §0 disagreement needs one in-engine test to close**, not more reading. Step (a) of §6
    settles it in one launch. I am confident in the citations; I am not willing to call it proven
    without the headset, per the owner's standing rule.
-8. **Does the owner's build compile `USE_OPENVR`, `USE_OPENXR`, or neither?** Both are build-time
-   options and `ENABLE_OPENVR` defaults to NO (`src/CMakeLists.txt:418`); `USE_OPENXR` is defined
-   by no CMake file in this tree (§0.7). Everything VR-specific in this report is conditional on
+8. **Does the owner's build compile `USE_OPENVR`, `USE_OPENXR`, or neither?** Settled for Quest:
+   `USE_OPENXR`, from the Android makefile (`mobile/Android_src.mk:15`). For PC, `ENABLE_OPENVR`
+   defaults to NO (`src/CMakeLists.txt:418`) and no CMake file defines `USE_OPENXR` (§0.7).
+   (Corrected 2026-12-08; see 27_VR_LAYER §2.1.) Everything VR-specific in this report is conditional on
    that answer. *Settles it:* the build's compile definitions, or one `vr_` cvar's presence at the
    console.
-9. **Does the quake→rumble route actually buzz the controllers in that build?** `VRMode::Vibrate`
-   is implemented on OpenVR but the OpenXR override calls an undefined `QzDoom_Vibrate`, and
-   `VR_HapticEvent` is a stub (§0.6). *Settles it:* `A_QuakeEx(2,0,0,8,0,512)` in a test state with
+9. **Does the quake→rumble route actually buzz the controllers in that build?** By source, yes on
+   both: `VRMode::Vibrate` is implemented on OpenVR, and on Quest `QzDoom_Vibrate` is defined at
+   `QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:392-395` (corrected 2026-12-08; see
+   27_VR_LAYER §8.1). `vr_enable_haptics` has no Quest reader. *Settles it:* `A_QuakeEx(2,0,0,8,0,512)` in a test state with
    `vr_enable_haptics 1` — feel the left controller. This is a five-minute test and the whole
    stomp-feedback design leans on it, so do it before §6 step (b).
 10. **Does a psprite layer whose caller is cleared, or whose caller is neither weapon, still get a
