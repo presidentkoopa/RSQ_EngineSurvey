@@ -817,7 +817,12 @@ the native per-frame setup and then writes the poses (`hw_openxrdevice.cpp:521-5
 `QuestZDoom:Projects/Android/jni/QzDoom/TBXR_Common.cpp:1934-1963`). So on the first tic after a load (and on any further tics run
 before the next frame) the new pawn's `AttackPos`, `OffhandPos`, `HmdPosition` and `OverrideAttackPosDir`
 still hold class-default values. The tracked-pose block is also skipped whenever a menu is open or the
-game state is not a level (`hw_openxrdevice.cpp:568`), so poses freeze while the player is in a menu.
+game state is not a level (`hw_openxrdevice.cpp:568`), but the poses do not freeze: the base
+`VRMode::SetUp` still runs first every frame (`hw_openxrdevice.cpp:523`) and writes a body-centred
+fallback (both positions at the pawn's body point, yaw = view yaw minus 90, pitch = minus view pitch,
+`OverrideAttackPosDir` true); only `AttackRoll` and `OffhandRoll` keep their last tracked value, and
+`HmdPosition` keeps tracking (`hw_vrmodes.cpp:432-446`). (Corrected 2026-12-08; see 30_GAME_FLOW §19 and
+27_VR_LAYER §4.4.)
 Established by source reading. The class-default values are zero: the actor defaults block is zero-filled
 below the object header and copied down to each subclass (`src/gamedata/info.cpp:474-497`), the actor
 constructor is defaulted (`actor.h:790`), and the pose members have no initialisers (`actor.h:1652-1668`).
@@ -1018,9 +1023,12 @@ What this means for a mod:
     result is the sum of the rows in §8.3, most likely row 13. Not run.
 11. **Replacing or hiding the save menu through MENUDEF** as a partial save block. Not examined; belongs
     to `19_HUD_UI`.
-12. **Each IWAD's autoname (the save subfolder name).** The engine takes it from the IWAD's info record
-    (`d_main.cpp:3223`); the IWADINFO data that sets it is not in the engine checkout. Look at the folder
-    names under `/sdcard/QuestZDoom/saves/` on a device. (The other half of this item, the shipped
+12. **Each IWAD's autoname (the save subfolder name): settled from source** (2026-12-08). The engine
+    takes it from the IWAD's info record (`d_main.cpp:3223`), and the IWADINFO data is
+    `wadsrc_extra/static/iwadinfo.txt` (built into `game_support.pk3`): for example Doom II is
+    `doom.id.doom2.commercial` (`wadsrc_extra/static/iwadinfo.txt:652`), Ultimate Doom
+    `doom.id.doom1.ultimate` (`:417`), Freedoom Phase 2 `doom.freedoom.phase2` (`:291`). By source; the
+    shipped archive was not opened. (The other half of this item, the shipped
     `commandline.txt` and profile files, is settled in §10.1: no `-savedir`, no `+set`.)
 13. **Save time and size on a Quest** for a large map. §12 is from code only.
 14. **Sound restart details** (a looping sound started with `A_StartSound` after a load): the channel is
