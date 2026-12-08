@@ -37,7 +37,7 @@ fully covered.
 | 1 | Actors: flags, properties, states, thinkers, iterators, tracers | **partly** | Iterators and tracers as used by mechanics: `00_CAPABILITIES` §3, `01_MELEE` §3, `05_GRAPPLE_ROPES` §3, `06_GRAB_INTERACTION` §3, `10_TIME` §3 | No list of actor flags, properties or state rules. No thinker list or stat numbers. `ActorIterator` appears only in the melee deep dive. | `13_ACTORS` |
 | 2 | ZScript language and VM limits | **covered** | `14_ZSCRIPT_LANGUAGE` (version ceiling and gates, types, structs, arrays and maps, function pointers, scopes, keywords, VM limits, every declaration in `base.zs`, DECORATE and ACS bridges). Checked: `verification/14_corrections.log`. | Items that need a compile or a device: see its "Not settled" section. | done |
 | 3 | Events: every hook, netevents, ordering | **covered** | `15_EVENTS` (all 40 handler virtuals with call sites, registration, ordering, net events, Quest controller key events). Checked: `verification/15_corrections.log`. | Nine questions need a device; they are in its "Not settled" section. | done |
-| 4 | Rendering a mod can drive | **partly** | Models, skins, translations, render styles, materials, material and post-process shaders, lights on models, canvas and camera textures: `12_MODEL_LOOKS` §2-§12. Render-to-texture: `99_OVERLOOKED` §8. `00_CAPABILITIES` §6 is about ten lines. | Everything that is not a model: sprites and their flags, GLDEFS lights and glow on walls and flats, brightmaps on world textures, skyboxes, portals as a visual tool, fog, sector colours, TEXTURES and ANIMDEFS as a whole. Skyboxes appear in no report. | `16_RENDERING_WORLD` |
+| 4 | Rendering a mod can drive | **covered** | `16_RENDERING_WORLD` (the Quest backend, sprites, TEXTURES, ANIMDEFS, GLDEFS world blocks, dynamic lights, sector colour and fog, skies, portals, script-driven texture changes) with `12_MODEL_LOOKS` for models. Checked: `verification/16_corrections.log`. | Device checks only: see its "Not settled" section. | done |
 | 5 | Particles and visual effects | **covered** | `17_PARTICLES_FX` (particles, `FSpawnParticleParams`, VisualThinker, built-in effects, DECALDEF and decals, screen effects in VR, effect budgets on Quest). Checked: `verification/17_corrections.log`. | Device checks only: see its "Not settled" section. | done |
 | 6 | Sound and music | **covered** | `18_SOUND_MUSIC` (SNDINFO, SNDSEQ, reverbs, every script sound function, channels and flags, the listener in VR, music, and what the Quest OpenAL and ZMusic builds contain). Checked: `verification/18_corrections.log`. | Listening checks on a device: see its "Not settled" section. Two HACK entries are code reading only. | done |
 | 7 | HUD and UI | **partly** | Psprite layers, hand-attached HUD models and layer ownership: `11_HUD_MODELS`, `00_CAPABILITIES` §2, `99_OVERLOOKED` §1-§2. | SBARINFO, ZScript status bars, `Screen` drawing, fonts, MENUDEF, ZScript menus, option menus in VR. `Screen.Draw` and SBARINFO appear in no report. | `19_HUD_UI` |
@@ -54,7 +54,7 @@ fully covered.
 | 18 | Game flow: intermissions, cutscenes, services, bots | **missing** | None. | `screenjob.zs`, intermission scripts, the `Service` class for mod-to-mod calls, level changes, bots. | `30_GAME_FLOW` |
 | 19 | Model looks | **covered** | `12_MODEL_LOOKS` (30 capabilities, §0-§19). Its five device checks in §19 are still open. | Nothing in the source reading. The citation check (step 3) has not been run on it yet. | none |
 
-**Count:** 10 covered, 7 partly, 2 missing.
+**Count:** 11 covered, 6 partly, 2 missing.
 
 ---
 

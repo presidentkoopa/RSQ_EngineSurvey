@@ -1,0 +1,192 @@
+16_RENDERING_WORLD.md - independent citation check (round 2)
+Date: 2026-12-08
+Engine: /home/claude/engines/qzd, tag qzd17.3. Wrapper: /home/claude/engines/qzd_wrapper (QuestZDoom, tag qzd17.3).
+Bundled mods: /home/claude/engines/qzd_bundled_mods. Read-only, source reading only; nothing was run.
+A first checker was cut off before this round and wrote no log; the file as found was treated as the report.
+Seed: 16  (random.seed(16); random.sample(engine, 35) + random.sample(wrapper, 5))
+Bare-line seed: 1616  (random.seed(1616); random.sample(surface-table line cells, 20))
+
+STEP 1 - CITATIONS
+Extracted with a script: every backticked `path:line` or shorthand `:line` outside code fences,
+shorthand resolved to the last file named before it; short names resolved against the engine tree
+(wadsrc/static preferred over shaders_gles and wadsrc_extra copies; TBXR_Common.cpp and
+QzDoom_OpenXR.cpp to the wrapper). Every one resolves to an existing file and line.
+Total before fixes: 741 (728 engine, 13 QuestZDoom:). After fixes: 754 (732 engine, 22 QuestZDoom:).
+Surface tables (sec. 3) also hold 220 bare line numbers (Line / Dispatcher line / Parser columns).
+
+STEP 2/3 - THE 40 SAMPLED CITATIONS
+ #  report line  citation (resolved)                                               verdict
+ 1  L84   src/common/rendering/gl/gl_shader.cpp:402-403                              OK  #version 310 es under __MOBILE__
+ 2  L92   src/rendering/hwrenderer/scene/hw_bsp.cpp:267-280                          OK  gl_line_distance_cull 4000, test vs r_viewpoint.Pos
+ 3  L104  wadsrc/static/shaders/glsl/main.fp:712-743                                OK  light equation, fog darkening, glow inside #ifndef SHADER_LITE
+ 4  L105  main.fp:228-252                                                           OK  colorization, add colour, gradient inside #ifndef SHADER_LITE
+ 5  L113  src/common/2d/v_draw.cpp:1730-1743                                        OK  DoDim passes vrmode->IsVR() as outside2D
+ 6  L223  QuestZDoom:.../QzDoom_OpenXR.cpp:590-593                                  OK  --msaa sets NUM_MULTI_SAMPLES
+ 7  L224  QuestZDoom:.../TBXR_Common.cpp:748-756                                    OK  swapchain framebuffers created with NUM_MULTI_SAMPLES
+ 8  L229  QuestZDoom:.../QzDoom_OpenXR.cpp:266-274                                  OK  SS 0 -> 1.25, clamp 1.5
+ 9  L232  QuestZDoom:assets/commandline.txt:1                                       OK  no --supersampling / --msaa / +set
+10  L281  src/rendering/r_utility.cpp:185-198                                       OK  GetFieldOfView returns QzDoom_GetFOV; setter compiled out
+11  L307  src/rendering/hwrenderer/scene/hw_sprites.cpp:391-401                     OK  RF_ROLLCENTER branch
+12  L524  src/r_data/gldefs.cpp:1926-1986                                           OK  ParseColorization
+13  L528  gldefs.cpp:2151                                                           OK  ParseVavoomSkybox before LoadGLDefs
+14  L549  wadsrc/static/zscript/actors/shared/dynlights.zs:1-118                    OK  class DynamicLight
+15  L610  src/r_data/r_canvastexture.cpp:99-111                                     OK  SetCameraToTexture, hardware canvas only
+16  L696  src/r_data/sprites.cpp:76-93                                              OK  8 vs 16 rotation choice on Texture[0]==Texture[1]
+17  L710  hw_sprites.cpp:376-408                                                    OK  flat-sprite matrix by yaw, pitch, roll
+18  L778  hw_sprites.cpp:356-367                                                    OK  HandleSpriteOffsets
+19  L798  hw_sprites.cpp:663-755                                                    OK  PerformSpriteClipAdjustment
+20  L809  r_utility.cpp:1261                                                        OK  flat/wall sprites never cast a shadow
+21  L820  hw_sprites.cpp:1291-1295                                                  OK  STYLEOP_Shadow fallback
+22  L910  src/common/textures/texturemanager.cpp:639-647                            OK  hires with no match -> new Override texture
+23  L992  src/common/textures/hw_material.cpp:100-128                               OK  brightmap, detail, glow layers
+24  L1198 wadsrc/static/shaders/glsl/material_normal.fp:119-123                     OK  additive loop with uLightRangeLimit
+25  L1206 src/common/rendering/hwrenderer/data/hw_lightbuffer.cpp:42-45             OK  buffer sized from gl_max_lights (80000 at :33)
+26  L1266 src/playsim/p_sectors.cpp:81                                              OK  r_fakecontrast 1
+27  L1288 wadsrc/static/zscript/mapdata.zs:540                                      OK  SetFogDensity
+28  L1303 src/g_level.cpp:157-178                                                   OK  gl_lightmode 1; lite forces Doom mode
+29  L1314 main.fp:228-252                                                           OK  (same block as #4, incl. clamp-Y)
+30  L1333 src/rendering/2d/v_blend.cpp:303-326                                      OK  alpha 255 multiply; partial alpha x underwater_fade_scalar
+31  L1599 mapdata.zs:125                                                            OK  AddTextureXOffset
+32  L1600 mapdata.zs:122                                                            OK  Side.SetTexture
+33  L1600 mapdata.zs:526                                                            OK  SetYScale
+34  L1608 wadsrc/static/zscript/doombase.zs:489                                     OK  ExecuteSpecial
+35  L1657 src/rendering/hwrenderer/scene/hw_drawinfo.cpp:1083-1085                  OK  portalState.EndFrame between opaque and translucent
+36  L1667 src/rendering/hwrenderer/scene/hw_drawlist.cpp:209-241                    OK  FindSortWall by ViewDistance
+37  L1736 src/p_saveg.cpp:83                                                        OK  line alpha serialized
+38  L1741 p_saveg.cpp:1033                                                          OK  canvasTextureInfo.Serialize
+39  L1741 p_saveg.cpp:247                                                           OK  sector-plane texturefx
+40  L1852 QuestZDoom:assets/commandline.txt:1                                       OK
+Result: 40 checked (35 engine, 5 wrapper). OK 40 / OFF 0 / WRONG 0 / MISSING 0.
+The full-report audit was not triggered (threshold: more than 2 of 40 OFF or WRONG).
+
+BARE LINE NUMBERS FROM THE SURFACE TABLES (seed 1616, 20 of 220)
+ L332 actor.zs:101 SpriteOffset OK | L334 actor.zs:115 sprite OK | L338 actor.zs:132 RenderRadius OK |
+ L342 actor.zs:366 VisiblePitch property OK | L403 multipatchtexturebuilder.cpp:674-677 NoTrim OK |
+ L406 :712-728 Graphic OK | L416 :442-449 flipx/flipy OK | L420 :537-573 Blend OK |
+ L447 animations.cpp:389-393 optional OK | L449 :424-431 Oscillate OK | L474 gldefs.cpp:2027 LIGHT_PULSE OK |
+ L483 gldefs.cpp:1113-1172 ParseGlow OK | L483 :2053-2055 TAG_GLOW OK | L570 mapdata.zs:542 GetGlowColor OK |
+ L570 mapdata.zs:544 SetGlowColor OK | L580 mapdata.zs:409 bottommap/midmap/topmap OK |
+ L590 mapdata.zs:213 Line.flags OK | L626 doombase.zs:446 skyspeed1 (LevelLocals, writable) OK |
+ L627 doombase.zs:537 ChangeSky OK | L634 doombase.zs:13 skyflatnum OK
+Result: 20 / 20 OK.
+
+FIXES (found outside the sample while challenging claims; before -> after)
+1. Sec. 9.4 lead-in. "the five `SHADER_LITE` blocks in `main.fp`" -> "the six ..." (main.fp has blocks
+   at 87, 228, 308, 349, 712, 885; the table already lists all six).
+2. Fact 8. "Textures are uncompressed RGBA8 ... fixed (gl_hwtexture.cpp:83)" -> "uncompressed, 4 bytes per
+   texel ... GL_RGBA8 (:83), which the mobile build turns into GL_BGRA (:157-158)".
+3. Sec. 5.5 GPU format. "Every texture is uploaded as GL_RGBA8 (:83)" -> "uncompressed at 4 bytes per
+   texel, GL_RGBA8 (:83) and on mobile GL_BGRA (:157-158)". Wall verdict unchanged (no compressed path).
+4. Walls table, compressed textures. "fixed GL_RGBA8 upload (:83)" -> "fixed uncompressed upload, GL_RGBA8
+   or on mobile GL_BGRA (:83, :157-158)".
+5. Sec. 2.1 EGL row. "requires the ES3 bit (TBXR_Common.cpp:420-424)" -> adds "context created as client
+   version 3 and bound to the OpenXR session as an OpenGL ES binding (:454-460, :1498-1503)".
+6. Sec. 8.1. Added: lights.pk3 is copied by the launcher (GLES3JNIActivity.java:282) but loaded only with
+   autoloadlights (default false, d_main.cpp:307) or a GAMEINFO / IWADINFO LoadLights key
+   (d_main.cpp:2127-2132, :2006-2010; d_iwad.cpp:246-250, :910-911).
+7. Sec. 6.3 and walls table, warp3. Added: the shipped func_warp3.fp is a complete old-style ProcessTexel
+   shader and a GLDEFS hardwareshader can name it (lookup gl_shader.cpp:439-440). Verdict unchanged:
+   the ANIMDEFS keyword is still a wall.
+8. Conflicts item 1. "12_MODEL_LOOKS §6 and §19 item 1 say ... full GL" -> "12_MODEL_LOOKS §6 says ..."
+   (§19 item 1 only gives the default 0; it does not say "full GL").
+9. Not settled item 15. "A shipped or carried-over config can differ" -> "No config file ships: the
+   launcher copies only the archives, the command lines and the sound banks
+   (GLES3JNIActivity.java:271-297). A config carried over ... can still differ".
+
+CHALLENGED CLAIMS (task list, read in both trees)
+(a) Backend. HOLDS. HAVE_GLES2 build (Android_src.mk:15); gl sources 505-517, gles 518-531, no vulkan in
+    mobile/*.mk; CreateFrameBuffer resets vid_preferbackend to 0 unless 2 and builds OpenGLRenderer
+    (glvideo.cpp:118-136); vid_preferbackend 0 (v_video.cpp:97); no override in commandline.txt, profiles,
+    bundled mods, launcher Java or any DEFCVARS lump. The wrapper makes an ES3 config and a client-version-3
+    context (TBXR_Common.cpp:420-424, :454-460). gl_interface.cpp:141-144 forces version 3.31 on mobile;
+    every material program is #version 310 es (gl_shader.cpp:402-403). 12_MODEL_LOOKS "full GL" with
+    glvideo.cpp:84-94 is wrong: those lines fall in the gl_debug / gl_es cvar block (87-101) (see Corrections below).
+(b) Distance culls. HOLDS. gl_sprite_distance_cull 2000 (hw_sprites.cpp:763, checked first in Process at
+    786-787, so models too), gl_line_distance_cull 4000 (hw_bsp.cpp:267), gl_light_distance_cull 2000
+    (a_dynlight.cpp:73); none under #ifdef; plain CVAR defaults, so not PC-only. Config upgrade < 223
+    only resets them to these defaults (gameconfigfile.cpp:673-688). No wrapper, mod or launcher override.
+(c) gl_lite_shader. HOLDS. Default false (gl_shader.cpp:55); defines SHADER_LITE (:715-716); forces Doom
+    light mode (g_level.cpp:164-165). Removal list verified block by block (main.fp 87, 228, 308, 349,
+    712, 885; material_normal.fp 9-34). Count corrected from five to six (fix 1).
+(d) Billboards. HOLDS. CenterEyePos = Pos before the eye loop (r_utility.cpp:1236); eye shift only on
+    vp.Pos (hw_entrypoint.cpp:182); CalculateVertices gets CenterEyePos (hw_sprites.cpp:594), facing angle
+    from it (:449-460); rotation frame from CenterEyePos (:961).
+(e) Screen tints. HOLDS, and the code does settle the double draw. V_DrawBlend runs per eye inside the
+    eye loop (hw_entrypoint.cpp:200-201); mono call skipped (d_main.cpp:1077-1080); Dim queues an
+    outside-2D quad (v_draw.cpp:1742); V_CalcBlend has no side effects; nothing clears twod between eyes
+    (Begin does not clear; only clear is gl_postprocess.cpp:146 after both eyes); each eye draws every
+    outside-2D command (gl_postprocess.cpp:130-145, hw_draw2d.cpp:125-132). Rest of 2D on the HUD
+    projection (AdjustHud, hw_openxrdevice.cpp:325-340). Device check stays in Not settled.
+(f) Fade scalars. HOLDS. underwater, blood, pickup, powerup all 0.0 (v_blend.cpp:58-61); used at 125,
+    145, 164, 323; menu sliders 1409-1412; no override anywhere.
+(g) Lights. HOLDS. gl_lights false (g_cvars.cpp:76), nothing in the command lines, mods or launcher sets
+    it; HasDynamicLights false when off (d_main.cpp:409-415). lights.pk3 not loaded by default
+    (autoloadlights false d_main.cpp:307; LoadLights -1 unless GAMEINFO/IWADINFO; d_main.cpp:2127-2132):
+    the report did not say so, added (fix 6). 17-light cap: loops break when i > start + 64 with stride 4,
+    so 17 lights per kind (material_normal.fp:80-84, 87-91, 119-123); default 64 (a_dynlight.cpp:77),
+    fed at hw_renderstate.h:789; only in material_normal.fp.
+(h) Sorted list. HOLDS. AddSprite sends everything to GLDL_TRANSLUCENT unless it is a non-translucent
+    model or wall sprite (hw_drawlistadd.cpp:141-152), so every face and flat sprite (and every particle)
+    is in the sorted pass, solid or not. GLDL_MODELS is drawn in RenderScene with depth mask on
+    (hw_drawinfo.cpp:538, :576); RenderTranslucent turns depth writes off (:603); no sprite draw code
+    changes the depth mask. Against models: solid models are in the depth buffer first, so sprites are
+    depth-tested against them correctly; a styled model (non-default RenderStyle, hw_sprites.cpp:1343)
+    joins the sorted list and writes no depth. Report text is right.
+(i) Camera textures and skyboxes. HOLDS. Camera views rendered before the eye loop with mainview and
+    toscreen false (hw_entrypoint.cpp:393-404) -> GetVRMode(false) is mono (hw_vrmodes.cpp:223);
+    3D skybox sets vp.Pos to the skybox actor (hw_portal.cpp:712), dropping the eye shift.
+(j) warp3 / detail. HOLDS. No "warp3" anywhere in src or wadsrc content; ANIMDEFS only takes warp/warp2
+    (animations.cpp:330-334); ParseDetailTexture only consumes tokens (gldefs.cpp:336-392). Workaround
+    added (fix 7).
+(k) --msaa. HOLDS. NUM_MULTI_SAMPLES (default 2, TBXR_Common.cpp:56) only reaches ovrFramebuffer_Create
+    for the swapchain (:748-756, multisampled render-to-texture at :629-648); the engine writes that
+    framebuffer only through DrawPresentTexture in submitFrame (hw_openxrdevice.cpp:239-260).
+(l) r_actorspriteshadow. HOLDS. Default 0 (r_utility.cpp:122); no override found.
+
+STEP 4 - FIVE GO/NO-GO / WALL CLAIMS A MODDER WOULD BUILD ON
+1. Row 4, sprites and models past 2000 dropped by default: HOLDS (see b).
+2. Row 17, lights off by default and not turned on by the launcher: HOLDS (see g), now with lights.pk3.
+3. Row 27, tints over each eye, drawn twice: HOLDS by code (see e); device check still listed.
+4. Wall "GPU-compressed textures": HOLDS. No glCompressedTexImage anywhere in the GL backend; upload is
+   uncompressed (format detail corrected, fixes 2-4).
+5. Wall "Changing FOV": HOLDS. Setter compiled out (r_utility.cpp:193-198); projection from the runtime's
+   per-eye fov (QuestZDoom:.../QzDoom_OpenXR.cpp:315-340); QzDoom_GetFOV returns fov_y
+   (TBXR_Common.cpp:2083-2086, :2113-2114).
+Also checked: row 14 warp3 WALL (keyword) holds; row 20 17-light cap holds; row 39 gl_multisample 1
+(gl_renderbuffers.cpp:37) holds. No verdict changed.
+
+STEP 5 - CODE EXAMPLES
+All names exist at the tag: FLATSPRITE/NOBLOCKMAP/NOGRAVITY/BRIGHT, A_SetRoll (actor.zs:1274), Roll (:111),
+CurSector (:121), DamageMobj (:801; override without defaults is required, zcc_compile.cpp:2645-2656),
+A_SetBlend (:1229), player; Sector SetLightLevel/SetColor/SetPlaneLight/SetSpecialColor/SetAdditiveColor/
+SetGlowColor/SetGlowHeight/AddYOffset/SetAngle/GetAngle/SetXScale/SetYScale/SetColorization, EPlane
+floor/ceiling/walltop/sprites (mapdata.zs:378-385), lines (:402), Line.sidedef (:219), Line.alpha writable
+(:218), Side.SetTexture/AddTextureXOffset/SetColorization, Side.top/mid/bottom (:83-85); Level.Sectors/
+Lines (doombase.zs:418-419), ChangeSky (:537), skyspeed1 writable (:446), ReplaceTextures (:506);
+TexMan.CheckForTexture, Type_Wall (base.zs:277), SetCameraToTexture (doombase.zs:30). TEXTURES, ANIMDEFS
+(warp speed/allowdecals, firetexture tics/color, cameratexture fit) and GLDEFS (spot inner outer,
+secondarySize, interval, chance, dontlightself, attenuate, glow texture,color,height,fullbright,
+brightmap map/disablefullbright, colorization keys) keywords all match their parsers.
+
+Corrections for other reports
+- 12_MODEL_LOOKS.md §6 (lines 343-344): wrong "The source default backend is 0, full GL
+  (`src/common/rendering/v_video.cpp:97`; `src/posix/nosdl/glvideo.cpp:84-94`)"; right "The source default
+  backend is 0: the `gl` backend (`OpenGLRenderer`) running on a GLES 3 context with `#version 310 es`
+  shaders (`v_video.cpp:97`; `src/posix/nosdl/glvideo.cpp:118-136`; `src/common/rendering/gl/gl_shader.cpp:402-403`;
+  `QuestZDoom:Projects/Android/jni/QzDoom/TBXR_Common.cpp:454-460`)". glvideo.cpp:84-94 falls in the gl_debug/gl_es cvar block (87-101).
+- 12_MODEL_LOOKS.md §8 (line 495): wrong "Whether QuestZDoom's launcher turns it on is not in this repo";
+  right "The stock launcher passes no cvar (`QuestZDoom:assets/commandline.txt:1`; profiles add only
+  --supersampling/--msaa/-iwad), so `gl_lights` stays at its default false unless the player's config
+  changes it".
+- 12_MODEL_LOOKS.md §1 fact 6 and §18: omission; `gl_sprite_distance_cull` (default 2000,
+  `src/rendering/hwrenderer/scene/hw_sprites.cpp:763`, checked before the model lookup at `:786-787`)
+  culls models too and belongs with the player switches.
+- 24_CVARS.md §11: omission; `gl_sprite_distance_cull` (`hw_sprites.cpp:763`), `gl_line_distance_cull`
+  (`src/rendering/hwrenderer/scene/hw_bsp.cpp:267`), `gl_light_distance_cull`
+  (`src/playsim/a_dynlight.cpp:73`), `gl_lite_shader` (`src/common/rendering/gl/gl_shader.cpp:55`) and the
+  four `*_fade_scalar` cvars (`src/rendering/2d/v_blend.cpp:58-61`) belong in its table.
+
+VERDICT
+Fit to publish after the fixes above. Citation accuracy in the sample is 40/40 and 20/20; the changes
+were one miscount, one format imprecision on mobile, one misattributed section reference and three
+additions the wrapper or engine settle (EGL context version, lights.pk3, no shipped config).
