@@ -35,7 +35,7 @@ fully covered.
 | # | Area | Status | Where it is covered now | What is missing | Report to write |
 |---|---|---|---|---|---|
 | 1 | Actors: flags, properties, states, thinkers, iterators, tracers | **partly** | Iterators and tracers as used by mechanics: `00_CAPABILITIES` §3, `01_MELEE` §3, `05_GRAPPLE_ROPES` §3, `06_GRAB_INTERACTION` §3, `10_TIME` §3 | No list of actor flags, properties or state rules. No thinker list or stat numbers. `ActorIterator` appears only in the melee deep dive. | `13_ACTORS` |
-| 2 | ZScript language and VM limits | **missing** | `clearscope` appears once in report 12. Maps, dictionaries and function pointers appear nowhere. | Version ceiling and what each `version` unlocks, structs, dynamic arrays, maps, function pointers, scopes, serialization of script types, VM limits. | `14_ZSCRIPT_LANGUAGE` |
+| 2 | ZScript language and VM limits | **covered** | `14_ZSCRIPT_LANGUAGE` (version ceiling and gates, types, structs, arrays and maps, function pointers, scopes, keywords, VM limits, every declaration in `base.zs`, DECORATE and ACS bridges). Checked: `verification/14_corrections.log`. | Items that need a compile or a device: see its "Not settled" section. | done |
 | 3 | Events: every hook, netevents, ordering | **covered** | `15_EVENTS` (all 40 handler virtuals with call sites, registration, ordering, net events, Quest controller key events). Checked: `verification/15_corrections.log`. | Nine questions need a device; they are in its "Not settled" section. | done |
 | 4 | Rendering a mod can drive | **partly** | Models, skins, translations, render styles, materials, material and post-process shaders, lights on models, canvas and camera textures: `12_MODEL_LOOKS` §2-§12. Render-to-texture: `99_OVERLOOKED` §8. `00_CAPABILITIES` §6 is about ten lines. | Everything that is not a model: sprites and their flags, GLDEFS lights and glow on walls and flats, brightmaps on world textures, skyboxes, portals as a visual tool, fog, sector colours, TEXTURES and ANIMDEFS as a whole. Skyboxes appear in no report. | `16_RENDERING_WORLD` |
 | 5 | Particles and visual effects | **partly** | `12_MODEL_LOOKS` §13 (particles, VisualThinker) and §14 (decals on models). `10_TIME` uses VisualThinker. | Full `FSpawnParticleParams` surface, VisualThinker limits, DECALDEF and wall decals, trails, quake and flash effects. | `17_PARTICLES_FX` |
@@ -54,7 +54,7 @@ fully covered.
 | 18 | Game flow: intermissions, cutscenes, services, bots | **missing** | None. | `screenjob.zs`, intermission scripts, the `Service` class for mod-to-mod calls, level changes, bots. | `30_GAME_FLOW` |
 | 19 | Model looks | **covered** | `12_MODEL_LOOKS` (30 capabilities, §0-§19). Its five device checks in §19 are still open. | Nothing in the source reading. The citation check (step 3) has not been run on it yet. | none |
 
-**Count:** 5 covered, 10 partly, 4 missing.
+**Count:** 6 covered, 10 partly, 3 missing.
 
 ---
 

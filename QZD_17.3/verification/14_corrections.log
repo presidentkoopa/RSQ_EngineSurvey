@@ -1,0 +1,149 @@
+14_ZSCRIPT_LANGUAGE.md - independent citation check
+Date: 2026-12-08
+Engine: /home/claude/engines/qzd, tag qzd17.3. Wrapper: /home/claude/engines/qzd_wrapper, tag qzd17.3.
+Both read-only, source reading only; nothing was run or compiled.
+Seed: 14  (random.seed(14); sorted(random.sample(range(1275), 20)))
+
+STEP 1 - CITATIONS
+Extracted with a script: every backticked `path:line` or shorthand `:line` outside code fences.
+Total 1275 before the fixes (634 with a file name, 641 shorthand resolved from context).
+The report had no QuestZDoom: citation, so the "5 of 20 from the wrapper" rule did not apply.
+After the fixes the report has 1313 citations, 7 of them QuestZDoom:.
+
+STEP 2/3 - THE 20 SAMPLED CITATIONS
+ #  report line  citation (resolved)                                        verdict
+ 1  L220   wadsrc/static/zscript/engine/ui/menu/menu.zs:57                  OK  struct JoystickConfig native version("2.4")
+ 2  L286   src/common/scripting/frontend/zcc_compile.cpp:1857-1859          OK  case ZCC_Name -> TypeName
+ 3  L296   src/common/scripting/core/types.cpp:462-478                      OK  FQuat: four Float32 fields, local type Quat
+ 4  L619   src/common/scripting/core/scopebarrier.cpp:211-216               OK  CheckSidesForFunctionPointer: same side, or source is data/clear
+ 5  L706   zcc_compile.cpp:2554-2569                                        OK  more than one scope word on a function is an error
+ 6  L738   zcc_compile.cpp:2434-2439                                        OK  function ban list: latent, meta, readonly, internal
+ 7  L744   zcc_compile.cpp:2520                                             OK  static sets VARF_Final
+ 8  L747   src/common/scripting/frontend/zcc-parse.lemon:1295-1313          OK  decl_flags with ACTION and its states_opts list
+ 9  L753   zcc_compile.cpp:2475                                             OK  ZCC_Private -> VARF_Private on a function
+10  L780   src/scripting/zscript/zcc_compile_doom.cpp:843-847               OK  "Non-actor classes may not have defaults"
+11  L821   src/common/scripting/vm/vmexec.h:879-882                         OK  assert(C <= MAX_RETURNS); VMReturn returns[MAX_RETURNS]
+12  L865   zcc-parse.lemon:2254-2273                                        OK  if / else rules
+13  L962   wadsrc/static/zscript/engine/base.zs:136-148                     OK  enum EPrintLevel, all ten members as listed
+14  L967   base.zs:483-488                                                  OK  enum StencilOp
+15  L1018  base.zs:765                                                      OK  BuiltinNew
+16  L1018  base.zs:771                                                      OK  BuiltinClassCast
+17  L1050  base.zs:977                                                      OK  SavedScriptLine
+18  L1051  base.zs:1021                                                     OK  MustGetString
+19  L1082  base.zs:936                                                      OK  static int CharUpper(int ch)
+20  L1354  wadsrc/static/zscript/engine/maps.zs:213-221                     OK  MapIterator_I32_Ptr has Init, Next, GetKey, GetValue, SetValue only
+Result: 20 checked. OK 20 / OFF 0 / WRONG 0 / MISSING 0.
+One citation outside the sample was off by one and was fixed: CMakeLists.txt:222-224 -> 223-225.
+
+STEP 4 - CHALLENGED CLAIMS (code read independently)
+(a) Ceiling compared is 4.14.3; a higher version only warns.                          HOLDS
+    version.h:51-53 is 4/14/3. zcc_parser.cpp:469-473 is the only comparison against it in the
+    tree (grep "version mismatch" and every ParseVersion/mVersion comparison): a Printf, no
+    error, no clamp. The parsed value is then given to the scanner (zcc_parser.cpp:324) and the
+    compiler (thingdef.cpp:431).
+(b) Only one feature is gated above the ceiling.                                      HOLDS
+    Tally of every MakeVersion(...) in src: the highest values are 4.14.1 (4 uses), 4.14.2
+    (1, 'unsafe') and 4.15.1 (3 in zcc-parse.lemon:1010/1024/1038, plus the generated copy).
+    Highest version("x") in the shipped scripts is 4.12; highest deprecated("x") is 4.8.
+(c) No runaway-loop guard and no recursion counter in the VM.                          HOLDS
+    Exec loop (vmexec.h:40-80, NEXTOP in vmexec.cpp), JMP/IJMP (730-738), CALL (874-906),
+    Exec (2314-2331), VMCall (vmframe.cpp:567-600), frame allocation (vmframe.cpp:415-488):
+    no instruction count, no time check, no depth counter. The only counters are the stat
+    counters VMCalls/VMCycles. MAX_TRY_DEPTH belongs to code under #if 0. The frame stack
+    grows by new blocks with no cap.
+(d) A VM abort drops to the full-screen console.                                      HOLDS
+    d_main.cpp:1338-1343 catches CVMAbortException in the main loop and calls D_ErrorCleanup
+    (1227-1247), which sets gameaction = ga_fullconsole. The catch sites in vmexec.h:895, 2016,
+    vmframe.cpp:337, p_actionfunctions.cpp:216 and info.cpp:221 add trace text and rethrow.
+    Two other sites behave differently and are outside the report's claim: menu start-up
+    (menu.cpp:1011, fatal) and thinker destruction (dthinker.cpp:539, logs and continues).
+(e) Float division by exactly zero aborts.                                            HOLDS, two limits added
+    Interpreter: DIVF_RR/RK/KR (vmexec.h:1450-1473) and MODF (1478-1485) test == 0. and throw
+    X_DIVISION_BY_ZERO. Int DIV/DIVU/MOD do the same (1174-1260). So int and float do not
+    differ, and modulus does the same. Not covered by the report: vector / number has no
+    check (vmexec.h:1669-1681, 1765-1778; Unit() uses it, codegen.cpp:10413-10418), and a
+    constant division by zero is a compile error (codegen.cpp:3632, 3653). Both added.
+(f) The JIT is not built on Android.                                                  HOLDS, now settled from both trees
+    Engine: mobile/Android_src.mk has no HAVE_VM_JIT; line 58 is only an include directory;
+    the source list has vm/vmexec.cpp and vm/vmframe.cpp (540-541) and no jit/*.cpp.
+    Wrapper: Android.mk:1-14 includes the support libraries and the engine makefile, no flag; Application.mk:3 sets
+    -march=armv8+crc and no define; build.gradle:40-50 is arm64-v8a only, 96-110 passes only
+    NDK_DEBUG and USE_ASAN. grep for HAVE_VM_JIT and asmjit over the wrapper tree: nothing.
+    The JIT option exists only for x86_64 (CMakeLists.txt:223-225). Item 13 changed from
+    "not settled" to settled from source.
+(g) Struct assignment is a compile error; Array<Vector3>, Array<struct>, wide map values rejected.   HOLDS
+    codegen.cpp:2825-2840 (error, or warning for two out pointers). zcc_compile.cpp:2044 rejects
+    element types with register type "none" or more than one register: vectors are FLOAT x 2-4
+    (types.cpp:359-475), script structs and dynamic arrays keep the default "none"
+    (types.cpp:146). Map values: zcc_compile.cpp:1962-1981.
+(h) final on a script method is ignored; in/optional are parsed and ignored.          HOLDS
+    ZCC_Final is read only at zcc_compile.cpp:936 (classes) and 1503-1504 (field ban).
+    VARF_Final is set only by static (2520) and action (zcc_compile_doom.cpp:1269) and tested at
+    2855. ZCC_In and ZCC_Optional are set in the grammar (1443, 1445) and read nowhere.
+    Added: 'in' is a keyword at every version (sc_man_scanner.re:173), so not a usable name.
+(i) extend class across translation units; mixins across mods.                        HOLDS, but the wording was wrong and is fixed
+    The match is against the compiler's own class list (zcc_compile.cpp:141-155), and one
+    compiler object is made per ZSCRIPT lump (thingdef.cpp:425-431). A lump and all files it
+    includes are parsed into one tree (zcc_parser.cpp:482-499). So a mod CAN extend its own
+    class from another file of the same lump; it cannot extend a class of the engine or of
+    another mod. The report said "inside your own file" and "any class another file defines",
+    which would read as a ban on the common same-mod pattern. Fixed in rows 15 and 16, in
+    section 10 and in the walls table. Also added: the class must come before the extend in
+    parse order. Mixins: looked up per unit (109-126) and collected first (497-515); includes
+    resolve across all archives (zcc_parser.cpp:485), noted as a HACK for sharing.
+(j) DECORATE cannot call a function whose version() is above 2.0.                      HOLDS
+    State code is built with bag.Version = 2.0 (thingdef_parse.cpp:1159, thingdef_states.cpp:332).
+    The check is FxVMFunctionCall::CheckAccessibility (codegen.cpp:9669-9684):
+    Function->mVersion > ver gives "not accessible to DECORATE".
+(k) A non-transient voidptr field makes saving fail.                                  HOLDS, effect spelled out
+    voidptr is a pointer to void with no writer (types.cpp:331); PPointer::WriteValue then
+    calls I_Error (1541-1551), null or not. WriteFields skips only transient, meta and static
+    fields (symbols.cpp:398). Added what the failure looks like: "Save failed" for a normal
+    save (g_game.cpp:2519-2534), console for a hub exit (g_level.cpp:1282-1286).
+Verdict changes: none of the WALL or EXISTS verdicts flipped. Row 27 and item 13 moved from
+"by code reading of the makefile" / "not settled" to settled.
+
+MECHANICAL TABLES
+base.zs listing (section 14), seed 1401: 15 of 15 OK. Full pass as well: 360 name-to-line
+  pairs checked by script, 360 match; 20 enum member lists compared with the file, all equal.
+Dynamic-array table (section 6.2), seed 1402: 15 of 15 OK. Full pass: 128 cells, 128 match,
+  including the 12 "absent" PushV cells.
+Version-gate table (section 2.4), seed 1403: 15 of 15 OK. Full pass: 81 cited lines, each has
+  version("x") with the stated x; 81 equals the grep count; names compared by eye, all match.
+
+STEP 5 - EXAMPLE CHECK
+All eight examples use only names that exist at the tag: Thinker (doombase.zs:149), Actor
+(actor.zs:77), Array Find/Size/Push (dynarrays.zs), Map Insert/GetIfExists (maps.zs:77, 80),
+Console.Printf (base.zs:680), Thrust (actor.zs:860), min/max, Function<...>.Call, property,
+flagdef, mixin, let [a, b]. No identifier in any example is a scanner keyword (checked against
+the 95 keyword rules). A Name passed to %s in Printf is cast to a string by the compiler
+(codegen.cpp:9955-9969), so the two Printf calls with Name arguments are safe. Nothing was
+compiled.
+
+FIXES (before -> after, one line each)
+ 1 L4-5   no prefix note -> added what the QuestZDoom: prefix means.
+ 2 L58    "extend class / extend struct inside your own file" -> "on your own classes, in any file of one ZSCRIPT lump (the lump plus everything it #includes)".
+ 3 L59    "(or any class another file defines)" -> "(or any class the engine or another mod's ZSCRIPT lump defines)".
+ 4 L70    "WALL on the Android build (by code reading of the makefile)" -> "WALL: not built on Android; neither the engine makefile nor the Quest wrapper's build files enable it".
+ 5 sec 3  added two rows: one lump plus includes is one translation unit; include paths resolve across all archives.
+ 6 sec 9  added: 'in' is always a keyword and cannot be a variable name.
+ 7 sec 10 mixin row: added that mixins are collected first, so file order does not matter.
+ 8 sec 10 extend class row: "X must be defined in the same translation unit" -> spelled out; own classes in other files work; class must come first; engine and other mods' classes cannot be extended.
+ 9 sec 10 extend struct row: "Same unit only" -> "Same unit only, struct first".
+10 sec 6.3 "Whether Get inserts a missing key was not opened" -> Get inserts and invalidates iterators (maps.cpp:118-139, 141-153).
+11 sec 7  "A null function pointer call was not traced" -> VM abort through OP_NULLCHECK (codegen.cpp:10146-10152; vmexec.h:1947-1954).
+12 sec 15.2 added two gotchas: vector / zero and Unit() of a zero vector do not abort; constant division by zero is a compile error.
+13 sec 15.4 CMakeLists.txt:222-224 -> 223-225; added the engine makefile and wrapper citations; "By code reading, script on Quest is always interpreted" -> "Script on Quest is always interpreted".
+14 sec 17 voidptr gotcha: added what "saving fails" does in a normal save and in a hub exit.
+15 walls  extend class Actor row: "(adding members to a class from another file)" -> "(adding members to a class of the engine or of another mod)", with the unit defined.
+16 walls  mixin sharing row: added the cross-archive #include HACK.
+17 walls  JIT row: "Not built on Android" -> "Not built on Android: no define, no JIT source, arm64 only".
+18 Not settled 5: added that the game loop thread is created with default attributes (wrapper TBXR_Common.cpp:1184; QzDoom_OpenXR.cpp:252, 298). Still not settled.
+19 Not settled 6, 7, 8, 12, 13: marked settled from source, numbers kept so cross-references stay valid.
+
+STILL OPEN (not changed)
+Items 1-5, 9-11, 14, 15 of the report's "Not settled" list need a device or a compile. The
+"only an assert" limits (return values, constants) depend on whether the shipped build defines
+NDEBUG: vmexec.cpp:145-150 picks the unchecked interpreter when it is defined and the checked one
+(asserts live) when it is not. No makefile in either tree sets NDEBUG; ndk-build decides it from
+NDK_DEBUG (build.gradle:97, 109), which is outside the source. Not settled, report unchanged.
