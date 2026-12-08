@@ -1,0 +1,78 @@
+25_QUEST_COST.md -- independent citation check
+Date: 2026-12-08
+Report: /home/claude/rs_enginesurvey/QZD_17.3/surveys/25_QUEST_COST.md
+Sources: engine /home/claude/engines/qzd (qzd17.3); wrapper /home/claude/engines/qzd_wrapper (QuestZDoom qzd17.3);
+         bundled mods /home/claude/engines/qzd_bundled_mods
+Seed: 25. Sample size 20 (as tasked; overrides the 40 in VERIFY_ROUND2.md). No prior-checker log considered.
+
+Citation count: 415 path:line citations (regex over the report), 28 of them QuestZDoom:-prefixed.
+Sampling: random.seed(25); random.sample(QuestZDoom-prefixed, 4) + random.sample(the rest, 16).
+
+SAMPLE (report line -> citation -> verdict)
+ 53  QuestZDoom:.../TBXR_Common.cpp:1184               pthread_create(AppThreadFunction)                    OK
+ 83  src/rendering/hwrenderer/scene/hw_bsp.cpp:267     gl_line_distance_cull 4000                           OK
+ 89  QuestZDoom:assets/mods/laser-sight-0.5.5-vr.pk3:zscript/m8f_ls_event_handler.zs:40-65  WorldTick  OK
+ 127 src/common/rendering/gl/gl_postprocess.cpp:130-145  2D replayed per eye twice (VR + HUD pass)        OK
+ 166 d_net.cpp:1910                                     realtics = entertic - oldentertics                  OK
+ 199 QuestZDoom:.../TBXR_Common.cpp:1983               xrWaitFrame                                          OK
+ 227 src/playsim/actor.h:1682-1695                      ActorIterator::Next, TIDHash[id & 127]              OK
+ 241 src/rendering/hwrenderer/scene/hw_drawlistadd.cpp:145-148  actor==nullptr / non-model -> translucent OK
+ 257 src/rendering/hwrenderer/hw_entrypoint.cpp:198     PostProcessScene inside eye loop                    OK
+ 281 a_dynlight.cpp:73 (src/playsim)                    gl_light_distance_cull 2000                         OK
+ 358 TBXR_Common.cpp:1044-1059 (wrapper)                cpu/gpu levels hard-coded BOOST                     OK
+ 387 hw_entrypoint.cpp:146-210                          eye loop, one eye after the other                   OK
+ 496 stats.cpp:129-139                                  DumpRegisteredStats (bare "stat" lists)             OK
+ 503 mobile/Android_src.mk:170                          d_main.cpp compiled                                 OK
+ 505 src/common/scripting/vm/vmframe.cpp:755-770        ADD_STAT(VM), 10 slots, peak                        OK
+ 517 src/common/rendering/hwrenderer/data/hw_shadowmap.cpp:64-69  ADD_STAT(shadowmap)                     OK
+ 540 v_draw.cpp:1740-1742                               Dim sends outside2D when VR                         OK
+ 656 QuestZDoom:.../QzDoom_OpenXR.cpp:555-556           --cpu/--gpu argtable entries                        OK
+ 680 src/common/rendering/gl/gl_debug.cpp:119-127       GL_TIME_ELAPSED queries                             OK
+ 714 QuestZDoom:.../QzDoom_OpenXR.cpp:555-556           same                                                OK
+Totals: OK 20, OFF 0, WRONG 0, MISSING 0. (0 of 20 OFF/WRONG: full audit not triggered.)
+
+FIXES
+None. No OFF, WRONG or MISSING found. Report not edited.
+(Noted, not changed: lines 358 and 656 cite `TBXR_Common.cpp` without the QuestZDoom: prefix; the
+engine repo has no such file, so it resolves unambiguously to the wrapper.)
+
+CHALLENGED CLAIMS (read in engine, wrapper, assets, bundled mods)
+(a) r_ticstability on by default, busy-waits on frames with no tic -- HOLDS.
+    d_net.cpp:1840 CVAR(Bool, r_ticstability, true, ARCHIVE); TicStabilityWait :1845-1860 spins on
+    steady_clock for the recorded tic duration; called at :1949-1951 when counts==0 && !doWait; doWait
+    forced false in VR :1887-1893. No other reference in src/wadsrc, wrapper, assets or bundled mods.
+(b) gl_pipeline_depth 0 means glFinish every frame -- HOLDS.
+    v_video.cpp:79 default 0, no mobile override; gl_framebuffer.cpp:303-309 depth<1 -> glFinish after
+    SwapBuffers; Swap() called from Update() :206, called every frame from d_main.cpp:935.
+    vid_preferbackend default 0 (v_video.cpp:97). No override in assets or bundled mods.
+(c) vid_refreshrate defaults to 72 and overrides --refresh -- HOLDS.
+    v_video.cpp:191 default 72; :335 NewRefreshRate unconditionally on screen creation (via V_Init2 ->
+    I_InitGraphics/SetResolution); glvideo.cpp:213-219 -> wrapper QzDoom_SetRefreshRate
+    (QzDoom_OpenXR.cpp:88-97). --refresh applied earlier at QzDoom_OpenXR.cpp:288-291, before
+    VR_DoomMain :296. src/QzDoom/qzdoom_common.cpp (other definition) is not in Android_src.mk.
+    No vid_refreshrate in assets or bundled mods.
+(d) --cpu/--gpu parsed and never read; always BOOST -- HOLDS.
+    Only uses of cpu/gpu in the wrapper are the argtable entries QzDoom_OpenXR.cpp:555-556;
+    TBXR_Common.cpp:1044-1059 sets both domains to XR_PERF_SETTINGS_LEVEL_BOOST_EXT.
+(e) No multiview; GL_OVR_multiview2 flag unread -- HOLDS.
+    glExtensions.multi_view declared TBXR_Common.cpp:300, set :319-320, never read in the wrapper;
+    no "multiview" anywhere in engine src.
+(f) All script, thinkers and traces on one thread -- HOLDS.
+    Tic loop d_net.cpp:2017-2037 (C_Ticker/M_Ticker/G_Ticker) on the app thread. Other threads in the
+    Android build: hw_bsp worker (render setup only), OpenAL/stream (audio), r_thread (software drawers).
+    None runs playsim or VM.
+(g) No frame skip; missed tics run back to back -- HOLDS.
+    d_net.cpp:2017-2037 while(counts--) runs every due tic before the frame; the per-frame build is capped
+    at BACKUPTICS/2-1 = 17 (d_net.cpp:1004, i_net.h:20 BACKUPTICS=36), matching the report's "up to 17".
+
+EXAMPLE CHECK
+Example 1 (RSMonsterList): ThinkerIterator.Create (doombase.zs:203), EventHandler.Find (events.zs:224),
+  Distance3D (actor.zs:750), bIsMonster (ISMONSTER flag), level.time, Array.Push/Clear/Size -- all exist. OK.
+Example 2 (MENUDEF): AddOptionMenu (menudef.cpp:816), OptionValue "OnOff" (menudef.txt:328), vid_fps,
+  stats think (dthinker.cpp:1054), VM (vmframe.cpp:755; stat lookup is stricmp, stats.cpp:68),
+  rendertimes/renderstats/lightstats (hw_clock.cpp:132/146/153), CCMD profilethinkers with 't' + limit
+  (dthinker.cpp:833-866, one-shot reset :264), CCMD bench (hw_clock.cpp:201) -- all exist. OK.
+
+Corrections for other reports: none found in this check.
+
+Verdict: fit to publish.
