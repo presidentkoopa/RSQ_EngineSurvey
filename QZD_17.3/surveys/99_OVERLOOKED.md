@@ -113,23 +113,37 @@ Also:
   (`r_utility.cpp:911-921`). This is **noise** — good for a thud, a buzz or a rumble, useless
   for a crisp click.
 
-**Other caveats, state them when you use it:** `vr_quake_haptic_level` must be > 0 (a user cvar,
-so detect and degrade); `Vibrate` hard-codes a 10 ms pulse at `:1090-1091`, so sustained or
+**Other caveats, state them when you use it:** `vr_quake_haptic_level` must be > 0 (a local client cvar, not userinfo;
+corrected 2026-12-08, see 24_CVARS, Conflicts item 4; so detect and degrade); `Vibrate` hard-codes a 10 ms pulse at `:1090-1091`, so sustained or
 shaped rumble means re-firing each tic; a user who has raised `r_quakeintensity` **will** get
-camera shake with it; and this is the OpenVR path (`OpenVRHaptics::Vibrate`,
-`gl_openvr.cpp:517-528`), so it inherits the backend question in `00_CAPABILITIES.md` §0.
+camera shake with it. On Quest the call reaches the controllers through the OpenXR mode
+(`src/common/rendering/hwrenderer/data/hw_openxrdevice.cpp:755-758` →
+`QuestZDoom:Projects/Android/jni/QzDoom/OpenXrInput.cpp:508-569`; `QuestZDoom:` is the Quest wrapper
+repo at tag `qzd17.3`), so the backend caveat does not apply there; on PC it is `OpenVRHaptics::Vibrate`
+(`gl_openvr.cpp:517-528`). On Quest the pulses are sent per rendered frame, not per tic, and the
+amplitude reaches OpenXR unclamped, so about half the values are negative when no wave offset is used.
+(Corrected 2026-12-08; see 27_VR_LAYER §8.4 C.)
 
 ### The other route: `LineAttack`
 
 `P_LineAttack` buzzes the firing hand whenever a player deals damage, and it is **not** gated on
 `LAF_NOINTERACT` (`src/playsim/p_map.cpp:4764-4769`, channel flipped by `LAF_ISOFFHAND` at
-`:4767`). So `LineAttack(angle, 0.1, pitch, 1, "None", "NullPuff", LAF_NOINTERACT|LAF_ISOFFHAND)`
-gives a clean 150 ms / 0.8 pulse on the chosen hand with no world effect, and it respects the
-user's handedness via `vr_control_scheme`. Its duration and intensity are **literals**, so every
+`:4767`). So `LineAttack(angle, 0.1, pitch, 1, "None", "MyHapticPuff", LAF_NOINTERACT|LAF_ISOFFHAND)`
+gives a 150 ms / 0.8 pulse on the chosen hand, and it respects the user's handedness via
+`vr_control_scheme`. It is not free of effects (corrected 2026-12-08; see 27_VR_LAYER §8.4 A):
+`NullPuff` is not a stock class, and a puff is always spawned (`p_map.cpp:4927-4937`), so define an
+invisible puff that removes itself; every handler's `WorldHitscanPreFired` and `WorldHitscanFired` sees
+the call (`p_map.cpp:4718`, `:5106`); and on Quest the external `fire_weapon` event is sent too. Its duration and intensity are **literals**, so every
 pulse feels identical — a light tap and a heavy block are indistinguishable.
 
+Two more routes (added 2026-12-08; see 27_VR_LAYER §8.4 B and D): `SpawnPlayerMissile` gives the same
+pulse as `LineAttack` but spawns a real projectile (`src/playsim/p_mobj.cpp:7545-7562`), and setting
+`player.bonuscount` gives a short both-hands tick at the player's `vr_pickup_haptic_level`, with no actor
+spawned (`src/rendering/2d/v_blend.cpp:131-142`).
+
 **Pick by what you need:** `LineAttack` for a discrete, correctly-handed thump; `A_QuakeEx` when
-you need a shaped envelope. (`LineAttack` route found by 07_SHIELDS_PARRY.)
+you need a shaped envelope; `player.bonuscount` for a both-hands tick. (`LineAttack` route found by
+07_SHIELDS_PARRY.)
 
 Label it **HACK / S** — it abuses the earthquake system — but it is a HACK that works today and
 removes the single biggest feel limitation in this survey.
@@ -151,10 +165,15 @@ without fighting the weapon's own two layers for space.
 
 ---
 
-## 3. Four completely free input bits **(mine)**
+## 3. Four free input bits **(mine)**
 
 `BT_USER1` … `BT_USER4` — `wadsrc/static/zscript/constants.zs:859-862`, readable via
 `player.cmd.buttons` (`player.zs:3048`) with `oldbuttons` (`player.zs:3064`) for edge detection.
+
+Two limits (corrected 2026-12-08; see 21_INPUT, Conflicts item 3): no VR preset binds them, so they do
+nothing until the player binds them in the Controls menu (`wadsrc/static/menudef.txt:799-802`); and the
+engine consumes them itself whenever the ready weapon in either hand opts in with `WRF_AllowUser1`-`4`
+(`src/playsim/p_pspr.cpp:104-107`, `:111-114`, `:761-777`).
 
 **What it could become:** the cheap answer to half the gesture-recognition problems in this
 survey. A pose check gated by a held button is far more reliable at 35 Hz than a pure motion
@@ -168,7 +187,10 @@ would do.
 `BT_SHOWSCORES = 0,  // replaced with BT_MAINHANDRELOAD` — `constants.zs:857`,
 with `BT_MAINHANDRELOAD = 1<<20` at `:869`.
 
-**What it means:** the scores button is gone — any mod binding it is binding nothing. Also a
+**What it means:** the scores **ticcmd bit** is gone (`src/g_game.cpp:796` ORs in zero), so a mod cannot
+see the press in `cmd.buttons`. The `+showscores` button itself still exists (`src/d_main.cpp:2755`),
+still draws the local scoreboard (`src/ct_chat.cpp:238-239`), and keeps its Controls row
+(`wadsrc/static/menudef.txt:746`). (Corrected 2026-12-08; see 21_INPUT, Conflicts item 1.) Also a
 useful signal about this fork's priorities: it spent a scarce input bit on a per-hand reload,
 which tells you the two-handed weapon layer is meant to be used.
 
