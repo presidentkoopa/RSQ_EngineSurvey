@@ -1,0 +1,205 @@
+26_PHYSICS.md -- independent citation check, round 2
+Date: 2026-12-08
+Engine: /home/claude/engines/qzd (tag qzd17.3). Wrapper: /home/claude/engines/qzd_wrapper (tag qzd17.3).
+Also read: wrapper assets/commandline.txt and assets/profiles/*, /home/claude/engines/qzd_bundled_mods/.
+No earlier log existed for this report; the file as found was treated as the report.
+
+COUNTS
+Citations before edits: 1029 (25 QuestZDoom:). After edits: 1054 (25 QuestZDoom:). All resolve; none past EOF.
+Sample: 40, seed 26 (python3 random.seed(26); random.sample(range(1029), 40)); 5 QuestZDoom: in sample.
+Result: OK 40 / OFF 0 / WRONG 0 / MISSING 0. Full audit not triggered (threshold: more than 2 OFF or WRONG).
+Outside the sample, found while checking the challenges: 1 OFF (README.md:41 -> :42), 1 incomplete proof
+(dobjtype.cpp:426-433 for "memory starts zeroed"; zeroing is info.cpp:483-496). Both fixed.
+
+SAMPLE (index in pre-edit extraction, report line, citation, verdict)
+ 15  l87   p_mobj.cpp:2107-2111                     OK  5000 clamp on 3D length
+ 58  l177  player.zs:1612-1635                      OK  HandleMovement
+ 85  l195  player.zs:1344                           OK
+ 89  l199  player.zs:1367                           OK
+115  l250  g_game.cpp:217                           OK
+116  l251  g_game.cpp:265-295                       OK  turbo callback
+120  l257  hw_vrmodes.cpp:153-160                   OK  vr_move_speed 19, vr_run_multiplier 1.0
+254  l402  p_lnspec.cpp:1258                        OK  ThrustThingZ
+261  l416  p_mobj.cpp:2447-2465                     OK  airborne return, player-only airfriction
+265  l422  p_mobj.cpp:2531-2534                     OK
+295  l479  thingdef_data.cpp:88                     OK  FLY
+319  l555  p_mobj.cpp:2398-2402                     OK
+351  l596  p_mobj.cpp:2813-2833                     OK
+404  l727  p_mobj.cpp:2785-2835                     OK
+411  l747  p_mobj.cpp:156                           OK  sv_gravity 800 SERVERINFO
+413  l748  g_level.cpp:1844-1848                    OK
+415  l750  mapdata.zs:414                           OK
+420  l751  actor.zs:432                             OK
+443  l768  p_user.cpp:1090-1094                     OK
+455  l786  thingdef_data.cpp:130                    OK
+496  l848  p_map.cpp:2504-2524                      OK
+498  l852  p_map.cpp:2504                           OK
+513  l866  p_map.cpp:2315-2331                      OK
+601  l1008 p_map.cpp:1100-1101                      OK
+653  l1120 p_mobj.cpp:2916-2932                     OK
+746  l1294 attacks.zs:771-789                       OK
+787  l1335 a_scroll.cpp:225-236                     OK
+796  l1361 p_things.cpp:807-810                     OK
+822  l1406 QuestZDoom:.../VrInputDefault.cpp:254-257  OK  rotateAboutOrigin
+825  l1408 QuestZDoom:.../VrInputDefault.cpp:230-236  OK  teleport aim/release
+828  l1409 QuestZDoom:.../QzDoom_OpenXR.cpp:218       OK  yaw + snapTurn
+837  l1423 QuestZDoom:.../VrInputDefault.cpp:241-245  OK  nonLinearFilter on length
+867  l1487 p_map.cpp:1737-1744                      OK
+876  l1512 hw_openxrdevice.cpp:665-687              OK
+879  l1527 player.zs:1367                           OK
+884  l1531 gl_openvr.cpp:2469-2470                  OK  #if 0
+898  l1563 QuestZDoom:.../VrInputDefault.cpp:278      OK
+950  l1640 hw_openxrdevice.cpp:634-649              OK
+977  l1673 p_mobj.cpp:2285                          OK
+989  l1674 hw_openxrdevice.cpp:653-664              OK
+
+CHALLENGES (task items a-l), each read in source
+(a) Velocity clamps in src/playsim. Exactly three: MAXMOVE clamp p_mobj.cpp:2096-2106 (player+COMPATF_WALLRUN,
+    or (waterlevel>=1 or player crouchfactor<0.75) and not +NOFRICTION; any actor in water, not only players;
+    the wallrun arm is NOT exempted by +NOFRICTION); 7.5 variant p_mobj.cpp:2065-2066 (water, not missile, not
+    player with crouchoffset<-10); 5000 on |Vel| p_mobj.cpp:2107-2111 (every actor that runs P_XYMovement, Z
+    included); ThrustThing +-30 per axis p_lnspec.cpp:1229-1230. FallAndSink water sinking is a pull, not a
+    clamp. HOLDS. Fix: added the water-sinking note to the §6 "Player fall" row.
+(b) Kill gate is `vr_momentum` (Bool, false, hw_vrmodes.cpp:120), threshold `vr_momentum_threshold` (1.0,
+    :121); recoil gate `vr_recoil` (Bool, false, p_actionfunctions.cpp:90; read actions.zs:77 and
+    p_actionfunctions.cpp:1294). Neither reads PlayInVR. No __MOBILE__/Android override, no wrapper write,
+    no +set in commandline.txt or any profile, nothing in either bundled mod. HOLDS.
+    Writing vel each tic: `=` from WorldTick/DoEffect moves exactly v per tic; `+=` does not accumulate on
+    the ground. Added to §8.
+(c) MovePlayer assigns Speed on both branches every tic (player.zs:1374-1383). Deep-water friction for a plain
+    sector is exactly ORIG_FRICTION (p_map.cpp:691-694, p_sectors.cpp:1145-1147), so the kill runs at the pool
+    bottom and CheckJump gives Vel.Z = 4*8 = 32 (player.zs:1525-1528). HOLDS (by code reading).
+(d) Own-pawn table confirmed: direct Vel write (no gate, kill on ground), Thrust (adds, + ThrustAngleOffset which
+    is 0 on Quest), VelFromAngle (sets XY), A_ChangeVelocity (gated when self.player.mo == ref). Added: the gate
+    tests `self`, so `pawn.A_ChangeVelocity(...)` from an event handler or item IS gated. HOLDS, refined.
+(e) Room-scale: hw_openxrdevice.cpp:665-687 inside gamestate==GS_LEVEL && menu off && camera player && mo
+    (:550, :568-570); no cvar; once per frame (hw_entrypoint.cpp:143, before the eye loop). Pickups and
+    specials outside the tic: true in single player and on netgame frames drawn with no prediction; on
+    predicted frames PICKUP/PUSHWALL are cleared and CF_PREDICTING set (p_user.cpp:1522-1525). HOLDS, refined
+    in §16.4.
+(f) ThrustAngleOffset: only writers are hw_openxrdevice.cpp:656-663 inside #if 0 (:653-664) and gl_openvr.cpp
+    (not in mobile/Android_src.mk). Starts 0: info.cpp:483-496 (not dobjtype.cpp alone). vr_kill_momentum:
+    defined hw_vrmodes.cpp:91, only reader gl_openvr.cpp:2470 inside #if 0 (:2469-2482). HOLDS.
+(g) ApplyKickback: ZScript virtual interaction.zs:4-76, called p_interaction.cpp:1307-1311. Reads
+    source.player.ReadyWeapon.Kickback (and ReadyWeapon.bSTAFF2_KICKBACK) only. `plrDontThrust` in the native
+    condition is never set true (p_interaction.cpp:1086). HOLDS.
+(h) grep MAXRADIUS/MAX_RADIUS/maxradius in src and wadsrc: none. HOLDS.
+(i) DPusher::Construct (a_pusher.cpp:121-140) never sets SECF_PUSH; only maploader sets it (specials.cpp:485,
+    edata.cpp:221); Tick returns without it (a_pusher.cpp:173). HOLDS.
+(j) XY test fabs(dx|dy) >= r1+r2 at p_map.cpp:1418-1420, 537-539, 2123-2127. Refinement: the Z-span test is only
+    reached for a +CANPASS mover or a bridge (p_map.cpp:1485). Added to fact 4 and §11.1.
+(k) AActor::Tick table (p_mobj.cpp:3910-4537) and PlayerThink table (player.zs:1734-1815) match line by line.
+    One fix: step 18 runs on BlockingMobj (an actor block), not any blocker.
+(l) normforwardmove is double (gi.h:214). turbo 100 -> scale 1.0; walk_mult 19/25 = 0.76; forwardmove = 19, 38
+    exactly (no cast loss); sidemove 18.24 -> 18, 30.4 -> 30. nonLinearFilter(1.0) = 1.0 exactly; joyint rounds
+    away from zero (g_game.cpp:627-637). Run fwd 38*256*(8/256)*0.03125 = 9.5; walk 4.75; strafe 7.5/4.5;
+    vr_momentum on: push 1.1875, top 1.1875/0.09375 = 12.667. Run requires +speed (cl_run false,
+    g_game.cpp:224). HOLDS; N1 settled.
+
+GO/NO-GO AND WALLS: 5 CLAIMS CHALLENGED
+1. Row 9 / §6 "30 cap conditional, 5000 unconditional": HOLDS.
+2. Row 3 / W10 "A_ChangeVelocity/A_Recoil gated by vr_recoil": HOLDS (self-gate nuance added).
+3. Row 2 / §8 "keepmomentum each tic keeps velocity": HOLDS. New: keepmomentum is not restored after
+   prediction (player_t::CopyFrom, p_user.cpp:279-376), added to §17.
+4. Row 23 "lift, conveyor, wind, current: EXISTS": CHANGED. Pawns are STAT_PLAYER (33, player.zs:192), ticked
+   before STAT_DEFAULT pushers (dthinker.h:99), STAT_EARTHQUAKE and STAT_SCRIPTS (statnums.h:51-70,
+   dthinker.cpp:147-150); the next MovePlayer kill removes their push before the pawn moves. Conveyors carry
+   a grounded default-settings player at scroll*3/32 (by arithmetic, p_mobj.cpp:2112-2130, p_spec.h:74).
+   Verdict now: EXISTS except for that player; BUILDABLE for it.
+5. Row 28 / W8 "switch off room-scale: WALL": CHANGED for "switch off". player.camera is writable
+   (player.zs:3110); the block runs only for the camera's player (hw_openxrdevice.cpp:550, :568-570). HACK with
+   cost (hand aim and head crouch writes stop too). "Read or scale" stays WALL.
+Also checked: row 19 (no MAXRADIUS) holds; row 8/W2 (friction native) holds; row 25 (ApplyKickback) holds.
+
+EXAMPLE CHECK
+§3.5 RSPawn: MovePlayer, ApplyAirControl(out double, out double) at player.zs:1328, keepmomentum. OK.
+§5 RSSkates: DoEffect, Owner, Friction. OK.
+§7.3 RSRubberBall: BounceType "Hexen" (actor.h:567), Bounce.Wall state (p_map.cpp:3685), A_ScaleVelocity. OK.
+§12.2 RSWard: names OK but LOGIC WRONG: `if (!passive)` never fires for a ward that is walked into; the
+  collidee gets passive = true (p_map.cpp:199-203). Fixed to `if (passive)`.
+§13 RSBlink: SetOrigin (actor.zs:753), TestMobjLocation (actor.zs:764). OK.
+§15 snippet: SetOrigin, Angle. OK.
+
+FIXES (before -> after, one line each)
+1. Row 23: "EXISTS" -> EXISTS except a grounded default-settings player (3/32 conveyor, no ground pushers); BUILDABLE for it.
+2. Row 28: "WALL" -> WALL to read or scale; HACK to switch off via player.camera (W8).
+3. Fact 4: "README.md:41" -> "README.md:42"; added that the Z-span test needs +CANPASS.
+4. §2 step 18: "something blocked the XY move" -> "an actor blocked the XY move (BlockingMobj)".
+5. §3.3: added the cast and joyint arithmetic (19/38 exact, side 18/30, strafe 4.5/7.5, run needs +speed).
+6. §6 Player fall row: added the FallAndSink water note.
+7. §8 A_ChangeVelocity monster row: added "a ZScript pawn.A_ChangeVelocity(...) call is gated".
+8. §8 knockback row: "at most one tic of movement" -> "never moves the grounded pawn; Z kept".
+9. §8: new row for writes from things that tick after the pawn (monsters, missiles, ACS SetActorVelocity, pushers, quakes, own states).
+10. §8: new paragraph on writing vel every tic (= vs +=).
+11. §11.1 Vertical: added the +CANPASS / bridge condition (p_map.cpp:1485).
+12. §12.2 example: `if (!passive)` -> `if (passive)`.
+13. §14.2 quake row: added "kill removes it on a default-settings player".
+14. §14.3: added the pusher paragraph and the conveyor 3/32 paragraph; riders table updated.
+15. §16.4: added the prediction qualifier on pickups/specials from the room-scale move.
+16. §16.5 item 4: "memory starts zeroed (dobjtype.cpp:426-433)" -> copy of class defaults, zeroed per info.cpp:483-496.
+17. §17: "undone ... before each real tic" -> only on frames drawn while predicting; gametic==maketic frames keep them.
+18. §17: new bullet, keepmomentum not restored after prediction.
+19. W8: added the player.camera side door with its cost.
+20. N1, N2: marked settled by source (still not measured).
+21. C6: "03_MECHS.md §4.5 should be read the same way" -> 03 §4.5 already agrees.
+22. C15: section labels fixed (09 TickPSprites cite is §3.1; 02's actions.zs:74-76 is in §1, §4.1, §5, not §3).
+23. C16: "_BASELINE_FACTS.md and README.md:41" -> "README.md:42; _BASELINE_FACTS.md does not state the shape".
+
+CONFLICTS SECTION: VERDICT PER ROW (older report opened at the cited place, then source)
+C1  CONFIRMED. 09 §3.2 (l183-187) and 05 §2.3 (l155-158), §4.2 (l423), §4.6 (l702), §7 item 3 (l801) say 30 is
+    the hard cap; 02 §1/§4.7, 00 §7 item 5, 01 §3.4 say conditional. Source sides with 02 (p_mobj.cpp:2096-2111).
+C2  CONFIRMED. 05 "Vel.Z is not clamped there" is literally true of the 30 clamp; Z is bounded only by the
+    5000 clamp on |Vel| (p_mobj.cpp:2108-2110).
+C3  CONFIRMED. p_map.cpp:3037 tests MF8_NOFRICTIONBOUNCE (thingdef_data.cpp:325), not NOFRICTION (:324).
+C4  CONFIRMED. 09 §3.3 keepmomentum row; push 8x smaller, top speed 10.67 x push = 4/3 of the kill speed.
+C5  CONFIRMED. 02 §4.7 (l597-602); 09 §2 (l128-131). Call is p_mobj.cpp:2281; write-back p_map.cpp:3331-3332.
+C6  CONFIRMED for 09 (§3.2 table l176, W4 l721) and 04 §2.4 (l103-108). PARTLY WRONG about 03: 03 §4.5 (l452-455)
+    already says the OpenXR writer is #if 0. Fixed in this report.
+C7  CONFIRMED. 04 §5.3 l405 vs 09 §2 l104-110; hw_openxrdevice.cpp:574-579, player.zs:150-153.
+C8  CONFIRMED. 04 §5.3 quote is gl_openvr.cpp:2621-2622 (`<= floorz`, float oldZ); OpenXR is :674-675 (+2).
+C9  CONFIRMED. 04 §2.2 l65-66: qzdoom_common.cpp is PC only (src/CMakeLists.txt:991); `*up = 0.0f` is :118.
+C10 CONFIRMED. 04 §3.1 l216 drops bMBFBouncer; 05 §2.3 l110 has four terms at :1370 (actual :1369).
+C11 CONFIRMED. p_tick.cpp: P_PlayerThink :168, WorldTick :171, Level->Tick :172, RunThinkers :173.
+C12 CONFIRMED. 05 §2.3 l141-142 "only clean" contradicts its own next sentence; DoEffect skipped while
+    predicting (p_mobj.cpp:4003), WorldTick not run by P_PredictPlayer (p_user.cpp:1594-1595).
+C13 CONFIRMED. 09 §0 l29, 05 §2.3 l114; gate is self.player (actions.zs:75).
+C14 CONFIRMED. 02 §4.7 l533 "12.5"; stock run 1.5625/(1-0.90625) = 16.67; this engine 9.5 / 12.67.
+C15 CONFIRMED on lines; two section labels in the row were wrong and are fixed (see fix 22).
+C16 PARTLY WRONG as written: README line is 42, and _BASELINE_FACTS.md does not mention the shape. The 04 §5.2
+    (l385), §5.6 (l427) and 00 §7 item 9 (l573) "cylinder" mentions are confirmed. Fixed in this report.
+
+CORRECTIONS FOR OTHER REPORTS (not edited; one line each: file, section, wrong text, right text, citation)
+- 09_MOVEMENT.md §3.2 l183-187: "hard speed cap MAXMOVE = 30 ... it is clipped" -> 30 clamp only with wallrun compat, water or crouchfactor<0.75 (and not +NOFRICTION for the last two); unconditional cap 5000 on |Vel|. p_mobj.cpp:2096-2111
+- 09_MOVEMENT.md §4.5 l566: "Cap it well under MAXMOVE = 30" -> a design choice, not an engine limit. p_mobj.cpp:2096-2111
+- 05_GRAPPLE_ROPES.md §2.3 l155-158, §4.1 l331, §4.2 l423, §4.6 l702: "capped at 30 units/tic by MAXMOVE" -> conditional 30, unconditional 5000. p_mobj.cpp:2096-2111
+- 05_GRAPPLE_ROPES.md §7 item 3 l801-804: "if Z is genuinely unclamped" -> Z is bounded only by the 5000 clamp on |Vel|. p_mobj.cpp:2107-2111
+- 09_MOVEMENT.md §3.3 bNOFRICTION row: "suppresses ... icy bounce (p_map.cpp:3037)" -> that is +NOFRICTIONBOUNCE. p_map.cpp:3037; thingdef_data.cpp:325
+- 09_MOVEMENT.md §3.3 keepmomentum row: "stick walking is 8x weaker" -> per-tic push 8x weaker; top speed 12.67 vs 9.5 (4/3 higher). player.zs:1374-1383; p_mobj.cpp:2531-2534
+- 02_VEHICLES.md §4.7 l597-602: "A glancing hit at speed will stop a vehicle" -> with +SLIDESONWALLS the wall-parallel part is kept; stop only without it. p_map.cpp:3331-3332; p_mobj.cpp:2281-2296, 2398-2402
+- 02_VEHICLES.md §4.7 l598: "P_SlideMove ... (p_mobj.cpp:2283)" -> p_mobj.cpp:2281
+- 09_MOVEMENT.md §2 l130 and §4.5 l529: "p_map.cpp:3328-3329" -> p_map.cpp:3331-3332
+- 09_MOVEMENT.md §3.2 l176 and W4 l721-725: "Thrust has an unreadable direction bias in VR" -> on Quest ThrustAngleOffset is never written (0); PC SteamVR only. hw_openxrdevice.cpp:653-664; gl_openvr.cpp:2605-2609
+- 04_FLIGHT_6DOF.md §2.4 l103-108: "VR layer sets it ... hw_openxrdevice.cpp:655-663 ... composes with Thrust" -> OpenXR write is #if 0; Quest rotates the stick in the wrapper. hw_openxrdevice.cpp:653-664; QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:197-201
+- 04_FLIGHT_6DOF.md §5.3 l405: "ducking ... never moves your collision volume vertically" -> with vr_crouch_use_button false, Height follows head height. hw_openxrdevice.cpp:574-579; player.zs:150-153
+- 04_FLIGHT_6DOF.md §5.3 l389-396: quoted `Z() <= floorz` as OpenXR -> OpenXR is `Z() <= floorz + 2`. hw_openxrdevice.cpp:674
+- 04_FLIGHT_6DOF.md §2.2 l65-66: "qzdoom_common.cpp:117" (Quest) -> PC file, line 118; Quest uses QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:215, :233
+- 04_FLIGHT_6DOF.md §3.1 l216: onground "pos.z <= floorz + 2 || bOnMobj || CF_NOCLIP2" -> also bMBFBouncer. player.zs:1369
+- 05_GRAPPLE_ROPES.md §2.3 l110: "player.zs:1370" -> player.zs:1369
+- 09_MOVEMENT.md §3.1 l144-145: WorldTick ":170", RunThinkers ":172" -> :171, :173. p_tick.cpp:168-173
+- 05_GRAPPLE_ROPES.md §2.3 l129-137: ":166/:170/:171/:172" -> P_PlayerThink :168, WorldTick :171, Level->Tick :172, RunThinkers :173. p_tick.cpp
+- 05_GRAPPLE_ROPES.md §2.3 l141-142: "the correct and only clean injection point" -> DoEffect is equally clean (skipped while predicting). p_mobj.cpp:4003-4018
+- 09_MOVEMENT.md §0 l29 and 05_GRAPPLE_ROPES.md §2.3 l114: "A_ChangeVelocity is a no-op on the player" -> only when self is that player's pawn; another actor targeting the player is not gated. actions.zs:75-77
+- 02_VEHICLES.md §4.7 l533: "Doom's run speed is about 12.5 u/tic" -> stock 16.67; this engine 9.5 (default) or 12.67 (vr_momentum). g_game.cpp:290-291; player.zs:1374-1383
+- 04_FLIGHT_6DOF.md §2.1 l45, l47: player.zs:1578-1581 / :1568-1573 -> :1580-1583 / :1570-1575
+- 05_GRAPPLE_ROPES.md §2.3 l151: p_mobj.cpp:2529-2531 -> :2533-2534
+- 09_MOVEMENT.md §3.3 (and §1 l47, §4.5 l532): actorinlines.h:85-88 -> :86-90; §3.1 l165: player.zs:1796 -> :1798
+- 02_VEHICLES.md §1 l86, §4.1 l304, §5 l863: actions.zs:74-76 -> actions.zs:75-77
+- 04_FLIGHT_6DOF.md §5.2 l385, §5.6 l427 and 00_CAPABILITIES.md §7 item 9 l573: "cylinder(s)" -> axis-aligned square. p_map.cpp:1418-1420
+Not a correction: 27_VR_LAYER.md l1254 ("conveyor design must set keepmomentum") is consistent with the new §14.3.
+Not a conflict: 20_MAPS_LEVELS.md §8.4 "PointPush_SetForce is load-only" and this report's "runtime stub" are both
+true (p_lnspec.cpp:2386-2390; specials.cpp:1192).
+
+VERDICT
+Fit to publish after these edits. No sampled citation failed. Two go/no-go rows changed (23, 28), one example
+was logically wrong (fixed), and four new source-settled facts were added (thinker-order trap, conveyor 3/32,
+keepmomentum not restored after prediction, room-scale under prediction).
