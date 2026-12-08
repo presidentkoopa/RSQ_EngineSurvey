@@ -107,11 +107,14 @@ It is auto-cleared when the player is nearly stopped — `player.zs:1385-1388`, 
 `vr_momentum_threshold` (default `1.f`, `hw_vrmodes.cpp:121`). That clear is harmless; it only
 fires below 1 map unit/tic.
 
-`player.onground` is computed at `player.zs:1370` as `(pos.z <= floorz + 2) || bOnMobj || bMBFBouncer || noclip2`.
+`player.onground` is computed at `player.zs:1369` as `(pos.z <= floorz + 2) || bOnMobj || bMBFBouncer || noclip2`.
 So a player hanging on a rope above the floor is never `onground` and is never wiped — the trap
 only bites at ground contact, which is exactly where swing-landing and Rocket Jockey live.
 
-**Trap 2 — `A_ChangeVelocity` does nothing to the player.** `wadsrc/static/zscript/actors/actions.zs:75-78`:
+**Trap 2 — `A_ChangeVelocity` does nothing to the player when the pawn, its weapon or its items call
+it on the pawn.** The gate tests the caller's `player`, so another actor calling it with a pointer to
+the player is not gated (`actions.zs:75`; corrected 2026-12-08, see 26_PHYSICS, Conflicts C13).
+`wadsrc/static/zscript/actors/actions.zs:75-78`:
 
 ```
 if (player != NULL && player.mo == ref)
@@ -126,36 +129,41 @@ if (player != NULL && player.mo == ref)
 `player.mo.Vel` directly — `native vector3 Vel;` at `actor.zs:112`, ungated — or use
 `Thrust()` (`actor.zs:860`, thunk `src/scripting/vmthunks_actors.cpp:480-500`), which has no VR gate.
 
-**Tic ordering — this decides where your code goes.** `src/p_tick.cpp:164-172`:
+**Tic ordering — this decides where your code goes.** `src/p_tick.cpp:166-173`:
 
 ```
 for (i = 0; i < MAXPLAYERS; i++)
     if (Level->PlayerInGame(i))
-        P_PlayerThink(Level->Players[i]);     // :166  <- MovePlayer, the velocity wipe
+        P_PlayerThink(Level->Players[i]);     // :168  <- MovePlayer, the velocity wipe
 
-Level->localEventManager->WorldTick();        // :170  <- your handler
-Level->Tick();                                // :171
-Level->Thinkers.RunThinkers(Level);           // :172  <- Actor::Tick -> P_XYMovement/P_ZMovement
+Level->localEventManager->WorldTick();        // :171  <- your handler
+Level->Tick();                                // :172
+Level->Thinkers.RunThinkers(Level);           // :173  <- Actor::Tick -> P_XYMovement/P_ZMovement
 ```
 
 So `StaticEventHandler.WorldTick()` (`wadsrc/static/zscript/events.zs:177`) runs **after** the wipe
-and **before** the velocity is integrated into position. That is the correct and only clean
-injection point for a rope constraint. `Inventory.DoEffect` (`inventory.zs:982`, driven from
+and **before** the velocity is integrated into position. That is a correct, clean injection point
+for a rope constraint, but not the only one: `Inventory.DoEffect` (`inventory.zs:982`, driven from
 `src/playsim/p_mobj.cpp:4007-4017`) also runs inside `RunThinkers` before the player's own movement,
-and is a fine alternative if you want the rope to live on a carried token.
+and is equally clean if you want the rope to live on a carried token. One difference: `DoEffect` is
+skipped while predicting (`p_mobj.cpp:4003`); `WorldTick` is not part of prediction at all. (Corrected
+2026-12-08; see 26_PHYSICS, Conflicts C12.)
 
 **Friction and clamps:**
 
 - Airborne: friction is **skipped entirely** — `src/playsim/p_mobj.cpp:2447-2463` returns early
   when `Z() > floorz + 2`, and `airfriction` defaults to 1. A pendulum swing in the air is lossless.
-- On ground: `Vel.X *= friction; Vel.Y *= friction;` — `p_mobj.cpp:2529-2531`. `ORIG_FRICTION` is
+- On ground: `Vel.X *= friction; Vel.Y *= friction;` — `p_mobj.cpp:2533-2534`. `ORIG_FRICTION` is
   0.90625, i.e. ~9% bled per tic, half-life ~7 tics. Suppress with `bNOFRICTION`
   (`MF8_NOFRICTION`, defined `src/scripting/thingdef_data.cpp:324`), which causes an early return at
   `p_mobj.cpp:2442`.
-- Hard horizontal speed cap: `MAXMOVE` = 30 map units/tic = 1050 units/sec, applied in
-  `P_XYMovement` at `p_mobj.cpp:2065-2066` and `:2100-2101`. **`Vel.Z` is not clamped there.**
-  This is your ceiling for every swing and every Rocket Jockey slingshot — design the tuning
-  numbers against 30/tic, not against some invented limit.
+- Speed caps (corrected 2026-12-08; see 26_PHYSICS, Conflicts C1-C2): the `MAXMOVE` = 30 map
+  units/tic clamp in `P_XYMovement` (`p_mobj.cpp:2100-2105`) runs only inside the condition at
+  `p_mobj.cpp:2096-2097`: wallrun compat for a player, or water, or `crouchfactor < 0.75`, and not
+  `+NOFRICTION` for the last two. `p_mobj.cpp:2065-2066` only picks 30 or 7.5 for that clamp. It is
+  X and Y only. Outside those conditions the only cap is 5000 on the length of the full 3D `Vel`, Z
+  included (`p_mobj.cpp:2107-2111`). So 30/tic is a design choice for swing tuning, not an engine
+  ceiling, for a dry, standing player at default compat.
 - Below `STOPSPEED` (`0x1000/65536` = 0.0625) with no input, velocity is zeroed outright —
   `p_mobj.cpp:2497-2515`.
 - A `bNOGRAVITY` player in the air gets `Vel.Z *= FRICTION_FLY` unless `bNOFRICTION`
@@ -209,7 +217,7 @@ There is **no line/beam primitive**. A rope is a chain of short segments, full s
 | Hand poses | `AttackPos/Angle/Pitch/Roll`, `OffhandPos/Angle/Pitch/Roll`, `HmdPosition` | `actor.zs:268-277` |
 | Pure controller forward vector | `OffhandDir(self, self.Angle, self.Pitch)` / `AttackDir(...)` | `actor.zs:858-859`; maths `hw_vrmodes.cpp:390-416` |
 | Grip latches | `player.attackdown`, `player.ohattackdown` | `player.zs:3061-3062` |
-| Per-tic hook | `StaticEventHandler.WorldTick()` | `events.zs:177`; ordering `p_tick.cpp:170` |
+| Per-tic hook | `StaticEventHandler.WorldTick()` | `events.zs:177`; ordering `p_tick.cpp:171` |
 | Actor mass, for pull-me-or-pull-you | `Actor.Mass` | `actor.zs` (`native int Mass`) |
 | Rope visual | `Level.SpawnParticle` / `A_SpawnParticleEx` / roll sprites | `doombase.zs:560`, `actor.zs:1226` |
 
@@ -328,7 +336,7 @@ Vector3 r   = Level.Vec3Diff(P, A);          // portal-correct, doombase.zs:523
 double  dist = r.Length();
 if (dist < ARRIVE) { Detach(); return; }
 Vector3 u   = r / dist;                      // player -> anchor here
-p.mo.Vel    = u * REEL_SPEED;                // REEL_SPEED in units/tic, cap at ~24 (MAXMOVE is 30)
+p.mo.Vel    = u * REEL_SPEED;                // REEL_SPEED in units/tic, cap at ~24 (a design cap: MAXMOVE 30 applies only in water, crouched or wallrun compat; 26_PHYSICS C1)
 p.mo.bNOGRAVITY = true;                      // otherwise gravity bends the line into a sag
 ```
 
@@ -371,7 +379,7 @@ bottom of the arc they let go and fly.
 
 **The per-tic maths.** This is a position-based inextensible-rope constraint, which is the right
 choice here because the engine integrates position from velocity for us and we only get one
-correction opportunity per tic. Run it in `WorldTick` (`p_tick.cpp:170`) — after the velocity wipe,
+correction opportunity per tic. Run it in `WorldTick` (`p_tick.cpp:171`) — after the velocity wipe,
 before `P_XYMovement`:
 
 ```
@@ -408,7 +416,7 @@ the acceleration next tic. There is no need to compute an angle, a period or a r
 
 **Which engine call applies the resulting velocity.** None — you write `Actor.Vel` (`actor.zs:112`)
 and the engine integrates it in `P_XYMovement` / `P_ZMovement` during `RunThinkers`
-(`p_tick.cpp:172`, dispatched at `p_mobj.cpp:4344` and `:4372`). Do **not** use
+(`p_tick.cpp:173`, dispatched at `p_mobj.cpp:4344` and `:4372`). Do **not** use
 `A_ChangeVelocity`: gated off by `vr_recoil` (`actions.zs:77`, cvar `p_actionfunctions.cpp:90`).
 `Thrust()` (`actor.zs:860`) is ungated and fine for one-shot impulses but it is XY-only, so it is
 no use for the Z part of a swing.
@@ -420,8 +428,10 @@ can take it away is landing, which `keepmomentum` already covers. Keep setting
 stopped (`player.zs:1385-1388`). Leave `bNOFRICTION` on for a few tics after landing if you want a
 skid, then clear it.
 
-Speed is capped at 30 units/tic by `MAXMOVE` (`p_local.h:61`, applied `p_mobj.cpp:2100-2101`).
-A long rope from a high ceiling will hit that cap at the bottom of the arc. Tune the rope length
+Speed is capped at 30 units/tic by `MAXMOVE` (`p_local.h:61`, applied `p_mobj.cpp:2100-2105`) only
+in water, crouched below 0.75, or under wallrun compat; otherwise the cap is 5000 (`p_mobj.cpp:2107-2111`).
+(Corrected 2026-12-08; see 26_PHYSICS, Conflicts C1.) Treat 30 as a design cap: a long rope from a high
+ceiling can pass it at the bottom of the arc. Tune the rope length
 and gravity so the *good* swing lands around 22-26/tic, leaving headroom — otherwise every swing
 feels identical because they all clip.
 
@@ -699,8 +709,10 @@ that for free from the same four lines; you do not need to model it.
 
 **Cutting loose.** Stop the constraint and clear `bNOFRICTION` after ~10 tics. The player departs at
 tangential + anchor velocity, which can exceed what they could ever reach under their own power —
-until `MAXMOVE` clips it at 30 units/tic in `P_XYMovement` (`p_local.h:61`, `p_mobj.cpp:2100-2101`).
-**Budget for that ceiling.** Tune the arc so a *good* release lands near 26-28 and a sloppy one
+until your own cap clips it. `MAXMOVE` clips it at 30 units/tic in `P_XYMovement` only in water,
+crouched or under wallrun compat (`p_mobj.cpp:2096-2105`); otherwise only the 5000 cap applies
+(`p_mobj.cpp:2107-2111`). (Corrected 2026-12-08; see 26_PHYSICS, Conflicts C1.) **Budget for a
+ceiling of your own.** Tune the arc so a *good* release lands near 26-28 and a sloppy one
 lands near 16, or every release will clip to the same speed and the skill expression disappears.
 
 **Known rough edges, stated rather than hidden:**
@@ -775,7 +787,10 @@ reconstructs, and the momentum survives — and nothing else.
    in flat mode.
    **Checkpoint 2:** the normal on a flat floor must read `(0,0,1)` and on a wall must have
    `z == 0` and point back toward you. Verify the sign once, here, not later.
-3. **Store the anchor** in a `StaticEventHandler`, plus `L = d.Distance`.
+3. **Store the anchor** in an `EventHandler` (a map handler), plus `L = d.Distance`. Not a
+   `StaticEventHandler`: its fields are not saved and are not reset by a load, so an anchor kept there
+   survives a load of an older save (`src/events.cpp:335-338`; `src/p_saveg.cpp:1026-1027`). (Corrected
+   2026-12-08; see 15_EVENTS, Conflicts row 3.)
 4. **In `WorldTick()`**, run exactly the 4.2 block: `Vec3Diff`, project out the outward radial,
    `SetOrigin` the stretch away, and `p.keepmomentum = true`.
 5. **Draw nothing.** Place one `Level.SpawnParticle` at the midpoint so you can see the anchor.
@@ -798,12 +813,12 @@ If all three checkpoints pass, every mechanic in §4 is downhill from there, inc
    relative to the pawn when `vr_crouch_use_button` is off and `crouchfactor` is being driven by HMD
    height (`hw_openxrdevice.cpp:574-579`). For hand-over-hand this matters: a crouch could read as a
    pull. **Measure before shipping 4.5.**
-3. **`MAXMOVE` and `Vel.Z`.** The 30/tic clamp at `p_mobj.cpp:2100-2101` is horizontal only, and I
-   did not find a corresponding vertical clamp in `P_ZMovement`. If Z is genuinely unclamped, a
-   long vertical hookshot reel could reach uncomfortable speeds in VR. Worth a deliberate cap in
-   the mod regardless of what the engine does.
+3. **`MAXMOVE` and `Vel.Z`.** Settled (corrected 2026-12-08; see 26_PHYSICS, Conflicts C2): the 30/tic
+   clamp is horizontal only and conditional, `P_ZMovement` has no clamp of its own, and Z is bounded
+   only by the 5000 clamp on the length of the full `Vel` (`p_mobj.cpp:2107-2111`). So a long vertical
+   hookshot reel could reach uncomfortable speeds in VR. Put a deliberate cap in the mod.
 4. **Thinker ordering between a rope handler and its anchor actor.** `WorldTick` is deterministic
-   relative to the player (`p_tick.cpp:170` before `:172`), but if you instead drive the rope from
+   relative to the player (`p_tick.cpp:171` before `:173`), but if you instead drive the rope from
    an actor's `Tick`, whether it runs before or after the anchor's own `Tick` depends on thinker
    list order. **Use `WorldTick` for anything that reads an anchor's `Vel`** — 4.6 depends on this.
 5. **`vr_momentum`.** Setting this cvar to true would make `keepmomentum` unnecessary
