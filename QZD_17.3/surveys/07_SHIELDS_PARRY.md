@@ -1,7 +1,9 @@
 # 07 — Shields and parry
 
-**Engine:** `qzd17.3` of `github.com/emawind84/gzdoom` (QuestZDoom PC edition), read-only.
-All `path:line` citations are repo-relative at that tag.
+**Engine:** `qzd17.3` of `github.com/emawind84/gzdoom` (QuestZDoom engine), read-only.
+Unprefixed `path:line` citations are repo-relative at that tag; `QuestZDoom:` marks the Quest wrapper repo
+`github.com/emawind84/QuestZDoom` at tag `qzd17.3`, which holds the Quest native VR layer (corrected
+2026-12-08; see 27_VR_LAYER §2).
 Ground truth assumed from `_BASELINE_FACTS.md` **as corrected 10-30** (both hands are readable;
 see §2.3). Every correction relayed to this lane was re-verified against source before use; where
 this report adds to the baseline, it says so.
@@ -168,12 +170,11 @@ Flag at `src/playsim/d_player.h:164`, mirrored `wadsrc/static/zscript/constants.
 
 **Two corrections to how this reached me, both load-bearing:**
 
-1. **Only the OpenVR path sets it.** `weaponStabilised` is one global bool
-   (`src/QzDoom/qzdoom_common.cpp:19`, declared `hw_vrmodes.h:100`) and the *only* writes in the
-   entire tree are `gl_openvr.cpp:1723` and `:1726`. `hw_openxrdevice.cpp` never writes it. So on
-   an **OpenXR runtime — VDXR, which is this owner's setup — the trap does not fire today.**
-   Do not build on that: it is one global, one patch away from being set on both paths, and a mod
-   that silently breaks under SteamVR is still broken.
+1. **Both builds set it.** `weaponStabilised` is one global bool (declared `hw_vrmodes.h:100`). On PC
+   the writes are `gl_openvr.cpp:1723` and `:1726`; on Quest the wrapper sets it on the off-hand grip
+   edge with the same 0.50 m test (`QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:131-142`).
+   **The trap fires on Quest with the default settings.** (Corrected 2026-12-08; the October text said
+   only the OpenVR path sets it. See 27_VR_LAYER §7.1.)
 2. **The escape hatch is visible in the suppression itself.** Both render skips are keyed on
    `psp->GetCaller() == player->OffhandWeapon` (`hw_weapon.cpp:832`, `:917`) — **not** on the
    layer ID. A psprite layer whose caller is not the offhand `Weapon` object keeps rendering, and
@@ -342,9 +343,11 @@ Vertically it is a slab `[Z, Z+Height]`, with one documented exception: against 
 The other exceptions to "simple slab": `+ACTLIKEBRIDGE` makes the top walkable
 (`p_map.cpp:1437-1456`, `thingdef_data.cpp:211`), and 3D floors / polyobjects are *geometry*, not
 actors, so they are not available to a runtime-spawned shield (no ZScript polyobject API exists —
-`Polyobj_MoveTo` is special 88, `src/playsim/actionspecials.h:89`, reachable only via
-`Level.ExecuteSpecial` (`wadsrc/static/zscript/doombase.zs:489`), speed-based rather than
-instantaneous, and polyobjects must be authored into the map).
+`Polyobj_MoveTo` is special 88, `src/playsim/actionspecials.h:89`, reachable via
+`Level.ExecuteSpecial` (`wadsrc/static/zscript/doombase.zs:489`), by name as a function call
+(`src/scripting/backend/codegen_doom.cpp:450-489`) or through `A_CallSpecial` (`actor.zs:1184-1187`);
+speed-based rather than instantaneous, and polyobjects must be authored into the map). (Corrected
+2026-12-08; see 20_MAPS_LEVELS, Conflicts.)
 
 **Nothing in the collision path reads `Angles.Yaw`.** The box cannot be rotated. A shield angled
 45° to the world axes presents the same square as one facing north.
@@ -432,11 +435,12 @@ optimistic in another; here is what is actually in the tree.
   (`src/rendering/gl/stereo3d/gl_openvr.cpp:517-528`), queued and flushed by `ProcessHaptics`,
   gated on `vr_enable_haptics` (`hw_vrmodes.cpp:125`, checked `gl_openvr.cpp:532`).
 - **OpenXR overrides it too** — `hw_openxrdevice.h:83`, impl `hw_openxrdevice.cpp:755-757`, which
-  calls `QzDoom_Vibrate`. **But `QzDoom_Vibrate` has no definition anywhere in this repository**
-  — only the forward declaration at `hw_openxrdevice.cpp:140` and that one call site. It must be
-  supplied by the Quest-side native layer, which the PC edition does not build. So on the OpenXR
-  path, treat haptics as **unproven** until someone cites the definition.
-- `VR_HapticEvent(...)` is an **empty stub** — `src/QzDoom/qzdoom_common.cpp:65-67`.
+  calls `QzDoom_Vibrate`, declared at `hw_openxrdevice.cpp:140` and defined in the Quest wrapper
+  (`QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:392-395`), which drives the controllers
+  through `QuestZDoom:Projects/Android/jni/QzDoom/OpenXrInput.cpp:508-569`. **Haptics are real on
+  Quest.** `vr_enable_haptics` has no Quest reader. (Corrected 2026-12-08; see 27_VR_LAYER §8.1.)
+- `VR_HapticEvent(...)` is an **empty stub on PC only** — `src/QzDoom/qzdoom_common.cpp:65-67`. On Quest
+  it sends a named event to an external haptics service (`QuestZDoom:.../QzDoom_OpenXR.cpp:379-390`).
 - **Neither is bound to ZScript.** Zero hits for vibrate/haptic/rumble in `wadsrc/static/zscript`.
 
 **But `Vibrate` is called from playsim, on a path a mod controls.** `P_LineAttack`,
@@ -805,9 +809,10 @@ for it, that still works and is unaffected — the suppression only ever targets
    swept-volume move anywhere in the actor API. At parry speeds (§3.1) the plate steps over a
    14-23 cm band each tic. *Missing piece:* a continuous-collision move. *Substitute:* do fast
    interactions with a `BlockThingsIterator` sweep in script rather than through the plate.
-10. **Polyobjects are not reachable as a runtime collider.** No ZScript API; `Polyobj_MoveTo`
-    (`src/playsim/actionspecials.h:89`) via `Level.ExecuteSpecial` (`doombase.zs:489`) is
-    speed-based and needs a map-authored polyobject. Dead end for hand tracking; worth knowing
+10. **Polyobjects are not reachable as a runtime collider.** No ZScript polyobject object;
+    `Polyobj_MoveTo` (`src/playsim/actionspecials.h:89`), callable via `Level.ExecuteSpecial`
+    (`doombase.zs:489`), by name as a function, or through `A_CallSpecial` (corrected 2026-12-08; see
+    20_MAPS_LEVELS, Conflicts), is speed-based and needs a map-authored polyobject. Dead end for hand tracking; worth knowing
     only so nobody spends a day on it.
 11. **An offhand `Weapon` cannot be kept alive through two-handed stabilisation.**
     `WF_TWOHANDSTABILIZED` is re-asserted on every state set while `weaponStabilised` is true
@@ -819,8 +824,9 @@ for it, that still works and is unaffected — the suppression only ever targets
     `p_map.cpp:4768` and `p_mobj.cpp:7555`; nothing varies them. *Missing piece:* a ZScript
     binding for `VRMode::Vibrate` (`hw_vrmodes.h:93`) — **the single highest-value engine addition
     for this topic**, one thunk, no new state, immediately useful to every mod in the family.
-    Also: `VR_HapticEvent` is an empty stub (`qzdoom_common.cpp:65-67`) and `QzDoom_Vibrate` has
-    no in-tree definition, so the OpenXR haptic path is unproven here.
+    The OpenXR haptic path is real on Quest: `QzDoom_Vibrate` is defined at
+    `QuestZDoom:.../QzDoom_OpenXR.cpp:392-395`, and `VR_HapticEvent` is an empty stub only on PC
+    (`qzdoom_common.cpp:65-67`). (Corrected 2026-12-08; see 27_VR_LAYER §8.1.)
 
 **Not a wall, recorded so nobody re-derives it:** the plate's one-tic positional lag is inherent
 (the `Prev` snapshot at `src/p_tick.cpp:151-162` is per-tic by design) but it is **smooth**, not
@@ -895,13 +901,12 @@ Steps 1-3 are the whole central problem. If they land, everything in §4 is addi
    `P_LineAttack` the player makes (`p_map.cpp:4794-4798`). A second plate parked at `AttackPos`
    would sit exactly on the muzzle. Offsetting it along `AttackAngle` is the obvious fix, by how
    much is a measurement, not a guess.
-9. **Is `weaponStabilised` reachable on the OpenXR path by any route I did not find?** I grepped
-   the whole tree: the only writes are `gl_openvr.cpp:1723` and `:1726`. If the Quest-side native
-   layer (outside this repo) also sets it, the §2.4 trap is live on VDXR today and the
-   plate+overlay hosting goes from "right answer" to "mandatory".
-10. **Is `QzDoom_Vibrate` defined anywhere outside this repository?** It is declared at
-   `hw_openxrdevice.cpp:140` and called at `:757` with no definition in-tree. Until someone cites
-   it, the §3.5 haptic thump is OpenVR-only and may be silent on the owner's actual setup.
+9. **Is `weaponStabilised` reachable on the OpenXR path by any route I did not find?** Settled: the
+   Quest wrapper sets it (`QuestZDoom:.../VrInputDefault.cpp:131-142`), so the §2.4 trap is live on
+   Quest and the plate+overlay hosting is mandatory there. (Corrected 2026-12-08; see 27_VR_LAYER §7.1.)
+10. **Is `QzDoom_Vibrate` defined anywhere outside this repository?** Settled: yes, in the Quest
+   wrapper (`QuestZDoom:.../QzDoom_OpenXR.cpp:392-395`), so the §3.5 haptic thump works on Quest.
+   (Corrected 2026-12-08; see 27_VR_LAYER §8.1.)
 11. **Does `LAF_NOINTERACT` with `damage = 1` really reach `p_map.cpp:4772` with no side effects?**
    The code path reads that way and the `nointeract` branches are all downstream, but it spawns a
    puff (`:4930-4972`) and I did not trace every `ALWAYSPUFF`/decal interaction. Verify in the
