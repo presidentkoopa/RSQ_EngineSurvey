@@ -485,9 +485,9 @@ From source, not from memory. `src/d_main.cpp` main loop (`:1278-1320`):
 
 ```
   TryRunTics();           // d_main.cpp:1314  -> G_Ticker() one or more times
-  I_StartTic();           //           :1316
-  D_ProcessEvents();      //           :1317  -> G_Responder -> InputProcess  (ui)
-  D_Display();            //           :1318
+  I_StartTic();           //           :1317
+  D_ProcessEvents();      //           :1318  -> G_Responder -> InputProcess  (ui)
+  D_Display();            //           :1319
 ```
 
 `G_Ticker()` (`src/g_game.cpp:1243`):
@@ -1332,8 +1332,11 @@ has `bAxeBlood` — and that weapon is `player.ReadyWeapon` only (`attacks.zs:87
 #### 5.5 Events you can hang gore and reaction on
 
 `WorldThingDamaged(WorldEvent e)` (`events.zs:166`) gives `Thing`, `Inflictor`, `Damage`,
-`DamageSource`, `DamageType`, `DamageFlags`, `DamageAngle` and a **writable** `NewDamage`
-(`events.zs:98`, `events.cpp:1108`). `WorldThingDied` (`:163`), `WorldThingGround` (`:164`),
+`DamageSource`, `DamageType`, `DamageFlags`, `DamageAngle`. It fires after the damage is applied and
+reads nothing back, so writing `NewDamage` here changes nothing; `NewDamage` is honoured only for
+`WorldSectorDamaged` and `WorldLineDamaged` (`events.cpp:2015-2023`, `:2038-2046`;
+`p_interaction.cpp:1611-1612`, `:1630-1634`). To change the damage, override `DamageMobj` or use an
+`Inventory.ModifyDamage` item. (Corrected 2026-12-08; see 15_EVENTS, Conflicts row 1.) `WorldThingDied` (`:163`), `WorldThingGround` (`:164`),
 `WorldThingRevived` (`:165`), `WorldThingDestroyed` (`:167`).
 
 `WorldHitscanPreFired` (`:168`) returning true **cancels** someone else's hitscan before any
@@ -1558,7 +1561,7 @@ layer. So the user can switch all haptics off and script has no way to detect it
 | `SendNetworkCommand(name, ...)` | **yes** | `DEM_ZSC_CMD` (`events.cpp:397-493`), decoded `d_net.cpp:2775-2791` → `NetworkCommandProcess` |
 | `SendNetworkBuffer(name, NetworkBuffer)` | **yes** | `events.cpp:495-539`, same `DEM_ZSC_CMD` |
 | `A_QuakeEx` | **yes** (the thinker) | `Level->CreateThinker<DEarthquake>`, serialised (`a_quake.cpp:88-99`, `:447`) |
-| `LineAttack`/`LineTrace` from numbers everyone has | **yes** | pure playsim once origin and direction are replicated values |
+| `LineAttack`/`LineTrace` from numbers everyone has | **yes, with a caveat** | pure playsim once origin and direction are replicated values, when the caller is not a player pawn, and for `LineTrace` without `TRF_USEWEAPON` (`p_map.cpp:5185`). If the caller is a player pawn whose `OverrideAttackPosDir` is true, `P_LineAttack` replaces the direction with that machine's live hand direction whatever angles were passed (`p_map.cpp:4784-4800`), and `LAF_ABSPOSITION` replaces only the origin (`:4875-4878`). Call it from a non-player actor. (Corrected 2026-12-08; see 22_NETPLAY_SYNC, Conflicts item 2.) |
 | Particles, `A_SetBlend`, haptics | presentation only | not in the consistency sum |
 
 **Stock VR aiming is already non-deterministic.** On the shooter's machine
@@ -1610,7 +1613,8 @@ override void NetworkCommandProcess(NetworkCommand cmd)
     int    bits= cmd.ReadInt8();
     let pawn = players[cmd.Player].mo;            // cmd.Player is the originator
     // ... capsule sweep (§4) via BlockThingsIterator.CreateFromPos, then DamageMobj
-    //     with DMG_USEANGLE and your own angle; or LineAttack with LAF_ABSPOSITION.
+    //     with DMG_USEANGLE and your own angle; or LineAttack with LAF_ABSPOSITION
+    //     called on a non-player actor (on the pawn the live hand direction wins; §7.1).
 }
 ```
 
@@ -1661,8 +1665,11 @@ Both senders early-return unless `gamestate == GS_LEVEL || GS_TITLELEVEL`
 
 #### 7.3 RNG discipline
 
-The consistency sum includes `StaticSumSeeds()` (`g_game.cpp:1367`), so **any playsim RNG
-consumed on only one machine desyncs.** Melee-relevant consumers:
+The consistency sum includes `StaticSumSeeds()` (`g_game.cpp:1367`), and **any playsim RNG
+consumed on only one machine desyncs.** But the sum covers only four named engine RNGs, `pr_spawnmobj`,
+`pr_acs`, `pr_chase` and `pr_damagemobj` (`g_game.cpp:1225-1237`). A mod RNG, or any other engine RNG,
+diverges the game without being detected until the divergence reaches one of those four seeds or a
+player's position, angles or health. (Corrected 2026-12-08; see 22_NETPLAY_SYNC, Conflicts item 1.) Melee-relevant consumers:
 
 - `random[Punch]`, `Random2[Punch]` (`weaponfist.zs:69`, `:74`)
 - `random[Saw]`, `Random2[Saw]`, `Random[Saw]` (`weaponchainsaw.zs:64`, `:72`, `:73`, `:92`, `:102`)
