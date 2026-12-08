@@ -1,0 +1,117 @@
+30_GAME_FLOW.md -- independent citation check (round 2, first log for this report)
+Date: 2026-12-08
+Report: /home/claude/rs_enginesurvey/QZD_17.3/surveys/30_GAME_FLOW.md
+Sources: engine /home/claude/engines/qzd (tag qzd17.3); wrapper /home/claude/engines/qzd_wrapper (tag qzd17.3)
+Briefs followed: QZD_VERIFIER_BRIEF.md, QUEST_NATIVE_LAYER.md, VERIFY_ROUND2.md, plus coordinator items (menu button, hands column).
+
+Note on git: per the task, one `git sparse-checkout add '/Projects/Android/jni/SupportLibs/libvpx/**/*.mk'`
+was run in the wrapper (it added nothing new). One read-only `git sparse-checkout list` was also run there
+first to see what was checked out. No git command was run in /home/claude/rs_enginesurvey.
+
+COUNTS
+Citations extracted (script, bare ":line" resolved from row / table header / paragraph context): 1298
+  multi-line ranges: 732; QuestZDoom: 28. All files exist; all ranges in bounds (0 MISSING by script).
+After fixes: 1325 citations, 0 unresolved, 0 out of range.
+
+SAMPLE
+Seed: 30. Method: random.seed(30); 5 from the QuestZDoom pool, then 27 from engine multi-line ranges,
+then 8 from engine single lines (weighted to multi-line ranges, as the writer read only range ends).
+Each multi-line range was read in full, middle included.
+
+ #id  report line  citation                                                   verdict
+  14   77   src/g_level.cpp:1648-1775 (FinishTravel re-links)                  OK
+  21   90   QuestZDoom:.../TBXR_Common.cpp:2153-2179 (flat quad)               OK
+  48  121   src/d_main.cpp:1134-1136 (GS_DEMOSCREEN -> D_PageDrawer)           OK
+  60  124   src/g_game.cpp:1448-1454 (GS_STARTUP -> GS_FULLCONSOLE)            OK
+ 111  157   src/g_game.cpp:1328-1331 (ga_fullconsole consumed)                 OK
+ 156  184   src/g_game.cpp:1818-1832 (PickPlayerStart native)                  OK
+ 165  190   doombase.zs:429-433 (partime..levelnum readonly)                   OK
+ 180  201   doombase.zs:335-369 (LevelInfo fields)                             OK
+ 183  211   doombase.zs:374 (GetLevelInfoCount)                                OK
+ 204  240   doombase.zs:14 (gametic)                                           OK
+ 239  286   constants.zs:1332 (CHANGELEVEL_PRERAISEWEAPON)                     OK
+ 317  349   screenjob.zs:225-227 (MoviePlayerJob fields)                       OK
+ 344  373   screenjob.zs:347-360 (DeleteJobs, OnDestroy)                       OK
+ 466  472   src/wi_stuff.cpp:516-752 (JSON interlevel)                         OK
+ 522  499   src/gamedata/gi.cpp:457 (norandomplayerclass)                      OK
+ 524  500   src/gamedata/gi.cpp:466 (hidepartimes)                             OK
+ 538  519   intermission_parse.cpp:586-590 (GotoTitle)                         OK
+ 544  527   intermission_parse.cpp:102-114 (cdmusic)                           OK
+ 557  533   intermission.cpp:234-245 (DrawConditional condition)               WRONG
+ 603  566   wadsrc/static/mapinfo/common.txt:441 (Inter_Cast)                  OK
+ 733  729   src/d_main.cpp:3642-3708 (four startup paths)                      OK
+ 767  792   src/menu/doommenu.cpp:1320-1321 (MustConfirm)                      OK
+ 792  844   src/playsim/p_lnspec.cpp:1093-1102 (Exit_Secret)                   OK
+ 797  853   src/playsim/p_spec.cpp:109-142 (CheckIfExitIsGood)                 OK
+ 870 1000   src/g_level.cpp:1251-1266 (finish mode)                            OK
+ 952 1242   src/common/cutscenes/screenjob.cpp:96-101 (static, no return)      OK
+ 977 1301   src/g_game.cpp:1456-1463 (ScreenJobTick, no menu test)             OK
+ 983 1314   src/g_level.cpp:1079-1085 (map/cluster intro)                      OK
+1018 1405   src/intermission/intermission.cpp:956-959 (GotoTitle stops)        OK
+1031 1427   mobile/Android_src.mk:634 (vpx_player)                             OK
+1086 1516   screenjob.zs:445-455 (fade via SetScreenFade)                      OK
+1099 1544   QuestZDoom:.../TBXR_Common.cpp:1999 (controllers read)             OK
+1107 1550   QuestZDoom:.../QzDoom_OpenXR.cpp:112-115 (4 m distance)            OK
+1125 1586   QuestZDoom:.../TBXR_Common.cpp:2176 (4.0 x 4.5 m)                  OK
+1135 1605   src/g_game.cpp:1101-1127 (title page key opens menu)               OK
+1170 1726   src/events.cpp:1687-1706 (exact-class Find)                        OK
+1192 1772   src/playsim/bots/b_game.cpp:278-282 (no bot left)                  OK
+1193 1774   src/playsim/bots/b_bot.cpp:254-303 (BOTSUPP parser)                OK
+1206 1817   src/g_level.cpp:416 (UNSAFE_CCMD open)                             OK
+1241 1872   QuestZDoom:.../VrInputDefault.cpp:121 (no-menu gate)               OK
+Totals: 40 checked: OK 39, OFF 0, WRONG 1, MISSING 0. Not over the 2-error threshold, so no full audit.
+
+FIXES (before -> after, one line each)
+1. #557 Sec 2.12 DrawConditional: "condition is Multiplayer or a player class name, tested in single player only" -> class name works only in single player; a Multiplayer condition never draws (both branches of CheckOverlay return false, intermission.cpp:234-245).
+2. Sec 11 same point: "Overlay conditions are a player class name or Multiplayer" -> "work only as a player class name, in single player; Multiplayer never draws".
+3. Sec 1 fact 9: "Hand poses are not written outside that same state ... fields are stale" -> tracked poses not written; base VRMode::SetUp writes a body-centred fallback every frame in every state (hw_openxrdevice.cpp:523; hw_vrmodes.cpp:432-446; gl_postprocess.cpp:125-126); only AttackRoll/OffhandRoll keep last value; HmdPosition keeps tracking.
+4. Sec 1 fact 8: "the console" -> "the full-screen console"; the drop-down console over a level leaves menuactive off, so the level stays stereo (c_console.cpp:736-738).
+5. Sec 5.2 first tic of new map: "fields still hold what the last in-level frame wrote; nothing wrote them in between" -> last tracked pose only when no screen ran; after a tally/cutscene, the body-centred fallback in old-map coordinates; plus link to 27 Sec 4.4 for the map-entry autosave tic.
+6. Sec 15.2 Hands column: "not written" / "frozen" -> "not tracked", with a note that the fallback is still written.
+7. Sec 19: "stops pose updates ... AttackPos, OffhandPos and the angles keep their last values ... agrees with 23 Sec 9.2" -> fallback under the menu, rolls only keep last value, HmdPosition tracks (wrapper reads head every frame, TBXR_Common.cpp:1906-1930); corrects 23 Sec 9.2.
+8. Sec 19 netgame: "frozen hand poses" -> "fallback hand pose in place of the tracked one".
+9. Sec 16.4, Sec 21 bullet, Walls row "Tracked hands": "stale" wording -> fallback / "no tracked hand pose".
+10. Sec 15.5 mod-menu row: "Stuck ... except for B / menu button" -> only B (KEY_PAD_B -> MKEY_Back, VrInputDefault.cpp:349-353, menu.cpp:779-783) closes a menu; the menu button's raw Escape key-down is eaten while a menu is open (menu.cpp:730-853) and WantEscape is null (d_main.cpp:3774; slot confirmed at i_interface.h:49).
+11. Sec 10.3 cluster outro row: "Does not play: moves inside one cluster" -> also plays inside one cluster whenever the tally is skipped (toMap null, g_level.cpp:1141, :1057-1068), including hub moves; note added with the `outro { delete }` remedy (g_mapinfo.cpp:809; g_level.cpp:243-244). Sec 9.4 side-effect note extended to match.
+12. Go/no-go 22, Sec 18.1, Walls row: "no native for any of them; console commands only" -> WALL for play code only; a mod menu (ui) has Menu.StartGameDirect (playermenu.zs:38; menu open and not netgame, doommenu.cpp:114-160), SavegameManager.LoadSavegame (loadsavemenu.zs:52-57), Menu.SetMenu('EndGameMenu') (doommenu.cpp:286-290).
+13. Sec 21 first bullet: added that the play-only rule for ChangeLevel/ExitLevel/StartIntermission is not compiler-enforced (no play qualifier, doombase.zs:502, :553-555; stock ui code calls Level.SetInterMusic, statscreen.zs:827-831; codegen.cpp:9535-9567 scope check passes unqualified struct methods).
+14. Sec 7 death sequence: reasoning made explicit and settled from source (named intermission always ending=false, intermission.cpp:1115; NextPage :936-940; state only sets the wipe, :1077). "Not settled" row on FSTATE_EndingGame removed.
+15. "Not settled" row "Whether HmdPosition keeps updating under a menu" removed (settled by source, fix 7).
+16. Sec 16.2 Rules: added "never declare an abstract Service subclass": InitServices instantiates every descendant (vmnatives.cpp:76-78) and CreateNew on an abstract class is fatal (dobjtype.cpp:435-439).
+17. Sec 12: libvpx folder holds only Android.mk (PREBUILT_STATIC_LIBRARY), included by QuestZDoom:Projects/Android/jni/Android.mk:10; no source build in the wrapper. "Not settled" row on decoders kept (binary not in checkout).
+18. Sec 14: vid_rendermode on Quest is the NO_SWRENDERER definition (mobile/Android_src.mk:15 -> d_main.cpp:261, unarchived), not d_main.cpp:240.
+19. Header: "27_VR_LAYER and 19_HUD_UI ... not written yet" -> linked 27 Sec 4.4 and 19 Sec 11-12 (both now exist).
+20. Conflicts table: VR pose row rewritten (23 wrong; agrees with _BASELINE_FACTS Sec 3 and 27 Sec 4.4). Before fix 3, the report's closing line "No contradiction with _BASELINE_FACTS.md" was false (fact 9 contradicted _BASELINE_FACTS Sec 3); it is true after the fix.
+
+CHALLENGED CLAIMS (task list a-k, plus brief step 4)
+(a) GS_INTERMISSION never set; GS_FINALE transient; between-map screens are ScreenJobs in GS_CUTSCENE/GS_INTRO: HOLDS. grep finds only the enums (gamestate.h:9, base.zs:80). GS_FINALE written only at intermission.cpp:1076; on a transition it becomes GS_CUTSCENE in the same G_Ticker loop (g_game.cpp:1340-1343); mid-level it lasts until the next tic's action loop. A missing intermission name returns before GS_FINALE is set (intermission.cpp:1100-1104).
+(b) Only GS_LEVEL with no menu is stereo; rest goes to the flat quad: HOLDS (hw_openxrdevice.cpp:541-549; cinemamode exception already in Sec 15.3), with fact 8's "the console" narrowed to the full-screen console. Hand poses "not written": WRONG as stated, fixed (fixes 3-9). HmdPosition keeps updating: report right, 23 wrong (see corrections below).
+(c) No wipes in VR: HOLDS (d_main.cpp:1017-1023; vr_mode forced 15, hw_vrmodes.cpp:56-60; vid_rendermode 4 under NO_SWRENDERER).
+(d) Dead surface, each grepped: CHANGELEVEL_CHANGESKILL only in g_level.h:28 and constants.zs:1329 (skill change keyed on skill arg, g_level.cpp:769-770): HOLDS. Level.WorldDone native is an empty dummy (g_level.cpp:1562-1566): HOLDS. cluster gameover parsed (g_mapinfo.cpp:926-928), field g_mapinfo.h:460, no reader: HOLDS. transitiononly commented out (g_mapinfo.cpp:808): HOLDS. IfNotTravelling stores ANIM_IFTRAVELLING (wi_stuff.cpp:833-834): HOLDS. No StartMap key (grep src/gamedata, no hits): HOLDS. No ga_playerreborn (no hits in src, wadsrc): HOLDS.
+(e) Map intro skipped whenever the tally is skipped, never at a new game: HOLDS (g_level.cpp:1141; G_InitNew path never calls RunIntermission). Found a related gap: cluster outro then plays inside a cluster (fix 11).
+(f) Level.StartIntermission as mid-level side door: HOLDS (vmthunks.cpp:1741-1748 -> G_StartSlideshow, g_game.cpp:3264-3276). Added: callable from ui code by declaration (fix 13).
+(g) PlayerFinishLevel not virtual: HOLDS (player.zs:2284 plain method; called by name via IFVM, g_game.cpp:1485-1492).
+(h) GS_INTRO stuck case: HOLDS, stronger than stated: console and menu responders are skipped (d_event.cpp:93) and even a toggleconsole bind does nothing because C_ToggleConsole returns in GS_INTRO (c_console.cpp:727).
+(i) Bots compile into Quest (Android_src.mk:159-163), need loose bots.cfg (b_game.cpp:493-531, BOTFILENAME b_bot.h:32; Android user path ./config/, i_specialpaths_android.cpp:70-75); no bots.cfg in engine, wrapper or bundled mods (find); mod archive cannot supply it: HOLDS. Bot pawns never get OverrideAttackPosDir: HOLDS (only r_viewpoint.camera->player is written, hw_vrmodes.cpp:434-438).
+(j) Movie formats: ANM, Smacker, MVE, IVF VP8/VP9 (movieplayer.cpp:873-924, codecs :390-398): HOLDS. Quest source list compiles them (Android_src.mk:431-433, :452-456). libvpx prebuilt-only: CONFIRMED; SupportLibs/libvpx has only Android.mk (PREBUILT_STATIC_LIBRARY of $(TARGET_ARCH_ABI)/lib/libvpx.a); sparse-checkout add of that folder's *.mk added nothing.
+(k) Service / ServiceIterator rows: all 20 rows match service.zs lines and signatures; Find is exact by class name, Iterator is lower-case substring: HOLDS. Soft-dependency example: names exist (GetInt :22, GetIntData :75, ServiceIterator.Find :129, Next :142, StaticEventHandler.Find events.zs:151, TryPickup inventory.zs:503 is "virtual protected" and the example correctly omits "protected" (zcc_compile.cpp:2869-2873 forbids restating it), GoAwayAndDie inventory.zs:1093, PlayerNumber actor.zs:725 clearscope, MAXPLAYERS constants.zs:3); overrides without default values are allowed (zcc_compile.cpp:2648-2655). New gotcha added (fix 16).
+
+Step-4 go/no-go claims a modder would build on (5):
+ - #13 mid-level cutscene HACK via StartIntermission: HOLDS (plus ui-callable caveat).
+ - #16/#17 WALL: non-level states shown flat on Quest: HOLDS (hard-coded at hw_openxrdevice.cpp:541-549; quad constants TBXR_Common.cpp:2169-2176).
+ - #20 Services EXISTS: HOLDS (plus abstract-subclass gotcha).
+ - #22 New game / load / title from script WALL: CHANGED to WALL for play code only; ui menu code has natives (fix 12).
+ - #24 bots need bots.cfg: HOLDS.
+Verdicts changed: #22 only. No EXISTS found to be absent; no WALL found to be passable except #22 for ui code.
+
+CODE EXAMPLES (step 5)
+All example names grepped at the tag: gameinfo keys (gi.cpp), Level.ChangeLevel + CHANGELEVEL_* (doombase.zs:555, constants.zs:1326-1332), RSCarry (INVENTORY.UNDROPPABLE, InterHubAmount, PreTravelled/Travelled inventory.zs:960/971), allowrespawn, intermission actions and keys (Fader/FadeType/TextScreen/Text/textspeed/Time/Background/Music/Image/GotoTitle, endsequence intermission_parse.cpp:869-874), tally class (DoomStatusScreen, protected drawStats overridden correctly, DrawText statscreen.zs:187, content/wbs/Plrs/me, WBPlayerStruct.skills types.zs:8, StartMusic, S_ChangeMusic static on Object doombase.zs:139), in_ script commands, cutscene builder (ScreenJobRunner.Append, ImageScreen.CreateNamed, SkippableScreenJob.Init, ticks/jobstate, GameTicRate, Screen.DrawText base.zs:564, bigfont base.zs:208, DTA_320x200 base.zs:404), Cutscene intermission action (ParseCutscene(scn,false), intermission_parse.cpp:231-235), MoviePlayerJob.Create, Service example (see k). All exist. None compiled.
+
+CORRECTIONS FOR OTHER REPORTS
+- 23_SAVEGAMES.md, Sec 9.2: wrong text "The tracked-pose block is also skipped whenever a menu is open or the game state is not a level (hw_openxrdevice.cpp:568), so poses freeze while the player is in a menu." -> right text "... the tracked-pose block is skipped whenever a menu is open or the game state is not a level (hw_openxrdevice.cpp:568), but the base VRMode::SetUp still runs first every frame (hw_openxrdevice.cpp:523; 2D states via gl_postprocess.cpp:125-126) and writes a body-centred fallback: AttackPos/OffhandPos at the pawn's body point, yaw = view yaw - 90, pitch = -view pitch, OverrideAttackPosDir true; only AttackRoll/OffhandRoll keep their last tracked value, and HmdPosition keeps tracking (hw_vrmodes.cpp:432-446)." Agrees with _BASELINE_FACTS Sec 3 and 27_VR_LAYER Sec 4.4.
+- 20_MAPS_LEVELS.md Sec 18 (lines ~2493-2496): lists Level.WorldDone() as "intermission linkage" and CHANGESKILL with the other flags without saying the first is a no-op (g_level.cpp:1562-1566) and the second is read nowhere (only g_level.h:28). A gap, not a contradiction; already noted in 30's Conflicts table.
+
+FIT TO PUBLISH
+Yes, after these fixes. The citations are accurate (39/40 OK; the one WRONG was a misreading, not a bad range).
+The substantive error was the hand-pose claim (fact 9 and its echoes), which contradicted _BASELINE_FACTS;
+it is fixed throughout. Remaining items are device checks, listed in "Not settled".

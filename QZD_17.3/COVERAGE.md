@@ -51,10 +51,10 @@ fully covered.
 | 15 | The VR layer | **partly** | `_BASELINE_FACTS.md`, `00_CAPABILITIES` §0-§1, §5, §7. | `_BASELINE_FACTS` §5 lists 11 VR cvars from `src/QzDoom/VrCommon.h`. A grep finds 59 distinct `vr_` names in CVAR macros across 19 files, and `wadsrc/static/menudef.txt` has 63 lines that name one. `_BASELINE_FACTS` §4 says haptics are unreachable, but `99_OVERLOOKED` §1a found two back doors. The baseline needs a re-check and a correction pass. | `27_VR_LAYER` (re-check, then fix the baseline in place) |
 | 16 | Inventory, weapons, player classes, damage, morphing | **covered** | `28_GAMEPLAY_CLASSES` (inventory, every item family, the weapon state machine and the two-hand system traced line by line, the player, the full `DamageMobj` order, morphing, monster AI surface). Checked: `verification/28_corrections.log`. | Device checks only: see its "Not settled" section. Monster AI behaviour is listed, not traced. | done |
 | 17 | Text lumps and content definitions | **covered** | `29_LUMPS` (the master list of every lump and folder name the engine looks for, archive formats and namespaces, `filter/`, load order end to end, LANGUAGE, DECORATE, DEHACKED, how mods load on Quest, a packaging checklist and start-up messages). Checked: `verification/29_corrections.log`. | Device checks only: see its "Not settled" section. | done |
-| 18 | Game flow: intermissions, cutscenes, services, bots | **missing** | None. | `screenjob.zs`, intermission scripts, the `Service` class for mod-to-mod calls, level changes, bots. | `30_GAME_FLOW` |
+| 18 | Game flow: intermissions, cutscenes, services, bots | **covered** | `30_GAME_FLOW` (the game state machine, start-up to first map, level transitions, hubs, death and game end, intermissions and screen jobs, cutscenes and movies, how each screen looks on Quest, services and soft dependencies, bots, pausing). Checked: `verification/30_corrections.log`. | Device checks only: see its "Not settled" section. | done |
 | 19 | Model looks | **covered** | `12_MODEL_LOOKS` (30 capabilities, §0-§19). Its five device checks in §19 are still open. | Nothing in the source reading. The citation check (step 3) has not been run on it yet. | none |
 
-**Count:** 14 covered, 4 partly, 1 missing.
+**Count:** 15 covered, 4 partly, 0 missing.
 
 ---
 
