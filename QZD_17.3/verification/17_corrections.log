@@ -1,0 +1,185 @@
+17_PARTICLES_FX.md - independent citation check
+Date: 2026-12-08
+Engine: /home/claude/engines/qzd, tag qzd17.3. Wrapper: /home/claude/engines/qzd_wrapper (QuestZDoom, tag qzd17.3).
+Bundled mods: /home/claude/engines/qzd_bundled_mods. Read-only, source reading only; nothing was run.
+Seed: 17  (random.seed(17); random.sample(engine, 35) + random.sample(wrapper, 5))
+
+STEP 1 - CITATIONS
+Extracted with a script: every backticked `path:line` or shorthand `:line` outside code fences,
+shorthand resolved to the last file named before it; all file names resolved to one file, no line
+past end of file.
+Total 993 before the fixes (987 engine, 6 with the QuestZDoom: prefix). 1014 after the fixes
+(1004 engine, 10 wrapper); every one resolves to an existing file and line.
+
+STEP 2/3 - THE 40 SAMPLED CITATIONS
+ #  report line  citation (resolved)                                              verdict
+ 1  L87    QuestZDoom:assets/commandline.txt:1                                     OK  no +set, two bundled mods
+ 2  L97    src/playsim/p_mobj.cpp:6499                                             OK  blood actor made RF_INVISIBLE, not skipped
+ 3  L156   src/playsim/p_actionfunctions.cpp:1735                                  OK  size = fabs(size) (Ex form)
+ 4  L175   wadsrc/static/zscript/constants.zs:724                                  OK  SPF_NO_XY_BILLBOARD = 1 << 8
+ 5  L200   src/rendering/hwrenderer/scene/hw_sprites.cpp:1663-1664                 OK  roll applied only with SPF_ROLL
+ 6  L243   wadsrc/static/zscript/actors/actor.zs:795-796                           OK  TraceBleed, TraceBleedAngle
+ 7  L244   src/scripting/thingdef_properties.cpp:857-880                           OK  bloodtype property, 1-3 names
+ 8  L255   actor.zs:1303                                                           OK  A_SetTeleFog
+ 9  L260   wadsrc/static/zscript/actors/shared/ice.zs:121                          OK  A_FreezeDeathChunks
+10  L267   wadsrc/static/zscript/actors/inventory/weapons.zs:520-529               OK  A_SetCrosshair
+11  L283   src/gamedata/decallib.cpp:574-609                                       OK  ParseFader
+12  L304   decallib.cpp:173                                                        OK  "fuzzy" keyword
+13  L319   actor.zs:247                                                            OK  native DecalBase DecalGenerator
+14  L325   actor.zs:738                                                            OK  GetDecalName
+15  L350   src/playsim/p_effect.cpp:324                                            OK  PointInRenderSubsector per particle
+16  L361   hw_sprites.cpp:1571-1572                                                OK  UVs 0..1
+17  L526   p_effect.cpp:993-1019                                                   OK  Construct defaults and list link
+18  L555   src/p_tick.cpp:96-114                                                   OK  paused branch returns before thinkers
+19  L620   p_mobj.cpp:6360-6363                                                    OK  Crash state when no thing hit
+20  L631   src/scripting/thingdef_data.cpp:205                                     OK  PUFFONACTORS
+21  L745   wadsrc/static/zscript/actors/attacks.zs:679-694                         OK  CheckSplash
+22  L768   src/playsim/mapthinkers/a_lightning.cpp:155-172                         OK  sky ceiling or three specials
+23  L842   src/g_cvars.cpp:102                                                     OK  cl_maxdecals 20
+24  L873   src/gamedata/textures/animations.cpp:686-691                            OK  warp sets no-decals, allowdecals clears
+25  L874   src/common/textures/multipatchtexturebuilder.cpp:670-672                OK  NoDecals keyword
+26  L925   src/playsim/a_decals.cpp:254-263                                        OK  linked into the side's list
+27  L968   src/rendering/hwrenderer/scene/hw_decal.cpp:99                          OK  one 4-vertex draw
+28  L995   p_actionfunctions.cpp:3402-3426                                         OK  A_QuakeEx native
+29  L1030  src/rendering/r_utility.cpp:1066-1082                                   OK  offsets and roll times r_quakeintensity
+30  L1037  QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:392-394        OK  QzDoom_Vibrate -> TBXR_Vibrate
+31  L1038  r_utility.cpp:1061                                                      OK  if (!paused)
+32  L1055  src/playsim/a_flashfader.cpp:99-133                                     OK  thinker writes BlendR/G/B/A
+33  L1097  wadsrc/static/zscript/engine/base.zs:554-555                            OK  GetWidth, GetHeight
+34  L1109  QuestZDoom:.../QzDoom_OpenXR.cpp:315-322                                OFF the range stops inside the Pico branch;
+                                                                                       the Quest ("meta") branch is 324-338 and the
+                                                                                       function ends at 342. Fixed to 315-342.
+35  L1123  src/rendering/hwrenderer/hw_entrypoint.cpp:198                          OK  PostProcessScene inside the eye loop
+36  L1259  g_cvars.cpp:129-130                                                     OK  clamp to 65535
+37  L1312  p_actionfunctions.cpp:1626                                              OK  A_SpawnDebris calls Spawn
+38  L1335  QuestZDoom:assets/commandline.txt:1                                     OK
+39  L1367  hw_sprites.cpp:1461                                                     OK  actor = nullptr in ProcessParticle
+40  L1371  QuestZDoom:.../QzDoom_OpenXR.cpp:392-394                                OK
+Result: 40 checked (35 engine, 5 wrapper). OK 39 / OFF 1 / WRONG 0 / MISSING 0.
+The full-report audit was not triggered (threshold: more than 2 of 40 OFF or WRONG).
+Extra, not random and not a full audit: a keyword script printed the first cited lines of 244 more
+citations beside their sentences (the ones whose own line carried no identifier to match); all were
+read by eye and none was off.
+
+STEP 4 - CHALLENGED CLAIMS (code read independently, both trees)
+For every cvar below: one definition line, no __MOBILE__/Android #ifdef around it, no assignment
+anywhere in engine src/mobile/wadsrc, nothing in the wrapper's QzDoom, java or assets, nothing in
+the two bundled mods, no config migration touches it (gameconfigfile.cpp), and the stock command
+line and all six profiles pass no +set. Only definitions, readers and options-menu entries exist.
+
+(a) cl_maxdecals default 20.                                                          HOLDS
+    g_cvars.cpp:102. CheckMax destroys the oldest when ++count >= cvar (a_decals.cpp:668-681), so
+    at most 19 stay alive. Menu slider menudef.txt:1291.
+(b) cl_rockettrails default 2.                                                        HOLDS
+    p_effect.cpp:61, comment says sprite trail is the VR default. Bit 1 gates the particles
+    (p_effect.cpp:445, :495); bit 2 only hides the always-spawned smoke actors (p_mobj.cpp:4052, :4070).
+(c) r_quakeintensity default 0; sound, damage, thrust and haptics still happen.       HOLDS, two additions
+    r_utility.cpp:116-120 (0.0f, "Defaulted to 0 for VR"); every view offset and the roll go through
+    QuakePower(quakeFactor,...) (:1066-1082, :911-923). Damage, thrust and sound are in the play
+    thinker and do not read the cvar. Haptic traced on the Quest path: r_utility.cpp:1085-1091 ->
+    VRMode::GetVRMode(true) is the OpenXR mode (vr_mode forced to 15, hw_vrmodes.cpp:56-61, :264-267;
+    USE_OPENXR at mobile/Android_src.mk:15) -> OpenXRDeviceMode::Vibrate (hw_openxrdevice.cpp:755-757)
+    -> QzDoom_Vibrate (QzDoom_OpenXR.cpp:392-394) -> TBXR_Vibrate (OpenXrInput.cpp:508-525)
+    -> xrApplyHapticFeedback in TBXR_ProcessHaptics (OpenXrInput.cpp:527-548).
+    Added to the report: the last two steps; and that the haptic reads only world-axis X and Y
+    (r_utility.cpp:1086-1087), so QF_RELATIVE, Z-only and roll-only quakes do not vibrate.
+(d) The four fade scalars default 0; A_SetBlend still shows.                          HOLDS
+    v_blend.cpp:58-61. Multiplied in at :125 (powerup), :145 (pickup), :164 (pain), :323 (translucent
+    sector/underwater). The player Blend fields are added unscaled at :366-371. Opaque sector blends
+    become a multiply and are not scaled (:303-318).
+(e) gl_weaponlight default 0, so A_Light1/2 shows nothing.                            HOLDS
+    hw_lighting.cpp:37; getExtraLight() = extralight * gl_weaponlight (hw_lighting.h:17-20) is the
+    only reader in walls, flats, sprites, decals, weapon. A_LightInverse is a separate path
+    (hw_drawinfo.cpp:324-329) and still works.
+(f) A_ZoomFactor and A_SetCrosshair show nothing in the headset.                      HOLDS, one citation fixed, one fact added
+    Projection: OpenXRDeviceEyePose::GetProjection ignores its fov argument and loads the wrapper's
+    matrix (hw_openxrdevice.cpp:229-237); VR_GetVRProjection builds it from the runtime's per-eye fov
+    (QzDoom_OpenXR.cpp:315-342). Checked a possible side effect: the clipper uses GetFieldOfView
+    (hw_drawinfo.cpp:406), but under USE_OPENXR the setter is empty and the getter returns
+    QzDoom_GetFOV() (r_utility.cpp:185-198), so a zoom does not narrow culling either. Added.
+    FOVScale still scales look input (g_game.cpp:928-932).
+    Crosshair: DrawCrosshair returns when IsVR() (shared_sbar.cpp:997-1002); OpenXR mode IsVR() is
+    true (hw_openxrdevice.h:74); no other reader of the weapon's Crosshair field.
+(g) Every Dim is drawn across the whole eye in VR.                                    HOLDS; 15_EVENTS 5.10 is wrong for Dim
+    DoDim passes vrmode->IsVR() as the outside-2D flag (v_draw.cpp:1740-1742); AddColorOnlyQuad
+    stores it (v_2ddrawer.cpp:1006-1009); Draw2D skips flagged commands in the HUD pass and draws only
+    them in the outside pass (hw_draw2d.cpp:125-132); the flush runs AdjustBlend + Draw2D(true), then
+    AdjustHud + Draw2D(false), per eye (gl_postprocess.cpp:133-143; gles_postprocess.cpp:126-141);
+    AdjustBlend is a plain screen-space projection with identity view (hw_openxrdevice.cpp:342-361;
+    hw_drawinfo.cpp:165-166). Screen.Dim goes through the same Dim (v_draw.cpp:1773-1786).
+    DISAGREEMENT RECORDED: 15_EVENTS.md 5.10 says "everything a render hook draws lands on that HUD
+    quad". For Dim the code says full eye; 17 is right, 15 is wrong on this one call.
+    16_RENDERING_WORLD 10 agrees with 17. 15_EVENTS.md was not edited (out of scope); the conflict
+    was added to this report's "Conflicts with other reports" as item 6. Also added to 7.3: the rule
+    covers every Dim, small ones too, and full-eye quads are always drawn before HUD-quad content.
+(h) Each particle, VisualThinker and decal is its own draw call per eye.              HOLDS
+    hw_drawlistadd.cpp:141-152 (no actor -> translucent list), hw_sprites.cpp:297 (state.Draw 4
+    vertices), gl_renderstate.cpp:428-437 and gles_renderstate.cpp:542-549 (one glDrawArrays),
+    hw_decal.cpp:99 (one per decal, or one per 3D-floor light slice :105-126), eye loop
+    hw_entrypoint.cpp:146-210. No batching code found.
+(i) VisualThinkers cannot be flat or wall sprites; no engine cap.                     HOLDS
+    Flat branch needs actor != nullptr (hw_sprites.cpp:376); wall test needs an actor (:427-430);
+    ProcessParticle sets actor = nullptr (:1461). No VTF_ or SPF_ flag selects either mode.
+    NewVisualThinker has no count test (p_effect.cpp:1039-1069).
+(j) DEarthquake::Serialize drops three fields.                                        HOLDS, and settled further
+    a_quake.cpp:100 ends the chain with ';'; :101-103 are bare comma-free expressions.
+    Settled from source what a loaded quake holds: zero (serializer.cpp:703 -> PClass::CreateNew,
+    dobjtype.cpp:424-433; no initialisers at a_sharedglobal.h:158-159). So no thrust
+    (a_quake.cpp:206) and 1 damage per hit (:195-201). Report 7.1 and Not settled 7 updated.
+(k) ACS SpawnParticle swaps fade step and size step.                                  HOLDS
+    p_acs.cpp:6568 passes (size, endsize, fadestep/255.) into (size, fadestep, sizestep) of
+    p_effect.h:143.
+(l) A Decal subclass makes permanent decals that bypass cl_maxdecals.                 HOLDS by code reading (not run)
+    decal.zs:5-10; SpawnDecal -> ShootDecal(..., permanent = true) (a_decals.cpp:916-919, :868-884);
+    permanent passes the cl_maxdecals / NOAUTODECALS test (:723), is a DBaseDecal in STAT_DECAL
+    (:737-738; a_sharedglobal.h:22) and skips CheckMax (:749). BeginPlay runs inside StaticSpawn after
+    the actor is linked (p_mobj.cpp:4854, :4945-4946), so args set before Super.BeginPlay() are seen.
+    Added: args[0] negative selects the decal by name (a_decals.cpp:896-900).
+    Still listed under Not settled 2 for a device test.
+(m) Only the two action functions read SPF_REL*.                                      HOLDS
+    grep SPF_REL in src: only p_actionfunctions.cpp:1677-1700 and :1738-1761. The thunk passes the
+    flags through untouched (vmthunks_actors.cpp:2280-2287) and P_SpawnParticle reads only REPLACE,
+    NEGATIVE_FADESTEP and LOCAL_ANIM (p_effect.cpp:350, :359, :370).
+No verdict in the go/no-go table or the walls table changed.
+
+"NOT SETTLED" ITEMS CHECKED AGAINST BOTH TREES
+ 6 SetRenderStyle JIT versus interpreter: settled for Quest (no JIT in the mobile build). Updated.
+ 7 Quake fields after load: settled from source (see j). Updated.
+ 5 Cvar values on a real install: the command line and all six profiles set none; a leftover config
+   file can only be checked on device. Left open, profiles added to fact 6.
+ 1, 2, 3, 4, 8, 9: need a device or a compile; left as written.
+
+STEP 5 - EXAMPLE CHECK
+All names exist at the tag: A_SpawnParticleEx (actor.zs:1226, argument order matches the example),
+FSpawnParticleParams and its 15 fields (doombase.zs:382-403), Level.SpawnParticle (doombase.zs:560),
+TexMan.CheckForTexture / Type_Any (base.zs:317, :276), STYLE_Add / STYLE_Translucent (base.zs:60-61),
+SPF_FULLBRIGHT / SPF_RELATIVE / SPF_ROLL / SPF_REPLACE (constants.zs:716-733), VisualThinker.Spawn
+(visualthinker.zs:39-40, argument order matches), IsFrozen (visualthinker.zs:34), Scale / Alpha / Roll,
+Decal class and args (decal.zs:1-11), FLATSPRITE / NOBLOCKMAP / NOGRAVITY (thingdef_data.cpp:368, :122,
+:127), A_FadeOut (actor.zs:1222), RenderOverlay (events.zs:181), Screen.Dim / GetWidth / GetHeight
+(base.zs:558, :554-555). DECALDEF example: every keyword is in the parser tables
+(decallib.cpp:160-181, :299-340) and each animator, lower decal and group member is defined before use.
+Result: no unknown name. Nothing was compiled.
+
+FIXES (before -> after, one line each)
+ 1 L1109 `QzDoom_OpenXR.cpp:315-322` -> `QzDoom_OpenXR.cpp:315-342`, Meta branch `:324-338`; added that
+   the renderer FOV getter is pinned (`src/rendering/r_utility.cpp:185-198`).
+ 2 L1035-1037 haptic chain ended at QzDoom_OpenXR.cpp:392-394 -> continued to `OpenXrInput.cpp:508-525`
+   and `:527-548`; added "only world-axis X and Y vibrate; QF_RELATIVE, Z and roll do not".
+ 3 L1043-1044 "comes back with those three at whatever the loader leaves in a fresh object" ->
+   "at zero ... stops thrusting and does 1 damage per hit" with citations.
+ 4 Not settled 7 "which was not traced" -> "Settled from the source: zero ... Confirm on device".
+ 5 L548 added "The Quest build has no JIT (14_ZSCRIPT_LANGUAGE 15.4), so it always goes through the
+   unchecked entry point"; Not settled 6 "was not traced" -> "Settled for Quest".
+ 6 L892 added the negative args[0] name route (`a_decals.cpp:896-900`) and, after the example, the
+   line `args[0] = -int(Name("RSScorch"));` (`codegen.cpp:1043`), marked "by code reading, not run".
+ 7 L1099 "Only `Dim` gets the full-eye treatment;" -> adds that it applies to every Dim, small ones
+   included, and that full-eye quads draw before HUD-quad content (`gl_postprocess.cpp:133-143`).
+ 8 Conflicts: new item 6 for 15_EVENTS 5.10 versus Dim; `_BASELINE_FACTS` renumbered to 7.
+ 9 Fact 6 (L86-87): added the six profiles (`QuestZDoom:assets/profiles/commandline_Doom.txt:1`) and
+   the search statement for overrides.
+No other file was edited.
+
+VERDICT
+Fit to publish. One citation range was off out of 40; all 13 challenged claims hold in both trees.
+Open items are device tests already listed under "Not settled" (1, 2, 3, 4, 5, 8, 9).
