@@ -1,0 +1,308 @@
+Independent citation check: surveys/22_NETPLAY_SYNC.md
+Date: 2026-12-08
+Engine: /home/claude/engines/qzd (tag qzd17.3). Wrapper: /home/claude/engines/qzd_wrapper (QuestZDoom, tag qzd17.3).
+Nothing was compiled or run. Every verdict is from reading the source.
+
+SEED AND SAMPLE
+Seed: 22. Script: /home/claude/work/v22/extract.py (regex over file.ext:line and bare :line continuations).
+Citations found before edits: 1132 (20 of them QuestZDoom:).
+Sample: random.seed(22); 5 from the QuestZDoom: set, 15 from the engine set. 20 checked.
+Result: OK 16, OFF 3, WRONG 1, MISSING 0.
+
+ #  report line  citation                                   verdict
+ 1  133  g_game.cpp:1243 (G_Ticker)                          OK
+ 2  210  d_net.cpp:1061-1077 (ucmd.roll averaging)           OFF   first read is at 1059; right range 1059-1077
+ 3  211  player.zs:8-10 (forwardmove/sidemove/upmove)        OK
+ 4  243  d_net.cpp:2899 (DEM_GENERICCHEAT skip case)         OK
+ 5  265  d_main.cpp:442 (DEM_CENTERVIEW write)               OK
+ 6  298  d_net.cpp:2850 (DEM_NETEVENT skip case)             OK
+ 7  313  events.zs:147-220 (class StaticEventHandler)        OK
+ 8  390  base.zs:799-809 ("all twelve documented")           WRONG 804-809 document six; the C forms are only described by the comment at 799-803
+ 9  427  p_saveg.cpp:977-978 (maptime, totaltime saved)      OK
+10  432  base.zs:233 (menuDelegate)                          OK
+11  484  p_map.cpp:103 (sv_smartaim CVAR_SERVERINFO)         OK
+12  515  scopebarrier.cpp:149-203 (AddFlags, "the rules")    OFF   AddFlags is 155-209; all sub-ranges in the report were about 6 lines low
+13  595  codegen.cpp:6602-6614 (BuiltinRandomSeed -> Init)   OK
+14  748  QuestZDoom: TBXR_Common.cpp:1994-1999               OFF   (minor) the two calls are at 1998-1999 but xrBeginFrame, also claimed, is 1992; now 1992-1999
+15  752  QuestZDoom: QzDoom_OpenXR.cpp:397-416               OK
+16  753  QuestZDoom: VrInputDefault.cpp:147-160              OK
+17  754  QuestZDoom: VrInputDefault.cpp:163-175              OK
+18  762  QuestZDoom: VrInputDefault.cpp:311-338              OK
+19  843  strife/weapongrenade.zs:91-106                      OK
+20  856  hw_openxrdevice.cpp:715 (G_AddViewAngle from HMD)   OK
+
+About 70 more citations were opened while checking the claims below. Extra errors found there:
+ - g_game.cpp:1055 (spy camera write), cited 3 times: OFF, the write is line 1057.
+ - p_user.cpp:1568-1578 (P_PlayerThink + CallTick in prediction), cited 3 times: OFF, the calls are 1594-1595.
+
+FIXES (before -> after, one line each)
+ F1  "averaging in d_net.cpp:1061-1077" -> "d_net.cpp:1059-1077"
+ F2  "g_game.cpp:1055" (x3: §3.6 camera row, §7.2 spy paragraph, rule 10) -> "g_game.cpp:1057"
+ F3  "TBXR_Common.cpp:1994-1999" -> "TBXR_Common.cpp:1992-1999"
+ F4  scopebarrier.cpp: 174-202 -> 180-208; 149-203 -> 155-209; read rule 174-178 -> 180-184 (x2);
+     write rule 192-196 -> 198-202 (x2); call rule 198-202 -> 204-208; not-readable 181-190 -> 186-196 (x2);
+     plain data 165-170 -> 167, 174-178 (x2); sidelast 167-170 -> 167, 174-178; 165-196 -> 174-202. 228-232 was right.
+ F5  "All twelve are documented as clearscope intrinsics (base.zs:799-809)" -> "The six base forms are documented
+     (base.zs:804-809) ... a C prefix selects the client-side RNG (base.zs:799-803)"
+ F6  §4 item 1 "No version line means no barrier ... structs skip the scope code" -> "No version line means the file
+     has no ui side": all code forced to play, barrier checks in codegen are not version-gated, and version("2.4")
+     classes (StaticEventHandler, Menu) are not accessible (zcc_compile.cpp:900-903)
+ F7  rule 1 "parsed as 2.3 and all scope checks are off" -> "parsed as 2.3: all of its code is forced to play and it
+     cannot use event handlers"
+ F8  §2.1 file-check bullet: added the widened search (d_net.h, d_netinfo.cpp, d_protocol.*, i_net.*) and the packet
+     contents (i_net.cpp:143-160, d_net.cpp:1519-1568)
+ F9  §9 Join: added the positive refusal (PRE_IN_PROGRESS, i_net.cpp:345-352, 811-813) and the three writers of
+     playeringame[n] = true
+ F10 §9 Spectators: added the whole-tree search result (SpectatorCamera actor, camera.zs:132; not a player state)
+ F11 Not settled "only two files were searched" -> "No file check exists in the net start-up code. Not run"
+ F12 p_user.cpp:1568-1578 -> 1566-1596 (fact 8), 1525 + 1590-1595 (§8), 1590-1595 (rule 9); fact 8 1482-1511 -> 1482-1513
+ F13 §7.3 intro "takes one branch on the owner's machine and the other everywhere else" -> "can take ... depends on
+     player prediction (§7.4)"
+ F14 §7.4: new opening (two paragraphs) on prediction rollback of renderer writes; the three bullets
+     "desyncs" / "diverges at the first shot" / "standing still" reworded to say when the local values are live
+ F15 §7.4 closing: added that both outcomes (diverge, or hand aim wiped) are failures; puristmode bullet notes
+     PlayInVR is not rolled back
+ F16 §7.5: "Read the pose in ui scope" -> "... at render time"; example now captures in RenderOverlay into ui fields
+     and sends from UiTick (was: read in UiTick); API list and one gotcha (hud_toggled) added
+ F17 §8: one paragraph added: the restore also discards writes made between predict and unpredict
+ F18 Go/no-go row 13 "ui reads" -> "ui reads at render time"; row 14 "Desyncs by code reading" ->
+     "Not sync-safe by code reading ... depends on prediction timing"
+ F19 Walls: new row "Hand aim and room-scale movement that keep working on the owner's machine while it predicts"
+ F20 Not settled: rows 1 and 2 reworded ("certain from the code" removed); two rows added (how often a frame is
+     rendered unpredicted; does the §7.5 example compile and deliver)
+ F21 rule 4 "Read them in ui" -> "Read them in ui at render time"
+
+CHALLENGED CLAIMS (step 4), each read in both trees
+ (a) Exactly three writer sites, all keyed on r_viewpoint.camera->player; nothing transmitted or saved.   HOLDS
+     grep of all 13 names over src, mobile, wadsrc and the wrapper: 249 lines. Assignments to the actor/player fields
+     are only hw_vrmodes.cpp:437-445, hw_openxrdevice.cpp:587-608, gl_openvr.cpp:2527-2553. events.cpp:1831-1906
+     assigns same-named WorldEvent members, not the actor fields. The ZScript declarations are readonly
+     (actor.zs:268-277, player.zs:3136), so no script writer is possible. No name in usercmd_t (d_protocol.h:64-73),
+     d_net.*, d_protocol.*, d_netinfo.cpp, AActor::Serialize or player_t::Serialize. The wrapper only fills C globals.
+ (b) A remote player's hand fields are zero / OverrideAttackPosDir false on my machine.                    HOLDS
+     dobjtype.cpp:430-431, info.cpp:484-497, no initialisers at actor.h:1652-1668, PlayInVR = false at d_player.h:502.
+     Exception already in the report: spying or any camera that is another player's pawn.
+ (c) Playsim paths branch on the fields for a player pawn.                                                 HOLDS for the code,
+     CONSEQUENCE CHANGED. Read: P_AimLineAttack 4597-4612/4647, P_LineAttack 4784-4804/4888-4910, P_LineTrace
+     5185-5205/5219, P_RailAttack 5649-5668, P_UseLines 6163-6189, P_SpawnSubMissile 7331-7344, P_SpawnPlayerMissile
+     7476-7498, A_Recoil 1294/1302, A_SetAngle 2907. All as cited.
+     What the report missed: in a netgame the owner's own pawn is restored from the prediction backup before every
+     batch of real tics (d_net.cpp:2017, p_user.cpp:1510-1513, 1670), and the backup range includes the hand fields.
+     So the owner's playsim sees the pose from the last frame rendered with no prediction outstanding (possibly
+     still zero/false), not the live pose. "Different results per machine" is therefore timing-dependent, not
+     certain at the first shot. When the owner's machine predicts continuously, shots leave the body on every
+     machine (in sync, hand aim dead).
+ (d) The renderer moves the pawn from head displacement on Quest, outside the ticcmd.                      HOLDS for the code,
+     CONSEQUENCE CHANGED. hw_openxrdevice.cpp:665-687 (P_XYMovement at 676), fed by QzDoom_OpenXR.cpp:197-221 and
+     VrInputDefault.cpp:212-215; Quest forces vr_mode 15 (hw_vrmodes.cpp:56-61, 264-266; -DUSE_OPENXR at
+     mobile/Android_src.mk:15). But the same rollback discards the move (and crouching/crouchfactor,
+     p_user.cpp:356-358) on frames rendered on a predicted pawn. Drift happens only on unpredicted frames.
+ (e) Consistency check compares what the report says, only flags.                                          HOLDS
+     g_game.cpp:1225-1237, 692, 1407-1424, 205; only readers of inconsistant are the HUD line
+     (shared_sbar.cpp:1242-1271), CopyFrom, the serializer and the ZScript export.
+ (f) crandom / cfrandom / crandom2 / crandompick / cfrandompick / CSetRandomSeed exist at this tag.        HOLDS
+     namedef.h:44-49; codegen.cpp:8302-8329, 8595-8643; thingdef_exp.cpp:494-504.
+ (g) No version line = 2.3 with scope checks off.                                                          PARTLY WRONG
+     2.3 default is right (zcc_parser.cpp:477). "Scope checks off" is not: everything is forced to play and the
+     barrier still applies; event handlers and menus are unreachable below 2.4. Fixed (F6, F7).
+ (h) No mid-game join; no check that both machines loaded the same files.                                  HOLDS, strengthened
+     Searched d_net.cpp/.h, i_net.cpp/.h, d_netinfo.cpp, d_protocol.cpp/.h, and all writers of playeringame.
+     Late join is actively refused (PRE_IN_PROGRESS). The Quest manifest does request INTERNET
+     (QuestZDoom:Projects/Android/AndroidManifest.xml:13), and d_net.cpp/i_net.cpp are in the Android build
+     (mobile/Android_src.mk:173, 464), so the net code is present on Quest.
+
+VERDICT CHANGES IN THE GO/NO-GO AND WALLS TABLES
+ Row 14: "Desyncs by code reading" -> "Not sync-safe by code reading", timing-dependent. Still no-go.
+ Row 13: still BUILDABLE, but the recipe changed (read at render time, not in UiTick).
+ Walls: one row added (hand aim / room-scale on the owner's machine while predicting). No WALL became non-wall,
+ no EXISTS became non-existent.
+
+EXAMPLE CHECK (step 5)
+ Every API name in the five code blocks was grepped in wadsrc/static/zscript or the compiler:
+ SendNetworkEvent, SendNetworkBuffer, SendInterfaceEvent (events.zs:225-228); UiTick 195; RenderOverlay 181;
+ RenderEvent 59; NetworkProcess 201; NetworkCommandProcess 202; ConsoleEvent.Player/Name/Args 125-128;
+ NetworkCommand.Player/Command/ReadMapUnit/ReadAngle 13-14, 26-27; NetworkBuffer.AddMapUnit/AddAngle 48-49;
+ playeringame, players (doombase.zs:22-23); MAXPLAYERS (constants.zs:3); CF_PREDICTING (constants.zs:1193);
+ clamp (base.zs:821); CVar.GetCVar(Name, PlayerInfo) (doombase.zs:82); GetBool; DoomPlayer (doomplayer.zs:6);
+ PlayerPawn.Tick (player.zs:148); PlayerInfo.camera, cheats (player.zs:3110, 3078); Actor.Pos, OffhandPos,
+ OffhandAngle, OffhandPitch, OverrideAttackPosDir (actor.zs:98, 272-276); crandom (namedef.h:44); CVARINFO
+ keywords server/user/nosave (d_main.cpp:1694-1714). All exist.
+ The §7.5 example was rewritten (F16). Its new parts (ui fields in a play class, RenderOverlay) use existing names;
+ it was not compiled. Listed under "Not settled".
+
+REVERSE CHECK (wrapper)
+ The report has no "not in this repository" statement. Its "wrapper has no network code" search was re-run: one
+ hit, VrCommon.h:70 (isMultiplayer declaration, no definition in either tree). Confirmed.
+
+OBSERVATIONS NOT WRITTEN INTO THE REPORT
+ - RenderViewpoint calls vrmode->SetUp() for non-main views too, with the mono mode (hw_entrypoint.cpp:142-143,
+   401), and SetUp reads the global r_viewpoint.camera. So camera-texture and similar passes run the base writer
+   (IsVR() false) on the console player's fields; the main view then overwrites them in the same frame. Not traced
+   further; it does not add a writer for another player.
+ - p_pspr.cpp:693 and :726 read PlayInVR for weapon bob. That is drawing code, not playsim, so its absence from
+   §7.3 is correct.
+
+================================================================================
+THIRD PASS (FULL AUDIT)
+Date: 2026-12-08. Third reader. Nothing was compiled or run; every verdict is from reading the source.
+Scripts: /home/claude/work/v22b/ (extract.py = extractor and resolver, show2.py = claim-next-to-source viewer,
+auto_dem.py = DEM table check, fix1.py / fix2.py / fix3.py = the edits). Copy of the report as it stood before
+this pass: /home/claude/work/v22b/22_before_third_pass.md. "Report line" below means the line in that copy.
+
+TOTALS
+ Citations in the report before this pass: 1178 (20 QuestZDoom:). All 1178 audited.
+ OK 1156, OFF 20, WRONG 2, MISSING 0. All 22 fixed in place.
+ After this pass the report has 1217 citations (21 QuestZDoom:); the 39 new ones were opened and checked.
+
+HOW EACH WAS CHECKED (limits stated)
+ - 923 citations outside the DEM table: the cited lines were printed next to the sentence or row and read.
+   For ranges longer than about 10 lines the viewer shows the first lines and the last 4; the middle was opened
+   only where the claim depended on it.
+ - 255 citations in the DEM table (report lines 238-308): checked by script, not by eye. Enum column: the cited
+   line names the command. Handler and Skip columns: the cited line is "case DEM_X:" inside Net_DoCommand /
+   Net_SkipCommand. Written-at column: the cited line names the command. Reverse check: every "none" cell has no
+   case label (60 handler cases, 48 skip cases found). All 255 passed. The "none found" writers were grepped
+   (DEM_BAD, UNDONE*, MUSICCHANGE, PRINT, CENTERPRINT, DROPPLAYER, ADVANCEINTER): confirmed. The payload column
+   was not re-derived row by row.
+ - 12 searches the report states were re-run (join, spectat, attack/offhand/hmd in the net files, gametic in
+   p_saveg.cpp, cl_noprediction, PlayerInGame, DF_ constants, md5/checksum, fileSystem/crc, the two Serialize
+   ranges, netgame/consoleplayer near the writers, ucmd.roll). 11 gave what the report says; one did not (F36).
+ - Counts re-derived: 41 CVAR_SERVERINFO, 18 CVAR_USERINFO, 49 compat_ flags, 25 DEM_GENERICCHEAT in c_cmds.cpp.
+
+FIXES TO CITATIONS (report line, before -> after)
+ F22  125   i_net.h:27-44 -> i_net.h:29-46                           OFF (27 is the end of an enum; comment is 29-46)
+ F23  397   codegen.cpp:6194-6206 -> + :6302, :6509, :6588            OFF (one Resolve cited for a claim about all twelve)
+ F24  418   player.zs:3117 (crouching) -> player.zs:3116              OFF (3117 is crouchdir)
+ F25  451   player.zs:3116 (settings_controller) -> player.zs:3115    OFF (3116 is crouching)
+ F26  1170  :3116 (settings_controller) -> :3115                      OFF
+ F27  468, 1200  c_cvars.h:73 (CVAR_CONFIG_ONLY) -> c_cvars.h:75      OFF x2 (73 is CVAR_VIRTUAL)
+ F28  526   ":180-184", ":186-196", ":186-196" -> first one written as scopebarrier.cpp:180-184     OFF x3
+      527   ":167", ":174-178" -> first one written as scopebarrier.cpp:167                         OFF x2
+            (the lines were right, but the last file named before them was zcc_compile.cpp in row 525, so the
+            shorthand pointed at the wrong file)
+ F29  581   codegen.cpp:8320, :8329 -> codegen.cpp:8319, :8328        OFF x2 (cited lines are "break;")
+      1267  codegen.cpp:8320 -> codegen.cpp:8319                      OFF
+ F30  597   m_random.cpp:352-353 -> :353-354                          OFF (the test is on 354)
+ F31  642   d_protocol.h:251 -> d_protocol.h:252                      OFF (251 is ReadInt8; ReadInt16 is 252)
+ F32  1088, 1264  d_net.cpp:806-812 -> d_net.cpp:806-814              OFF x2 (the PlayerIsGone call is 814)
+ F33  1153  "-host 1 ... g_game.cpp:2982-2984" -> + i_net.cpp:711-714 OFF (cited lines prove the net demo only)
+ F34  574   "a local sound (player.zs:1501)" -> "clearing the local view-pitch input when a view centring ends
+            (player.zs:1501)"                                         WRONG (line 1501-1502 sets LocalViewPitch = 0)
+ F35  895   "lowtic reaches maketic; d_net.cpp:1093" -> d_net.cpp:106-108, :947       WRONG (1093 is inside the
+            demoplayback branch of NetUpdate; in a live game the local node's tics arrive through the rebound
+            packet and nettics is advanced at 947)
+
+OTHER FIXES (not line numbers)
+ F36  1157  stated search `grep -n "DF_\|DF2_\|DF3_" constants.zs` "finds none" is false as written (it matches
+            FMDF_NOPITCH etc.) -> `grep -n "\bDF_\|DF2_\|DF3_"`, which does find none. Conclusion unchanged.
+ F37  1033  "restores ... the whole player_t" -> "the player_t fields that CopyFrom lists (not userinfo, not
+            PlayInVR; camera, settings_controller, inventorytics and InvSel are put back)" with lines.
+ F38  1231  cost row "every rendered frame in VR" -> netgames only; after each batch of real tics and on each pass
+            where a tic of time has gone by but none can run (d_net.cpp:1949-1962, 2038). The re-predict is behind
+            `if (realtics >= 1)`, so it is not every rendered frame.
+ F39  1025-1027  §8 opening now lists every call site and says what happens on a pass with no call.
+ F40  826, 1251  AttackDir/OffhandDir null pointer: added that in a netgame the local pawn's pointers are inside
+            the rolled-back memory too (actor.h:1659, 1666).
+ Part 2 and Part 3 edits are listed under those headings.
+
+SYSTEMATIC SHIFTS
+ None that covers a whole file. Every citation into each file with an error was re-read:
+ - player.zs (41 citations): three wrong, all in the 3115-3117 cluster of PlayerInfo and all one line high
+   (F24-F26). The other 38, including 3110, 3118, 3126, 3134-3136 next to them, are right.
+ - codegen.cpp (27): the two StaticFindRNG lines, cited three times, one line high (F29). The other 24 are right.
+ - scopebarrier.cpp (11): all right after the second reader's F4. The remaining fault was the shorthand (F28).
+ - d_net.cpp (197), c_cvars.h (4), d_protocol.h (78), m_random.cpp (16), i_net.h (7): isolated errors only.
+ - hw_openxrdevice.cpp (28), gl_openvr.cpp (17), hw_vrmodes.cpp (28), p_map.cpp (28), p_user.cpp (44),
+   actor.h (15), events.zs (50), events.cpp (27), g_game.cpp (105), all 20 QuestZDoom: citations: no error.
+
+PART 2: THE SECOND READER'S PREDICTION CLAIM
+ Verdict: HOLDS, with three corrections of detail and one addition. Read: p_user.cpp:279-376, 1482-1630,
+ 1632-1725; d_net.cpp:960-1100, 1310-1391, 1868-2045; d_main.cpp:1058-1116, 1290-1320; actor.h:1108-1110,
+ 1648-1669; hw_vrmodes.cpp:432-447; i_net.cpp:708-716, 1007-1022.
+
+ When they run. P_PredictPlayer returns at once if singletics, demoplayback, no pawn, not the console player,
+ not PST_LIVE, !netgame, or already predicting (p_user.cpp:1486-1496), and again if gametic == maketic
+ (1498-1503). No cvar is tested: cl_noprediction is declared (p_user.cpp:109) and never read; cl_predict_specials
+ only gates line specials (p_spec.cpp:401); the cl_rubberband_* cvars only shape the correction (1564-1616).
+ P_UnPredictPlayer does nothing unless CF_PREDICTING is set (p_user.cpp:1636). Callers, all in TryRunTics:
+ d_net.cpp:1960-1961 and 2002-2003 (undo then redo, when no tic can run but a tic of time passed), 2017 (undo,
+ before the real tics), 2038 (predict, after them). No other caller in src.
+ Single player: netgame is false (i_net.cpp:1020-1022; also for -host 1, i_net.cpp:711-714), so neither function
+ ever does anything. Demo playback: same.
+
+ Which bytes. The pawn: one memcpy from &act->snext to the end of the object, sized from the class
+ (p_user.cpp:1513 save, 1670 restore). snext is the first AActor member (actor.h:1108-1109), __Pos the next
+ (1110), and OverrideAttackPosDir, AttackPos/Pitch/Angle/Roll, the AttackDir pointer, OffhandPos/Pitch/Angle/Roll,
+ the OffhandDir pointer and HmdPosition are the last members (1652-1669). So position, angles, velocity, every
+ VR field, both function pointers and all script fields of the pawn are covered. It is a raw copy, not a list.
+ The player_t: a field list, player_t::CopyFrom (279-376), which copies crouching and crouchfactor (356-358) and
+ does not mention PlayInVR (grep of p_user.cpp finds PlayInVR only at 1946, the script export). camera,
+ settings_controller, inventorytics and InvSel are deliberately kept across the restore (1648-1660, 1722-1723).
+
+ Where the renderer's writes fall. Each main-loop pass is TryRunTics, then D_Display (d_main.cpp:1314, 1319).
+ TryRunTics ends with the pawn predicted (netgame, tics outstanding) or not. D_Display then renders
+ (d_main.cpp:1071), which runs the three SetUp writers. So the writes land on the predicted pawn, after the
+ backup was taken. The next pass that runs real tics first copies the backup over them (d_net.cpp:2017).
+
+ What the playsim reads on the VR player's own machine.
+ - Netgame: G_Ticker, WorldTick and weapon code see the hand fields, OverrideAttackPosDir, the room-scale
+   position change and the real-crouch values as they were at the last frame rendered with no prediction
+   outstanding; for a pawn only ever rendered while predicted, the creation defaults (zero, false, null
+   pointers). PlayInVR is the live value (true in a headset). The predicted tics themselves also start from the
+   restored state, so no playsim code sees the live pose while the machine predicts.
+ - Single player: no backup, no restore. The tics read what the previous frame's render wrote, at most one
+   frame old. Unaffected.
+
+ Corrections made to the report for Part 2
+ P2-1  Single player was one closing sentence in §7.4. Now: a bold paragraph under the go/no-go table, a bold
+       paragraph in §7.4 with the lines above, a note in rows 12 and 14, in rule 4, at the head of §12, in the
+       closing rule and at the top of §7.5.
+ P2-2  §7.4 said the hand fields "lie inside that range (actor.h:1109, 1652-1668)". Now says it is one raw copy,
+       with snext first (1108-1109), the position next (1110) and the hand fields last (1652-1669).
+ P2-3  §7.4 "prediction is skipped when ..." now also names demo playback and says no cvar switches it off.
+ P2-4  F35 above: the line cited for "lowtic reaches maketic" was the demo-playback branch.
+ P2-5  ADDITION (this reader's own claim; not yet checked by anyone else). Because PlayInVR is not rolled back,
+       the PlayInVR branches do not depend on prediction timing at all: the value is true on the VR player's
+       machine and false for that player on every other machine (d_player.h:502), on every tic. The first stock
+       punch that connects sets the pawn's Angle on the other machines and not on the owner's
+       (stateprovider.zs:402-407, weaponfist.zs:81-86; vanilla_melee_attack defaults to false, g_game.cpp:133),
+       and yaw is in the consistency value (g_game.cpp:1416). Same split for A_SetAngle/A_SetPitch
+       (p_actionfunctions.cpp:2907-2910, 2938-2941) and the 180 turn (player.zs:1349-1359). The report's row 14
+       said "when it bites depends on prediction timing"; that is true of the hand-aim branches only. Row 14, a
+       new bullet in §7.4 and "Not settled" row 1 now say so.
+ P2-6  "Not settled" row 3 (how often a frame is rendered unpredicted) stays not settled. Added the reason the
+       code cannot answer it: a non-arbitrator shifts its own tic clock against the arbitrator's
+       (d_net.cpp:1316-1391), so the gap between gametic and maketic is not fixed by the counts rule alone.
+ Walls table: the row the second reader added ("Hand aim and room-scale movement that keep working on the
+ owner's machine while it predicts") is supported as written. §7.5: the reason for reading in RenderOverlay and
+ not UiTick is supported (UiTick runs in G_Ticker after d_net.cpp:2017; RenderOverlay is called from
+ DrawTopStuff, shared_sbar.cpp:1207-1234, after RenderView in the same D_Display). The example was not compiled.
+
+PART 3: GO/NO-GO TABLE AND THE TEN RULES, READ AS A MODDER
+ Go/no-go: 20 rows read against the code. Verdict words unchanged. Rows 12, 13, 14 reworded (single player;
+ "not compiled"; PlayInVR). One paragraph added under the table for single player. No WALL became a non-wall
+ and no EXISTS became non-existent.
+ Rules: each rule's citations were opened.
+  1  holds (zcc_parser.cpp:477; zcc_compile.cpp:954-983, 2500-2503, 900-903).
+  2  holds.   3  holds.
+  4  holds for netgames and demos. Reworded: stale or zero on the owner's machine too while predicting; works in
+     single player.
+  5  holds.
+  6  holds; c_cvars.h line fixed (F27).
+  7  CHANGED. It said only the play list is seeded from the host. StaticClearRandom seeds both lists from rngseed
+     (m_random.cpp:305-317), as §5 of the report already says. Now: both are seeded from the host's seed; only
+     the play list is saved and rolled back; ui code runs a different number of times per machine.
+  8  holds.   9  holds.   10 holds.
+  Closing rule: "the game it runs in is not [sync-safe]" -> "a netgame it runs in is not ... Single player is not
+  affected."
+  New lead-in to §12 says which rules cannot desync a single-player game and why.
+ No rule had to be marked "not settled".
+
+NOT DONE / LIMITS
+ - Nothing compiled, nothing run, no two-machine session. The §7.5 example is still uncompiled.
+ - DEM table citations were verified by script; payload descriptions were not re-derived.
+ - Long ranges were read head and tail unless the claim needed the middle.
+ - P2-5 is a new claim from one reader's code reading.
+ - One slip: a read-only `git status` was run once in /home/claude/rs_enginesurvey (output discarded), against
+   the brief's "no git" rule. No other git command was run and no file other than the report and this log was
+   edited.
