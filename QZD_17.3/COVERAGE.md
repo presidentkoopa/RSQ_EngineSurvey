@@ -42,7 +42,7 @@ fully covered.
 | 6 | Sound and music | **covered** | `18_SOUND_MUSIC` (SNDINFO, SNDSEQ, reverbs, every script sound function, channels and flags, the listener in VR, music, and what the Quest OpenAL and ZMusic builds contain). Checked: `verification/18_corrections.log`. | Listening checks on a device: see its "Not settled" section. Two HACK entries are code reading only. | done |
 | 7 | HUD and UI | **partly** | Psprite layers, hand-attached HUD models and layer ownership: `11_HUD_MODELS`, `00_CAPABILITIES` §2, `99_OVERLOOKED` §1-§2. | SBARINFO, ZScript status bars, `Screen` drawing, fonts, MENUDEF, ZScript menus, option menus in VR. `Screen.Draw` and SBARINFO appear in no report. | `19_HUD_UI` |
 | 8 | Maps and level features | **missing** | Slopes, 3D floors and polyobjects are mentioned as obstacles in `05`, `07`, `09`. | UDMF, line and sector specials, ACS and its bridge to ZScript, 3D floors, slopes, polyobjects, portals, MAPINFO, TERRAIN, level post-processing. ACS and TERRAIN appear in no report. | `20_MAPS_LEVELS` |
-| 9 | Input | **partly** | Buttons in the ticcmd and per-hand buttons: `00_CAPABILITIES` §1, `02_VEHICLES` §3. Free input bits: `99_OVERLOOKED` §3-§4. | KEYCONF, aliases, custom buttons, `InputProcess`, how VR controller buttons map to binds. KEYCONF appears once, in the melee deep dive. | `21_INPUT` |
+| 9 | Input | **covered** | `21_INPUT` (the ticcmd and every button bit, KEYCONF, binds, input events, and the Quest controller traced control by control to the key or ticcmd field it becomes). Checked: `verification/21_corrections.log`. | One device confirmation (first-launch binds) and cinema mode on device: see its "Not settled" section. | done |
 | 10 | Netplay and sync rules for mods | **partly** | The melee deep dive, Part One, has netplay primitives. `consoleplayer` warnings are scattered through `01`, `02`, `03`, `05`, `06`, `10`. | One place that states the rules: what runs on every machine, what is local, `ui` versus `play`, netevents, random numbers, hand poses in a netgame. | `22_NETPLAY_SYNC` |
 | 11 | Save games | **covered** | `23_SAVEGAMES` (the save format, what serializes by type, load hooks, what a mod update does to old saves, VR state, save and config paths on Quest). Checked: `verification/23_corrections.log`. | Device checks only: see its "Not settled" section. | done |
 | 12 | CVars | **covered** | `24_CVARS` (CVARINFO, flags, the script API and its write rule, netplay, all 59 `vr_` cvars with their Quest readers, config and command line on Quest). Checked: `verification/24_corrections.log`. | Device checks only: see its "Not settled" section. The two bundled mods' own lumps were not read. | done |
@@ -54,7 +54,7 @@ fully covered.
 | 18 | Game flow: intermissions, cutscenes, services, bots | **missing** | None. | `screenjob.zs`, intermission scripts, the `Service` class for mod-to-mod calls, level changes, bots. | `30_GAME_FLOW` |
 | 19 | Model looks | **covered** | `12_MODEL_LOOKS` (30 capabilities, §0-§19). Its five device checks in §19 are still open. | Nothing in the source reading. The citation check (step 3) has not been run on it yet. | none |
 
-**Count:** 6 covered, 10 partly, 3 missing.
+**Count:** 7 covered, 9 partly, 3 missing.
 
 ---
 
