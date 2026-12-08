@@ -1,0 +1,180 @@
+13_ACTORS.md - independent citation check, round 2
+Date: 2026-12-08
+Report: /home/claude/rs_enginesurvey/QZD_17.3/surveys/13_ACTORS.md (3,819 lines before fixes, 3,846 after)
+Engine: /home/claude/engines/qzd (tag qzd17.3). Wrapper: /home/claude/engines/qzd_wrapper (tag qzd17.3).
+Upstream comparison: GZDoom g4.14.2 files fetched from raw.githubusercontent.com on this date
+(thingdef_data.cpp, constants.zs, weapons.zs, p_local.h, p_map.cpp, vmthunks_actors.cpp). The writer's
+copies in /home/claude/work/a13/up/ are byte-identical to the fetched ones for the files compared.
+
+COMPLETENESS
+- Report is byte-identical to what /home/claude/work/a13/assemble.py produces from t1-t3.md and frag/*.md
+  (re-assembled to /tmp and diffed: no difference). No earlier checker edits were present.
+- No {{...}} placeholders, no TODO/TBD/FIXME. Every section has content (the empty ones are parent
+  headings with subsections). Every table the intro promises is present.
+
+CITATION COUNTS
+- Citations in non-generated prose and hand-written tables: 984 before fixes (writer's audit.py, which
+  also counts the enum and deprecated-flag fragments: 1104). After fixes: 1023. Unresolved: 0.
+- QuestZDoom: citations in the whole report: 1 (it fell in the sample).
+- Sample: 40, python3 random.seed(13); random.sample(range(984), 40).
+- Result: OK 39, OFF 0, WRONG 1, MISSING 0. Not more than 2 OFF/WRONG, so no full audit was required.
+  A cheap mechanical pass over all 984 (does the backticked name just before each citation appear in
+  the cited lines?) flagged 59; every one was opened and all are subject-of-sentence false alarms.
+
+SAMPLED CITATIONS (doc line, citation, verdict)
+S1  91   p_mobj.cpp:4975-5000                 OK
+S2  108  p_map.cpp:4784-4800                  OK
+S3  172  thingdef_data.cpp:84-112             OK
+S4  184  actor.h:329                          OK
+S5  638  thingdef_data.cpp:83                 OK
+S6  677  weapons.zs:100                       OK
+S7  805  thingdef.h:272                       OK
+S8  1278 doombase.zs:191                      OK
+S9  1279 engine/base.zs:788                   OK
+S10 2117 dthinker.cpp:83-86                   OK
+S11 2125 p_mobj.cpp:4545-4570                 OK
+S12 2136 p_mobj.cpp:5027-5040                 OK
+S13 2187 p_mobj.cpp:4041-4140                 OK
+S14 2190 p_mobj.cpp:4344                      OK
+S15 2261 actor.zs:458                         OK
+S16 2268 p_mobj.cpp:518-521                   OK
+S17 2270 p_mobj.cpp:4510                      OK
+S18 2550 actor.zs:513                         OK
+S19 2786 vmthunks_actors.cpp:1498             OK
+S20 3012 p_trace.cpp:635-658                  OK
+S21 3151 p_map.cpp:4888-4910                  OK
+S22 3178 p_sight.cpp:888-905                  OK
+S23 3258 p_actionfunctions.cpp:1782           OK
+S24 3285 actor.zs:736                         OK
+S25 3287 vmthunks.cpp:2456                    OK
+S26 3409 attacks.zs:442-453                   OK
+S27 3465 p_mobj.cpp:7178                      OK
+S28 3536 p_map.cpp:4807                       OK
+S29 3554 actor.zs:205                         OK
+S30 3557 actorptrselect.cpp:65                OK
+S31 3561 actorptrselect.cpp:82-84             OK
+S32 3626 thingdef_parse.cpp:403-430           OK
+S33 3630 p_actionfunctions.cpp:3073-3084      OK
+S34 3646 statnums.h:51                        OK
+S35 3648 actor.h:1238                         OK
+S36 3661 thingdef_parse.cpp:403-430           OK
+S37 3662 thingdef_properties.cpp:707          WRONG: line is right, claim "1 + 5 ints for Args" is false; spec Iiiii is 1 required + 4 optional = 1 to 5 ints
+S38 3708 p_mobj.cpp:4151                      OK
+S39 3710 p_mobj.cpp:2051-2151                 OK
+S40 3762 QuestZDoom:.../QzDoom_OpenXR.cpp:392 OK (OpenXRDeviceMode::Vibrate -> QzDoom_Vibrate -> TBXR_Vibrate)
+
+GENERATED TABLE ROWS (20 each, read against the declaration and binding lines)
+- Flags (flags_main, 287 rows), seed 1301: THRUGHOST, NOBLOCKMONST, ALLOWTHRUBITS, INFLOAT, ALWAYSTELEFRAG,
+  DONTTHRUST, STOPRAILS, PAINLESS, DONTHARMSPECIES, MAP07BOSS2, STEALTH, COUNTITEM, NOTDMATCH, WEAPONSPAWN,
+  FULLVOLSEE, ROLLSPRITE, XFLIP, CASTSPRITESHADOW, ISOMETRICSPRITES, BOUNCEAUTOOFFFLOORONLY. 20/20 OK.
+- Properties (props_native 86 + props_script 80), seed 1302: bouncetype, paintype, deathtype, gravity,
+  projectile, powerup.colormap, player.soundclass, MeleeDamage, ReactionTime, Radius, YScale,
+  WallBounceSound, DeathSound, CrushPainSound, BounceCount, MinMissileChance, MissileChanceMult,
+  MaxSlopeSteepness, VSpeed, VisiblePitch. 20/20 OK.
+- actor.zs fields (217), seed 1303: Tracer, DamageSource, Pos, FloatSpeed, FloorClip, meleethreshold,
+  lastpush, VelY, SpriteOffset, WorldOffset, RenderRadius, PoisonPeriodReceived, RadiusDamageFactor,
+  UseSound, Score, activationtype, DesignatedTeam, TelefogDestType, BloodType3, FastSpeed. 20/20 OK.
+- actor.zs methods (methods table), seed 1303: ClearCounters, GetDropItems, A_KillChildren,
+  FindStateByString, LookForTid, A_Face, A_ClearLastHeard, LinkToWorld, Vec2Angle, PitchFromVel,
+  A_UnSetFloorClip, A_StartSound, DisplayNameTag, A_SetSpriteAngle, A_FadeTo, A_OverlayScale,
+  A_OverlayRenderStyle, GetPointer, A_TransferPointer, GetPlayerInput. 20/20 OK.
+
+CHALLENGED CLAIMS (read in the code)
+(a) Lifecycle order BeginPlay (in ConstructActor, p_mobj.cpp:4943-4950; map things after mapthing data,
+    :6260) -> PostBeginPlay (dthinker.cpp:610) -> WorldThingSpawned (AActor::CallPostBeginPlay,
+    p_mobj.cpp:5148-5152) -> Tick (dthinker.cpp:620) -> Die (CallDie p_interaction.cpp:1614; native Die
+    target, WorldThingDied :419, kill scripts) -> Destroy: script OnDestroy, native OnDestroy
+    (WorldThingDestroyed, unlink), thinker removal (dobject.cpp:318-334). HOLDS, except one sentence:
+    "a spawn made outside the loop (WorldTick, player command, net event) waits for the next tic" is
+    WRONG. WorldTick (p_tick.cpp:171) and P_PlayerThink (:168) run before RunThinkers (:173), net
+    commands run in G_Ticker before P_Ticker (g_game.cpp:1381, :1436); CreateThinker sets OF_JustSpawned
+    (g_levellocals.h:431) so the actor sits in a fresh list, and the fresh pass (dthinker.cpp:152-160)
+    gives it PostBeginPlay, WorldThingSpawned and Tick that same tic. Fixed.
+(b) STAT_ values 0-5, 32-42, 70, 90, 100-105, MAX 127; ZScript enum lacks STAT_VISUALTHINKER;
+    statnums.h identical to upstream; per-tic order (P_Ticker steps, RunThinkers normal pass then fresh
+    passes, then light/effect walk) all HOLD.
+(c) BlockThingsIterator: square box of cells, no distance test, includes caller, portal-aware through
+    CollectConnectedGroups, ignorerestricted unused, position.z = radius. ActorIterator: tid & 127 chain,
+    tid 0 returns nothing. ThinkerIterator: default walks lists 32-127 including fresh lists, IsKindOf on
+    every thinker. All HOLD (p_maputl.cpp:891-1158, actor.h:1682-1724, dthinker.cpp:936-1046).
+(d) LineTrace: TRF_ values 1..4096; TRF_USEWEAPON uses AttackPos/OffhandPos and AttackDir/OffhandDir only
+    when OverrideAttackPosDir; with non-zero offsetforward/offsetside the start accumulates on an
+    uninitialised DVector3 (vectors.h:359 "= default") and fromPos is never added. HOLDS. LineAttack: the
+    hand override is unconditional for a VR pawn, LAF_ISOFFHAND selects offhand pos/dir/weapon/haptic
+    channel; same unset-vector bug on tempos. HOLDS. ALF_IGNORENOAUTOAIM: the "fork" mark is true only for
+    the ZScript name; the C++ flag and the thunk clearing are upstream (verified against upstream
+    p_local.h:315, vmthunks_actors.cpp:1167). Note clarified.
+(e) SpawnPlayerMissile VR: autoaim runs, then position replaced by hand, direction from AttackDir with the
+    original angle, offsets along the hand axes, y/z dropped unless use_action_spawn_yzoffset, haptic only
+    after the spawn check passes. HOLDS. Added one code-reading edge case (nofreeaim / no freelook and no
+    target: pitch 0 is fed to the hand mapping, which subtracts the pawn pitch, hw_vrmodes.cpp:402).
+(f) Fork-added items, compared with fetched upstream g4.14.2 files: no actor flag, no actor property
+    (thingdef_data.cpp differs only by an #include and the DecalBase struct registration;
+    thingdef_properties.cpp identical). Weapon flagdefs OffhandWeapon, NoHandSwitch, TwoHanded,
+    NoAutoReverse: fork (absent upstream). Constants TRF_ISOFFHAND, TRF_USEWEAPON, LAF_ISOFFHAND,
+    ALF_ISOFFHAND, SXF_RELATIVETOWEAPON, FPF_ISOFFHAND, CVF_RELATIVETOWEAPON, RGF_ISOFFHAND: fork. MISSED by
+    the report: Weapon script property UseRange (weapons.zs:36, :76, :121) is fork. FPF_ISOFFHAND is never
+    read anywhere. Both added.
+(g) Hard limits: actors no cap, statnum 0-127 clamp, 32-127 tick, 70-90 user, tid hash 128, args 5,
+    MAXPLAYERS 8, SpawnID 0-65535, DoomEdNum -1..32767, frames 29, sprite 4 chars, loop guard 300000,
+    jump offset 0-32767, VisibleToPlayerClass 20: HOLD. Three rows wrong or loose: Args "1 + 5 ints"
+    (is 1 to 5); random duration "both ends clamped to 0..32767" (minimum clamped to 0..32767, span to
+    0..65535, so up to 98302); speed "5000 in horizontal movement" (5000 is on the full 3D velocity
+    length). Fixed.
+(h) 0-tic loop guard: counter 300000 in AActor::SetState (p_mobj.cpp:538-548), loop while tics == 0
+    (:630), prints "Infinite state loop", nulls state, destroys actor; weapon layer guard p_pspr.cpp:517-529
+    destroys the layer. HOLDS.
+
+GO/NO-GO AND WALLS (5 most-used claims)
+1. Row 16 BlockThingsIterator "square of cells, no distance test": HOLDS.
+2. Row 21 LineTrace from the hand EXISTS only for zero offsets: HOLDS.
+3. Row 29 / wall: new on an actor class aborts the VM: HOLDS (codegen_doom.cpp:1023-1027).
+4. Row 6 / wall: DoomEdNum/SpawnID/ConversationID not settable in a ZScript class body: HOLDS (CAT_INFO
+   skipped at zcc_compile_doom.cpp:747; unknown property error at :772).
+5. Wall "State durations above 32767 tics": NOT A WALL. The written duration is int16, but AActor::tics is
+   int32 (actor.h:1189), SetState assigns tics before calling the action (p_mobj.cpp:573, :613), and
+   A_SetTics sets self.tics to any int from an actor state (p_actionfunctions.cpp:3958-3962). Row removed
+   from the walls table; §8.6 and §15 now say so.
+
+EXAMPLE CHECK
+All code examples use names that exist at the tag: meta/property syntax, FindState, SetState,
+InStateSequence, CurState (actor.zs:135), bDestroyed (base.zs:762), ThinkerIterator.Create, ChangeStatNum,
+STAT_USER, Level.CreateActorIterator, BlockThingsIterator.Create/thing/position, Sector.thinglist/snext,
+LineTrace, FLineTraceData, TRF_THRUSPECIES, TRF_USEWEAPON, TRACE_HitActor (global enum doombase.zs:260
+and struct enum actor.zs:38), OverrideAttackPosDir, LineTracer.Trace/Results/TraceCallback, TRACE_Skip,
+TRACE_Stop, TIER_Middle, Line.ML_BLOCKEVERYTHING (mapdata.zs:190), Level.PointInSector (doombase.zs:514).
+
+FIXES (before -> after, one line each)
+1. §1 fact 11: "six bit constants (§11, §13) and four `Weapon` flags (§3.5)" -> "... and on `Weapon` four flags and one script property, `UseRange` (§3.6)".
+2. §3.6: added bullet "Weapon property: one. Weapon.UseRange ..." (read only by the hand use check when use_mode > 0, default 0; p_map.cpp:105, :6168-6187).
+3. Intro: "report 26, which is not written yet" -> "report 26 (`26_PHYSICS`)".
+4. §7.1: "A spawn made outside the loop (from WorldTick, a player command, a net event) waits for the next tic's loop" -> same-tic for spawns before RunThinkers; only spawns after RunThinkers or while paused wait.
+5. §8.1 Duration row: "both bounds are clamped to 0..32767" -> "the lower bound is clamped to 0..32767 and the span b - a to 0..65535, so a random duration can reach 98302".
+6. §8.6: "Duration is a signed 16-bit value: at most 32767 tics" -> same plus "caps the written duration only; A_SetTics(n) in the state's action gives any positive length" with citations.
+7. §9.4: "message ... can be printed, depending on a compatibility argument" -> "printed only when cvar vm_warnthinkercreation is on (default off); the compiler always passes 1 (codegen.cpp:5924)".
+8. §3.4: added the reading for dummy flag names in a ZScript Default block (compile, do nothing; FASTER/FASTMELEE/EXPLODEONDEATH warn).
+9. §11.3 ALF_IGNORENOAUTOAIM note: "**fork.** Cleared by the script thunk helper" -> "**fork** only as a ZScript name: the C++ flag and the clearing are upstream ... so it has no effect from script".
+10. §13.3 FPF_ISOFFHAND note: "**fork**" -> "**fork.** Declared and never read ...; A_FireProjectile picks the hand from bOffhandWeapon (stateprovider.zs:245-247)".
+11. §13.3: added bullet on autoaim in VR and the nofreeaim pitch edge case (code reading).
+12. §15 Args: "1 + 5 ints for Args" -> "1 to 5 ints for Args".
+13. §15 State duration: "-1, or 0 to 32767 tics" -> "... as written; A_SetTics in the state's action sets any int" (+ actor.h:1189, p_actionfunctions.cpp:3958-3962).
+14. §15 Random duration: "clamps both ends to 0..32767 first" -> "clamps the minimum to 0..32767 and the span to 0..65535" (+ info.h:151).
+15. §15 Speed per tic: "5000 units, enforced in horizontal movement" -> "5000 units on the length of the full 3D velocity, clamped at the top of horizontal movement".
+16. Walls: removed row "State durations above 32767 tics | 16-bit field" (not a wall, see fix 6).
+17. Not settled: rows 3 (new-thinker message) and 10 (dummy flags in ZScript) removed as settled; note added under the table.
+18. Conflicts: row 3 now says FPF_ISOFFHAND is declared but never read; added rows 6 (15_EVENTS) and 7 (28_GAMEPLAY_CLASSES); closing sentence updated and notes agreement with 26_PHYSICS.
+
+AGREEMENT WITH 26_PHYSICS AND 28_GAMEPLAY_CLASSES
+- 26: Tick step order, the 5000 clamp on 3D velocity (p_mobj.cpp:2107-2111), NOINTERACTION path, idle
+  actor cost: agree with 13 (13's 5000 wording tightened to match the source).
+- 28: VR hand override for LineAttack/SpawnPlayerMissile, offsets dropped without
+  use_action_spawn_yzoffset, ALF_CHECKCONVERSATION skipping the override, haptics, the four weapon flags,
+  FPF_ISOFFHAND never read: agree. One difference on UseRange, settled from source (below).
+
+CORRECTIONS FOR OTHER REPORTS (not edited)
+- 15_EVENTS.md §5.2 Gotchas: wrong "`WorldThingSpawned` is one tic late for anything spawned outside the thinker loop (for example from `WorldTick` or `NetworkProcess`)"; right "It fires in the same tic: such a spawn is in a fresh list when RunThinkers starts, and the fresh pass gives it PostBeginPlay, WorldThingSpawned and its first Tick after all older thinkers; only spawns after RunThinkers or while paused wait a tic"; p_tick.cpp:166-173, g_levellocals.h:431, dthinker.cpp:83-86, :152-160, p_mobj.cpp:5148-5152, g_game.cpp:1381, :1436.
+- 28_GAMEPLAY_CLASSES.md §2.3 table row and §7.6 row `Weapon.UseRange` (and its Not settled row "Main-hand Weapon.UseRange"): wrong "the native reads the **offhand** weapon's value, else 48"; right "the hand use check reads the main-hand weapon's value (p_map.cpp:6176, :6297) and then the offhand weapon's (:6185, :6306), 48 for an empty hand, and runs only when OverrideAttackPosDir and use_mode > 0 (default 0, p_map.cpp:105, :6168, :6289)".
+
+VERDICT
+Fit to publish after these fixes. One false WALL was removed; one lifecycle timing sentence and four
+limit/flag details were corrected; two Not settled rows were settled from source.

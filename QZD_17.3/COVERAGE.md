@@ -34,7 +34,7 @@ fully covered.
 
 | # | Area | Status | Where it is covered now | What is missing | Report to write |
 |---|---|---|---|---|---|
-| 1 | Actors: flags, properties, states, thinkers, iterators, tracers | **partly** | Iterators and tracers as used by mechanics: `00_CAPABILITIES` §3, `01_MELEE` §3, `05_GRAPPLE_ROPES` §3, `06_GRAB_INTERACTION` §3, `10_TIME` §3 | No list of actor flags, properties or state rules. No thinker list or stat numbers. `ActorIterator` appears only in the melee deep dive. | `13_ACTORS` |
+| 1 | Actors: flags, properties, states, thinkers, iterators, tracers | **covered** | `13_ACTORS` (every actor flag and property, every `Actor` field and method, the lifecycle, states, thinkers and stat numbers, iterators, tracing, spawning, hard limits). Checked: `verification/13_corrections.log`. | Device checks only: see its "Not settled" section. | done |
 | 2 | ZScript language and VM limits | **covered** | `14_ZSCRIPT_LANGUAGE` (version ceiling and gates, types, structs, arrays and maps, function pointers, scopes, keywords, VM limits, every declaration in `base.zs`, DECORATE and ACS bridges). Checked: `verification/14_corrections.log`. | Items that need a compile or a device: see its "Not settled" section. | done |
 | 3 | Events: every hook, netevents, ordering | **covered** | `15_EVENTS` (all 40 handler virtuals with call sites, registration, ordering, net events, Quest controller key events). Checked: `verification/15_corrections.log`. | Nine questions need a device; they are in its "Not settled" section. | done |
 | 4 | Rendering a mod can drive | **covered** | `16_RENDERING_WORLD` (the Quest backend, sprites, TEXTURES, ANIMDEFS, GLDEFS world blocks, dynamic lights, sector colour and fog, skies, portals, script-driven texture changes) with `12_MODEL_LOOKS` for models. Checked: `verification/16_corrections.log`. | Device checks only: see its "Not settled" section. | done |
@@ -54,7 +54,7 @@ fully covered.
 | 18 | Game flow: intermissions, cutscenes, services, bots | **missing** | None. | `screenjob.zs`, intermission scripts, the `Service` class for mod-to-mod calls, level changes, bots. | `30_GAME_FLOW` |
 | 19 | Model looks | **covered** | `12_MODEL_LOOKS` (30 capabilities, §0-§19). Its five device checks in §19 are still open. | Nothing in the source reading. The citation check (step 3) has not been run on it yet. | none |
 
-**Count:** 11 covered, 6 partly, 2 missing.
+**Count:** 12 covered, 5 partly, 2 missing.
 
 ---
 
