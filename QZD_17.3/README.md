@@ -3,7 +3,9 @@
 A teardown of emawind84's QuestZDoom (tag `qzd17.3`) answering one question per topic:
 **what can we build as a mod on this exact engine, and how?**
 
-Eleven reports, every capability claim cited to `path:line` in the engine source. Nothing here
+Thirty-one reports plus a melee deep dive, every capability claim cited to `path:line` in the engine
+source or, for the Quest native VR layer, in the wrapper repo `github.com/emawind84/QuestZDoom` at tag
+`qzd17.3` (cited with the prefix `QuestZDoom:`). Nothing here
 is a feature request — it is what the shipped engine already does, and exactly where it stops.
 
 **This is an index, not a wiki.** Find your mechanic in the tables below, go to that section,
@@ -43,19 +45,26 @@ resolves, the tuning knobs, and the real function names.
 ### The five facts that shape every design here
 
 1. **Both hands are fully tracked**, plus the head — `AttackPos`/`AttackAngle`/`AttackPitch`/`AttackRoll`
-   and `OffhandPos`/`OffhandAngle`/`OffhandPitch`/`OffhandRoll`, `actor.zs:268-275`.
-   Gate every read on `OverrideAttackPosDir` (`actor.zs:276`).
+   and `OffhandPos`/`OffhandAngle`/`OffhandPitch`/`OffhandRoll`, `actor.zs:268-275`, written every frame
+   on Quest at `hw_openxrdevice.cpp:587-609`. Gate every read on `OverrideAttackPosDir` (`actor.zs:276`),
+   and treat a tic where it is false as "no sample" (it is false for a tic after a load, and after a
+   save with a picture, the default).
+   Units and conventions: [27_VR_LAYER](surveys/27_VR_LAYER.md) §5.
 2. **No velocity fields, 35 Hz sampling.** You difference positions yourself. Test the *chord*
    between samples, never the point, or fast motion passes through targets.
 3. **Collision is an axis-aligned square, not a cylinder**, and it cannot be rotated
-   (`p_map.cpp:1417-1419`).
-4. **Haptics have no ZScript binding — but two back doors work today.** `LineAttack` with
-   `LAF_NOINTERACT|LAF_ISOFFHAND` gives a clean per-hand thump (`p_map.cpp:4764-4769`);
-   `A_QuakeEx` gives a shapeable envelope with the VR camera shake off by default
-   (`r_utility.cpp:1085-1091`, `:116`) — but **pass `damrad = 0`** or it shoves the player.
-   Both in [99_OVERLOOKED §1a](surveys/99_OVERLOOKED.md).
-5. **Script cannot move the VR view.** Pitch and roll are overwritten from the HMD every frame
-   (`hw_entrypoint.cpp:143`). Screen shake and camera kick are walls, not choices.
+   (`p_map.cpp:1418-1420`).
+4. **Haptics are real on Quest but have no ZScript binding — four back doors work today.** `LineAttack`
+   with `LAF_NOINTERACT|LAF_ISOFFHAND` gives a per-hand thump (`p_map.cpp:4764-4769`; define your own
+   invisible puff, one is always spawned); `SpawnPlayerMissile` gives the same pulse with a real
+   projectile; `A_QuakeEx` gives a shapeable envelope with the VR camera shake off by default
+   (`r_utility.cpp:1085-1091`, `:116`) — but **pass `damrad = 0`** or it shoves the player; and setting
+   `player.bonuscount` gives a both-hands tick. All four, checked against the Quest path, in
+   [27_VR_LAYER §8.4](surveys/27_VR_LAYER.md).
+5. **Script cannot pitch or roll the VR view.** Pitch and roll are overwritten from the HMD every frame
+   (`hw_openxrdevice.cpp:740-741`, via `hw_entrypoint.cpp:143`). Screen shake and camera kick are walls,
+   not choices. Yaw can be snapped (`Angle = x; player.resetDoomYaw = true`) and the view position can
+   be moved: [27_VR_LAYER §9](surveys/27_VR_LAYER.md).
 
 ---
 
@@ -211,12 +220,16 @@ Cost: **S** an afternoon · **M** a few days · **L** a week or more
 Every report was told to name the missing piece behind a WALL. These came up most:
 
 1. **A ZScript binding for `VRMode::Vibrate`** (`hw_vrmodes.h:94`). Named by five reports as the
-   highest-value addition. The implementation already exists and is cvar-gated — this is a
+   highest-value addition. The implementation already exists and works on Quest — this is a
    thunk, not a feature. Something like `PlayerInfo.Vibrate(hand, duration, intensity)`:
-   additive, default-inert, useful to every mod.
+   additive, default-inert, useful to every mod. Note that haptics are already reachable four ways
+   without it (`LineAttack`, `SpawnPlayerMissile`, `A_QuakeEx`, `player.bonuscount`;
+   [27_VR_LAYER §8.4](surveys/27_VR_LAYER.md)); the binding would replace those hacks with a chosen
+   duration and strength.
 2. **A script-settable view-angle offset applied after the HMD pose is read.** Unlocks screen
    shake, camera kick, vehicle and mech feel, dash roll — currently all walls.
-3. **A mod-settable gate on the two-hand stabilisation condition** (`gl_openvr.cpp:1717`).
+3. **A mod-settable gate on the two-hand stabilisation condition** (Quest:
+   `QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:131-142`; PC: `gl_openvr.cpp:1717`).
 4. **Per-actor interpolation stretch** — would make slow-motion smooth instead of strobing.
 5. **Runtime geometry creation** — breaking through walls, real rope rendering.
 
@@ -226,14 +239,16 @@ Every report was told to name the missing piece behind a WALL. These came up mos
 
 From `00_CAPABILITIES.md` §0, and it takes five minutes:
 
-1. Confirm whether the target binary was built with `USE_OPENVR`, `USE_OPENXR`, or neither.
-   On PC the OpenXR path **is not compiled at all** (`USE_OPENXR` is defined only in
-   `mobile/Android_src.mk:15`), and OpenVR is off by default (`src/CMakeLists.txt:418`).
+1. The Quest build is settled: it is OpenXR (`USE_OPENXR` is defined in `mobile/Android_src.mk:15`), and
+   its hand poses are filled by the wrapper (`QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:147-195`).
+   Only for a PC build, check whether it was built with `ENABLE_OPENVR`: on PC the OpenXR path **is not
+   compiled at all**, and OpenVR is off by default (`src/CMakeLists.txt:418`).
 2. Print `AttackPos` and `OffhandPos` from `DoEffect` for a few tics in the real build. They
    must move, and they must differ from each other. If they are equal you are on the non-VR
-   fallback and every hand-driven design here reads the viewpoint instead of a hand.
+   fallback and every hand-driven design here reads the viewpoint instead of a hand. With a menu open
+   they are equal by design (the fallback is written every frame).
 
 ---
 
-*Surveyed against tag `qzd17.3` of github.com/emawind84/gzdoom. The engine was read, never
-edited. Where a report could not find something, it says so rather than guessing.*
+*Surveyed against tag `qzd17.3` of github.com/emawind84/gzdoom, and for the Quest native layer tag
+`qzd17.3` of github.com/emawind84/QuestZDoom. The engine was read, never edited. Where a report could not find something, it says so rather than guessing.*
