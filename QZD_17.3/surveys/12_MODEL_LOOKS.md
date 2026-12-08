@@ -1,7 +1,8 @@
 # 12 — How far a mod can push model looks (arcade edition)
 
 **Engine:** tag `qzd17.3` of `github.com/emawind84/gzdoom` (QuestZDoom; `wadsrc/static/zscript.txt:1` says
-`version "4.14.2"`). Read-only. Every `path:line` is repo-relative at that tag.
+`version "4.14.2"`). Read-only. Every unprefixed `path:line` is repo-relative at that tag; `QuestZDoom:`
+marks the Quest wrapper repo `github.com/emawind84/QuestZDoom` at tag `qzd17.3` (added 2026-12-08).
 
 **The question:** on a stock QZD 17.3 install, with only ZScript, DECORATE, MODELDEF, GLDEFS, TEXTURES,
 ANIMDEFS, TRNSLATE and assets, how far can a mod push the look of a model for an arcade game? What is
@@ -40,7 +41,7 @@ code does per frame and per eye.
 | 19 | Read or write a bone from ZScript | **WALL** | — | §9.4 |
 | 20 | Extra meshes that ride model 0's skeleton | EXISTS (`ModelsAreAttachments`) | S | §9.3 |
 | 21 | Decals on models | **WALL** | — | §14 |
-| 22 | A ZScript-drawn canvas texture as a model skin | EXISTS | S-M | §11 |
+| 22 | A ZScript-drawn canvas texture as a model skin | API EXISTS; unverified on Quest (corrected 2026-12-08; see 19_HUD_UI §10) | S-M | §11 |
 | 23 | A live camera texture as a model skin | EXISTS | L (a second scene render) | §11 |
 | 24 | Post-process shaders in VR | EXISTS for targets `beforebloom` and `scene` (per eye); `screen` never runs in VR | M per shader | §12 |
 | 25 | Post-process with scene depth or eye index | **WALL** | — | §12 |
@@ -75,11 +76,16 @@ code does per frame and per eye.
 5. **Everything is done twice in VR.** The eye loop re-runs the whole scene per eye
    (`src/rendering/hwrenderer/hw_entrypoint.cpp:145-208`), and bone matrices are computed inside the model
    draw (`models.cpp:567-575`), not cached. Bones, light gathering and draw calls all double.
-6. **Three player switches can turn your look off.** `gl_lights` defaults false (`src/g_cvars.cpp:76`),
-   `gl_customshader` can drop material shaders (`src/common/textures/hw_material.cpp:33`, `:136-152`), and
+6. **Four player switches can turn your look off.** `gl_lights` defaults false (`src/g_cvars.cpp:76`),
+   `gl_customshader` can drop material shaders (`src/common/textures/hw_material.cpp:33`, `:136-152`),
    `gl_custompost` can drop post-process shaders
-   (`src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp:902-908`). Every look needs a
-   fallback that still reads.
+   (`src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp:902-908`), and
+   `gl_sprite_distance_cull` (default 2000, `src/rendering/hwrenderer/scene/hw_sprites.cpp:763`) culls
+   models too, because its test runs before the model lookup (`hw_sprites.cpp:786-787`, lookup at `:885`).
+   (Fourth switch added 2026-12-08; see 16_RENDERING_WORLD, Conflicts item 3.) The stock light
+   definitions in `lights.pk3` are also not loaded by default (`autoloadlights` false,
+   `src/d_main.cpp:307`, `:2127-2132`); a mod's own GLDEFS lights are unaffected (added 2026-12-08; see
+   29_LUMPS, Conflicts item 5). Every look needs a fallback that still reads.
 
 ---
 
@@ -340,8 +346,11 @@ is looked up as a file (`src/common/textures/texturemanager.cpp:248-258`), so fu
 - Specular and PBR only show under dynamic lights (they live in the light loop,
   `wadsrc/static/shaders/glsl/material_normal.fp:69-128`), and lights default off (§8).
 - On the GLES backend (`vid_preferbackend 2`), every lit material uses the normal light shader
-  (`src/common/rendering/gles/gles_shader.cpp:262-263`). The source default backend is 0, full GL
-  (`src/common/rendering/v_video.cpp:97`; `src/posix/nosdl/glvideo.cpp:84-94`).
+  (`src/common/rendering/gles/gles_shader.cpp:262-263`). The source default backend is 0: the `gl` backend
+  (`OpenGLRenderer`) running on a GLES 3 context with `#version 310 es` shaders
+  (`src/common/rendering/v_video.cpp:97`; `src/posix/nosdl/glvideo.cpp:118-136`;
+  `src/common/rendering/gl/gl_shader.cpp:402-403`; `QuestZDoom:Projects/Android/jni/QzDoom/TBXR_Common.cpp:454-460`).
+  (Corrected 2026-12-08; see 16_RENDERING_WORLD, Conflicts item 1.)
 - `disablefullbright` exists to stop `+BRIGHT` from overriding the brightmap.
 
 **Quest cost: S** for brightmap/glowmap (one more texture fetch). **M** for specular/PBR (per-light math
@@ -492,8 +501,10 @@ attenuated by the surface normal (`hw_spritelight.cpp:266`). The `gl_light_model
 (`hw_models.cpp:47`) and read nowhere.
 
 **Global switch:** `gl_lights`, default **false** in source (`src/g_cvars.cpp:76`), checked once per frame
-(`src/d_main.cpp:410-415`). Whether QuestZDoom's launcher turns it on is not in this repo. Check it on the
-device, and build looks that survive with lights off.
+(`src/d_main.cpp:410-415`). The stock Quest launcher passes no cvar (`QuestZDoom:assets/commandline.txt:1`;
+the profiles add only `--supersampling`, `--msaa` and `-iwad`), so `gl_lights` stays false unless the
+player's config changes it. (Corrected 2026-12-08; see 16_RENDERING_WORLD, Conflicts item 2.) Build looks
+that survive with lights off.
 
 **Attaching lights.**
 
@@ -613,6 +624,11 @@ class: textures, shapes, text, lines, fills, clip rects (`base.zs:522-551`). Use
 a score display on a cabinet, a per-boss "heat" map. Every actor using the canvas shows the same image, so
 keep a small pool per boss.
 
+**Unverified on Quest** (corrected 2026-12-08; see 19_HUD_UI §10). The API exists, but in VR the canvas
+pass sets no viewport or 2D projection of its own (`src/common/rendering/hwrenderer/hw_draw2d.cpp:66-72`)
+and `Canvas.Dim` is dropped (`hw_draw2d.cpp:125-132`), so by code reading the drawing may land at the
+wrong size or place. Test on the device before building on a canvas skin.
+
 **Camera texture.** `TexMan.SetCameraToTexture(viewpoint, "RSCAM01", fov)`
 (`wadsrc/static/zscript/doombase.zs:30`). A mirror visor or a TV-head monster. Each one is a full extra
 scene render (`hw_entrypoint.cpp:392-410` (`canvasTextureInfo.UpdateAll` at `:395`)).
@@ -672,17 +688,24 @@ each eye's texture, which is fine for vignettes and color grades.
 
 - `A_SpawnParticle`, `A_SpawnParticleEx` with texture, style, roll (`actor.zs:1225-1226`).
 - `Level.SpawnParticle(FSpawnParticleParams)` (`doombase.zs:382-403`, `:560`). Flags in
-  `constants.zs:716-733`: `SPF_FULLBRIGHT`, `SPF_RELATIVE` (offsets follow the actor's angle), `SPF_ROLL`,
-  `SPF_REPLACE`, `SPF_NOTIMEFREEZE`, `SPF_FACECAMERA`, `SPF_STRETCHPIXELS`, and **`SPF_ALLOWSHADERS`**, which
-  lets a textured particle run its texture's material shader (`hw_sprites.cpp:1455`). Your hologram
-  shader works on sparks too.
+  `constants.zs:716-733`: `SPF_FULLBRIGHT`, `SPF_RELATIVE`, `SPF_ROLL`, `SPF_REPLACE`, `SPF_NOTIMEFREEZE`,
+  `SPF_FACECAMERA`, `SPF_STRETCHPIXELS`, and **`SPF_ALLOWSHADERS`**, which lets a textured particle run its
+  texture's material shader (`hw_sprites.cpp:1455`). Your hologram shader works on sparks too.
+  (Corrected 2026-12-08; see 17_PARTICLES_FX, Conflicts items 1-2.) The `REL` flags such as `SPF_RELATIVE`
+  are read only by `A_SpawnParticle` and `A_SpawnParticleEx` (`p_actionfunctions.cpp:1677-1700`,
+  `:1738-1761`); `Level.SpawnParticle` ignores them (`vmthunks_actors.cpp:2280-2287`). With the fork's
+  default `gl_billboard_faces_camera` true, `SPF_FACECAMERA` and `SPF_NOFACECAMERA` change nothing
+  (`hw_sprites.cpp:93`, `:415-418`).
 - `VisualThinker` (`wadsrc/static/zscript/visualthinker.zs:1-90`): a scriptable sprite with no actor
   overhead: position, velocity, scale, offset, roll, alpha, texture, translation, render style, light level,
   flip flags, and particle mode. Spawn with `VisualThinker.Spawn(...)` or `Level.SpawnVisualThinker`
-  (`doombase.zs:561`).
+  (`doombase.zs:561`). Two limits (corrected 2026-12-08; see 17_PARTICLES_FX, Conflicts item 3): it is
+  always drawn in the translucent list whatever its style (`hw_sprites.cpp:1704`), and it cannot be a
+  flat or wall sprite (`hw_sprites.cpp:376`, `:1461`).
 - Particle cap: `r_maxparticles` 4000 by default (`g_cvars.cpp:125`).
 - **Models never get the engine's sprite shadow** (`hw_sprites.cpp:953-957`). A blob shadow is a
-  `+FLATSPRITE` actor or VisualThinker under the model.
+  `+FLATSPRITE` actor under the model; a VisualThinker cannot lie flat (corrected 2026-12-08; see
+  17_PARTICLES_FX, Conflicts item 3).
 
 **Quest cost: S** per particle, **M** as counts grow (each is a quad in both eyes, translucent).
 
@@ -843,7 +866,8 @@ wounds, a canvas skin pool (§11).
 | Material shader | program switch + per-pixel ALU x2 eyes; compile at boot per define set | M |
 | Dynamic light on a model | CPU BSP walk + GPU per-pixel loop, per eye | M-L |
 | IQM skeleton | CPU bone math per draw per eye | M, scales with joints |
-| Canvas skin | offscreen pass when changed or bound | S-M |
+| Canvas skin | offscreen pass when changed or bound; unverified on Quest (§11) | S-M |
+| Distance cull | `gl_sprite_distance_cull` (default 2000) drops models past it before any cost (`hw_sprites.cpp:763`, `:786-787`); added 2026-12-08, see 16_RENDERING_WORLD Conflicts item 3 | saves |
 | Camera skin | full extra scene render | L |
 | Post-process shader | full-screen pass per eye | M each |
 | Particles / VisualThinkers | translucent quads, x2 eyes | S each, M in crowds |
