@@ -2490,10 +2490,12 @@ Friction and damage semantics are in `09_MOVEMENT` and `26_PHYSICS`.
 | `Level.SecretExitLevel(position)` | go to the secret map if it exists, else the normal one | `doombase.zs:554`; `g_level.cpp:871-883`, `:911-915` |
 | `Level.ChangeLevel(name, position, flags, skill)` | go to any map; empty name ends the game with the default end sequence | `doombase.zs:555`; `g_level.cpp:715-853` |
 | Specials 243 `Exit_Normal`, 244 `Exit_Secret`, 74 `Teleport_NewMap`, 75 `Teleport_EndGame` | the same from a line or ACS | `src/playsim/p_lnspec.cpp:1082`, `:1093`, `:1104`, `:1203` |
-| `Level.WorldDone()`, `Level.StartIntermission(type, state)`, `Level.StartSlideshow(name)`, `Level.SetInterMusic(map)` | intermission linkage | `doombase.zs:491`, `:494`, `:497`, `:502` |
+| `Level.WorldDone()`, `Level.StartIntermission(type, state)`, `Level.StartSlideshow(name)`, `Level.SetInterMusic(map)` | intermission linkage; `WorldDone()` is a no-op kept for old status screens (`src/g_level.cpp:1562-1566`) (corrected 2026-12-08; see 30_GAME_FLOW, Conflicts) | `doombase.zs:491`, `:494`, `:497`, `:502` |
 
 `ChangeLevel` flags (`wadsrc/static/zscript/constants.zs:1326-1332`): `CHANGELEVEL_KEEPFACING`,
 `RESETINVENTORY`, `NOMONSTERS`, `CHANGESKILL`, `NOINTERMISSION`, `RESETHEALTH`, `PRERAISEWEAPON`.
+`CHANGESKILL` is read nowhere (only declared, `src/g_level.h:28`); the skill changes on the `skill`
+argument alone. (Corrected 2026-12-08; see 30_GAME_FLOW, Conflicts.)
 
 From the code (`g_level.cpp:715-853`): only the primary level can exit (`:717`); a second exit in the same
 tic is ignored unless the `multiexit` compatibility flag is on (`:727-730`); `redirect` in MAPINFO is
