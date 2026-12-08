@@ -215,3 +215,4 @@ VERDICT
 Fit to publish after the four fixes above. Limits: source reading only; the KeyScan table is
 verified against the code for all three control schemes' call path, but no button was pressed
 on a headset (the report's own Not settled 1 says the same).
+2026-12-08 coordinator: §5.10 sentence 'everything a render hook draws lands on that HUD quad' was wrong for Screen.Dim; exception added citing v_draw.cpp:1740-1742 and hw_draw2d.cpp:125-132, per the checks of reports 16 and 17 (verification/17_corrections.log).

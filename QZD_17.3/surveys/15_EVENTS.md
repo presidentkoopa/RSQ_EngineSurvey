@@ -874,6 +874,10 @@ class RSHud : EventHandler
   per-eye shift from `vr_hud_stereo` (`hw_openxrdevice.cpp:268-316`).
 - So everything a render hook draws lands on that HUD quad, the same image in both eyes. Screen
   coordinates do not map to directions in the world.
+  **One exception: `Screen.Dim`.** In VR every `Dim` is flagged "outside 2D" (`src/common/2d/v_draw.cpp:1740-1742`)
+  and drawn across the whole eye image before the HUD quad, which skips flagged commands
+  (`src/common/rendering/hwrenderer/hw_draw2d.cpp:125-132`). So a `Screen.Dim` from `RenderOverlay` tints the
+  full view. See `17_PARTICLES_FX` §7.3. (Corrected 2026-12-08 after the checks of reports 16 and 17.)
 - On Quest the engine switches the screen layer off while a level is running with no menu open, and on
   otherwise (`hw_openxrdevice.cpp:541-549`). The Quest build's test is "virtual screen or cinema mode"
   (`QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:83-86`, `:107-110`).
