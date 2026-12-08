@@ -1,0 +1,139 @@
+# Coverage map: what this teardown covers, and what it does not
+
+**Engine:** tag `qzd17.3` of `github.com/emawind84/gzdoom`. `wadsrc/static/zscript.txt:1` says
+`version "4.14.2"`, so every GZDoom 4.14.2 mod feature is in scope, not only the VR layer.
+
+**What this file is.** One row per engine area. Each row says whether a mod author can answer
+questions about that area from this folder today.
+
+- **covered**: a report gives the full surface, cited. The row names the file and section.
+- **partly**: reports use pieces of the area for a mechanic, but nobody listed the whole surface.
+- **missing**: nothing useful here. The answer has to come from the engine source.
+
+**How the status was decided (2026-12-08).** Every report's section headings were read, and the
+reports were searched for each area's key names. Report 12 was read in full. The "Evidence"
+column gives the search result. A name that appears in a mechanic design is not coverage: an
+area is only **covered** when a report sets out to list it. The engine counts in the "Size"
+column are greps at the tag. They are there to size the work, not as claims about the API.
+
+**Read this first:** the teardown was written in October to answer twelve gameplay questions
+(hands, melee, vehicles, mechs, flight, grapples, grab, shields, bows, movement, time, HUD
+layers). It is reliable on those. It is not yet a full engine reference. Only one area below is
+fully covered.
+
+---
+
+## The map
+
+| # | Area | Status | Where it is covered now | What is missing | Report to write |
+|---|---|---|---|---|---|
+| 1 | Actors: flags, properties, states, thinkers, iterators, tracers | **partly** | Iterators and tracers as used by mechanics: `00_CAPABILITIES` §3, `01_MELEE` §3, `05_GRAPPLE_ROPES` §3, `06_GRAB_INTERACTION` §3, `10_TIME` §3 | No list of actor flags, properties or state rules. No thinker list or stat numbers. `ActorIterator` appears only in the melee deep dive. | `13_ACTORS` |
+| 2 | ZScript language and VM limits | **missing** | `clearscope` appears once in report 12. Maps, dictionaries and function pointers appear nowhere. | Version ceiling and what each `version` unlocks, structs, dynamic arrays, maps, function pointers, scopes, serialization of script types, VM limits. | `14_ZSCRIPT_LANGUAGE` |
+| 3 | Events: every hook, netevents, ordering | **partly** | `WorldTick`, `RenderOverlay`, `WorldThingSpawned` and `NetworkProcess` are used in designs (`01`, `05`, `09`, `10`, melee deep dive). | No list of hooks. `WorldLoaded`, `NewGame`, `InputProcess` and `UiProcess` are barely or never mentioned. No ordering rules, no handler registration rules. | `15_EVENTS` |
+| 4 | Rendering a mod can drive | **partly** | Models, skins, translations, render styles, materials, material and post-process shaders, lights on models, canvas and camera textures: `12_MODEL_LOOKS` §2-§12. Render-to-texture: `99_OVERLOOKED` §8. `00_CAPABILITIES` §6 is about ten lines. | Everything that is not a model: sprites and their flags, GLDEFS lights and glow on walls and flats, brightmaps on world textures, skyboxes, portals as a visual tool, fog, sector colours, TEXTURES and ANIMDEFS as a whole. Skyboxes appear in no report. | `16_RENDERING_WORLD` |
+| 5 | Particles and visual effects | **partly** | `12_MODEL_LOOKS` §13 (particles, VisualThinker) and §14 (decals on models). `10_TIME` uses VisualThinker. | Full `FSpawnParticleParams` surface, VisualThinker limits, DECALDEF and wall decals, trails, quake and flash effects. | `17_PARTICLES_FX` |
+| 6 | Sound and music | **missing** | `A_StartSound` is called in examples (`01`, `02`, `08`, `10`). SNDINFO appears in no report. | SNDINFO, sound properties on actors, `A_StartSound` flags and channels, attenuation, ambient sounds, SNDSEQ, reverbs, music control, what ZMusic plays. | `18_SOUND_MUSIC` |
+| 7 | HUD and UI | **partly** | Psprite layers, hand-attached HUD models and layer ownership: `11_HUD_MODELS`, `00_CAPABILITIES` §2, `99_OVERLOOKED` §1-§2. | SBARINFO, ZScript status bars, `Screen` drawing, fonts, MENUDEF, ZScript menus, option menus in VR. `Screen.Draw` and SBARINFO appear in no report. | `19_HUD_UI` |
+| 8 | Maps and level features | **missing** | Slopes, 3D floors and polyobjects are mentioned as obstacles in `05`, `07`, `09`. | UDMF, line and sector specials, ACS and its bridge to ZScript, 3D floors, slopes, polyobjects, portals, MAPINFO, TERRAIN, level post-processing. ACS and TERRAIN appear in no report. | `20_MAPS_LEVELS` |
+| 9 | Input | **partly** | Buttons in the ticcmd and per-hand buttons: `00_CAPABILITIES` §1, `02_VEHICLES` §3. Free input bits: `99_OVERLOOKED` §3-§4. | KEYCONF, aliases, custom buttons, `InputProcess`, how VR controller buttons map to binds. KEYCONF appears once, in the melee deep dive. | `21_INPUT` |
+| 10 | Netplay and sync rules for mods | **partly** | The melee deep dive, Part One, has netplay primitives. `consoleplayer` warnings are scattered through `01`, `02`, `03`, `05`, `06`, `10`. | One place that states the rules: what runs on every machine, what is local, `ui` versus `play`, netevents, random numbers, hand poses in a netgame. | `22_NETPLAY_SYNC` |
+| 11 | Save games | **missing** | `10_TIME` touches serialization for its replay design. | What serializes, `transient`, what a mod change does to old saves, what VR state survives a load. | `23_SAVEGAMES` |
+| 12 | CVars | **missing** | `CVar.` calls appear in a few examples. CVARINFO appears only in the melee deep dive. | CVARINFO, user versus server, `nosave`, reading them in play code, setting engine cvars from a mod. | `24_CVARS` |
+| 13 | Performance on Quest standalone | **partly** | `12_MODEL_LOOKS` §18 is a cost table for rendering features, from code reading. No other report has a "Quest cost" line. | Cost of actors, thinkers, iterators, traces, script, lights, sounds. Nothing here is measured on a device. | `25_QUEST_COST` |
+| 14 | Physics and movement | **partly** | Friction, gravity, velocity and movement traps: `09_MOVEMENT` §0-§3, `02_VEHICLES` §3, `04_FLIGHT_6DOF` §3, `05_GRAPPLE_ROPES` §3. | Written per mechanic, not as a surface. Needs one pass over z-movement, collision flags, pushers, water, crushing, and step and drop rules, and a check for anything the four reports disagree on. | `26_PHYSICS` |
+| 15 | The VR layer | **partly** | `_BASELINE_FACTS.md`, `00_CAPABILITIES` §0-§1, §5, §7. | `_BASELINE_FACTS` §5 lists 11 VR cvars from `src/QzDoom/VrCommon.h`. A grep finds 59 distinct `vr_` names in CVAR macros across 19 files, and `wadsrc/static/menudef.txt` has 63 lines that name one. `_BASELINE_FACTS` §4 says haptics are unreachable, but `99_OVERLOOKED` §1a found two back doors. The baseline needs a re-check and a correction pass. | `27_VR_LAYER` (re-check, then fix the baseline in place) |
+| 16 | Inventory, weapons, player classes, damage, morphing | **partly** | The offhand weapon system: `_BASELINE_FACTS` §2. Damage hooks: `07_SHIELDS_PARRY` §3, `01_MELEE` §3. Morph: `03_MECHS` §4. | The stock object model as a whole: `Inventory`, `Weapon`, `PlayerPawn`, damage types and factors, powerups, keys and LOCKDEFS. Not in the hand-off list, but most mods start here. | `28_GAMEPLAY_CLASSES` |
+| 17 | Text lumps and content definitions | **missing** | None. | LANGUAGE, DECORATE limits next to ZScript, DEHACKED, TEXTURES, ANIMDEFS, FONTDEFS, lump load order and replacement rules. | `29_LUMPS` |
+| 18 | Game flow: intermissions, cutscenes, services, bots | **missing** | None. | `screenjob.zs`, intermission scripts, the `Service` class for mod-to-mod calls, level changes, bots. | `30_GAME_FLOW` |
+| 19 | Model looks | **covered** | `12_MODEL_LOOKS` (30 capabilities, §0-§19). Its five device checks in §19 are still open. | Nothing in the source reading. The citation check (step 3) has not been run on it yet. | none |
+
+**Count:** 1 covered, 11 partly, 7 missing.
+
+---
+
+## Evidence for each row
+
+Searches were run over `surveys/*.md`. "Deep dive" means `VR_MELEE_ON_QUESTZDOOM_2026-10-24.md`.
+
+| Area | Search | Result |
+|---|---|---|
+| 1 | `ThinkerIterator` | `01` once, `10` nine times, deep dive seven. Used, never listed. |
+| 1 | `BlockThingsIterator` | `01`, `05`, `06`, `07`, `08`, `10`, deep dive. Used in designs. |
+| 1 | `ActorIterator` | Deep dive only. |
+| 2 | `Map<`, `Dictionary`, `Function<` | No hits in any report. |
+| 2 | `clearscope` | `12` once, deep dive four times. |
+| 3 | `WorldLoaded`, `NewGame` | No hits. |
+| 3 | `InputProcess`, `UiProcess` | Deep dive only. |
+| 3 | `CheckReplacement` | `01` twice. |
+| 4 | `skybox`, `SkyViewpoint` | No hits. |
+| 4 | `fog` | `12` twice. |
+| 4 | `brightmap` | `12` only. |
+| 5 | `A_SprayDecal`, `DECALDEF` | `12` once, as a wall. |
+| 6 | `SNDINFO` | No hits. |
+| 6 | `S_ChangeMusic`, `S_StartSound` | `10` three times, deep dive three. |
+| 7 | `SBARINFO`, `Screen.Draw`, `OptionMenu`, `ListMenu` | No hits. |
+| 7 | `MENUDEF` | `03` twice, deep dive once. |
+| 8 | `ACS`, `TERRAIN` | No hits. |
+| 8 | `UDMF` | `06` once. |
+| 8 | `MAPINFO` | `02`, `06`, `09`, once each. |
+| 9 | `KEYCONF` | Deep dive once. |
+| 10 | `SendNetworkEvent`, `NetworkProcess` | `10` three times, deep dive eight. |
+| 11 | `Serialize`, `savegame` | `10` six times, deep dive four. |
+| 12 | `CVARINFO` | Deep dive twice. |
+| 13 | `Quest cost`, `standalone` | `12` only. |
+| 17 | `LANGUAGE`, `StringTable` | No hits. |
+| 18 | `Service`, `Intermission`, `ScreenJob` | No hits. |
+
+---
+
+## Where each report starts in the engine
+
+Start points, not limits. Sizes are line counts or grep counts at the tag.
+
+| Area | Start here | Size |
+|---|---|---|
+| 1 Actors | `wadsrc/static/zscript/actors/actor.zs` (1537 lines, 591 lines with `native`), `src/scripting/thingdef_data.cpp` (flag table), `src/scripting/thingdef_properties.cpp`, `src/playsim/` | About 345 flag entries and 86 property handlers by grep. 1332 `DEFINE_ACTION_FUNCTION` lines in `src/`. |
+| 2 ZScript | `src/common/scripting/frontend/zcc_compile.cpp` (3646), `src/common/scripting/core/types.h`, `wadsrc/static/zscript/engine/base.zs`, `dynarrays.zs`, `maps.zs`, `dictionary.zs` | Version check at `src/common/scripting/frontend/zcc_parser.cpp:469`. 281 `.zs` files, 86,387 lines shipped. |
+| 3 Events | `wadsrc/static/zscript/events.zs` (229; `StaticEventHandler` at `:147`, `EventHandler` at `:222`), `src/events.cpp` (2456), `src/events.h` | 41 `virtual` lines in `events.zs`. |
+| 4 Rendering | `src/r_data/gldefs.cpp`, `src/rendering/hwrenderer/scene/`, `src/common/rendering/`, `wadsrc/static/shaders/` | 29 files in `shaders/glsl`. |
+| 5 Effects | `wadsrc/static/zscript/visualthinker.zs` (89), `wadsrc/static/zscript/doombase.zs` (`SpawnVisualThinker` at `:561`), `src/gamedata/decallib.cpp` (1188) | VisualThinker is in this build. |
+| 6 Sound | `src/sound/s_advsound.cpp` (1900), `src/sound/s_doomsound.cpp` (1439), `src/common/audio/`, `wadsrc/static/sndinfo.txt`, `sndseq.txt`, `reverbs.txt` | |
+| 7 HUD and UI | `wadsrc/static/zscript/ui/` (`menu`, `statusbar`, `statscreen`), `src/g_statusbar/sbarinfo.cpp` (1653), `src/common/menu/menudef.cpp` (1718), `wadsrc/static/menudef.txt` | |
+| 8 Maps | `src/maploader/udmf.cpp` (2678), `src/playsim/p_lnspec.cpp` (4027), `src/playsim/p_acs.cpp` (10937), `src/gamedata/g_mapinfo.cpp` (2778), `src/gamedata/p_terrain.cpp` (752), `wadsrc/static/zscript/mapdata.zs` (685) | 237 `FUNC(` line specials by grep. About 122 ACS function ids. |
+| 9 Input | `src/gamedata/keysections.cpp`, `src/common/console/c_bind.cpp`, `src/d_event.h`, `src/d_protocol.h`, `wadsrc/static/zscript/engine/inputevents.zs` | |
+| 10 Netplay | `src/d_net.cpp` (3152), `src/events.cpp`, scope rules in `src/common/scripting/` | |
+| 11 Saves | `src/p_saveg.cpp` (1151), `src/serializer_doom.cpp` (663), `src/common/engine/serializer.cpp` (1819) | |
+| 12 CVars | `src/common/console/c_cvars.cpp` (2166), `src/gameconfigfile.cpp` (1106) | About 953 CVAR macro lines in `src/`. |
+| 13 Quest cost | Every report's cost lines, plus `mobile/` and `src/common/rendering/gles/` | Source reading only. No device was measured. |
+| 14 Physics | `src/playsim/p_mobj.cpp`, `p_map.cpp`, `p_user.cpp` (1958), `wadsrc/static/zscript/actors/player/player.zs` | |
+| 15 VR layer | `src/common/rendering/hwrenderer/data/hw_vrmodes.cpp`, `hw_openxrdevice.cpp`, `src/rendering/gl/stereo3d/gl_openvr.cpp`, `src/QzDoom/VrCommon.h` (52), `src/QzDoom/qzdoom_common.cpp` | 59 distinct `vr_` names in CVAR macros (definitions and externs together). |
+| 16 Gameplay classes | `wadsrc/static/zscript/actors/inventory/`, `actors/player/`, `src/playsim/p_interaction.cpp`, `wadsrc/static/lockdefs.txt` | |
+| 17 Lumps | `wadsrc/static/` top-level `.txt` lumps, `src/gamedata/`, `src/common/filesystem/` | |
+| 18 Game flow | `wadsrc/static/zscript/engine/screenjob.zs`, `service.zs` (155), `wadsrc/static/zscript/ui/intermission.zs`, `src/g_level.cpp` | |
+
+---
+
+## Rules for the reports that fill these rows
+
+Same rules as the rest of the folder (`surveys/_BASELINE_FACTS.md` §6), plus what report 12 added:
+
+1. A go/no-go table at the top, labelled EXISTS / BUILDABLE / HACK / WALL.
+2. The full surface of the area: every native function, property and lump keyword, each with
+   its `path:line` at the tag.
+3. A minimal working example for each feature.
+4. The Quest standalone cost, and whether it was read from code or measured.
+5. A clear line where stock QZD stops, naming the missing piece ("needs REMA").
+6. No guessing. If the source does not settle a question, the report says "not settled" and
+   what would settle it.
+7. Engine source is cited and described, never quoted at length.
+
+A row turns **covered** when its report is committed. Each report then gets a second pass by
+someone who did not write it: 20 random citations opened at the tag, with fixes logged in
+`verification/<NN>_corrections.log`.
+
+## Known issues in the existing files, found while mapping
+
+- `_BASELINE_FACTS.md` §4 and §5 are out of date (see row 15).
+- `README.md` says "Eleven reports". There are twelve, plus the melee deep dive.
+- No existing report has had the 20-citation second pass. The Helion folder has one; this
+  folder has no `verification/` directory yet.
