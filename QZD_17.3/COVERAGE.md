@@ -44,7 +44,7 @@ fully covered.
 | 8 | Maps and level features | **missing** | Slopes, 3D floors and polyobjects are mentioned as obstacles in `05`, `07`, `09`. | UDMF, line and sector specials, ACS and its bridge to ZScript, 3D floors, slopes, polyobjects, portals, MAPINFO, TERRAIN, level post-processing. ACS and TERRAIN appear in no report. | `20_MAPS_LEVELS` |
 | 9 | Input | **partly** | Buttons in the ticcmd and per-hand buttons: `00_CAPABILITIES` §1, `02_VEHICLES` §3. Free input bits: `99_OVERLOOKED` §3-§4. | KEYCONF, aliases, custom buttons, `InputProcess`, how VR controller buttons map to binds. KEYCONF appears once, in the melee deep dive. | `21_INPUT` |
 | 10 | Netplay and sync rules for mods | **partly** | The melee deep dive, Part One, has netplay primitives. `consoleplayer` warnings are scattered through `01`, `02`, `03`, `05`, `06`, `10`. | One place that states the rules: what runs on every machine, what is local, `ui` versus `play`, netevents, random numbers, hand poses in a netgame. | `22_NETPLAY_SYNC` |
-| 11 | Save games | **missing** | `10_TIME` touches serialization for its replay design. | What serializes, `transient`, what a mod change does to old saves, what VR state survives a load. | `23_SAVEGAMES` |
+| 11 | Save games | **covered** | `23_SAVEGAMES` (the save format, what serializes by type, load hooks, what a mod update does to old saves, VR state, save and config paths on Quest). Checked: `verification/23_corrections.log`. | Device checks only: see its "Not settled" section. | done |
 | 12 | CVars | **covered** | `24_CVARS` (CVARINFO, flags, the script API and its write rule, netplay, all 59 `vr_` cvars with their Quest readers, config and command line on Quest). Checked: `verification/24_corrections.log`. | Device checks only: see its "Not settled" section. The two bundled mods' own lumps were not read. | done |
 | 13 | Performance on Quest standalone | **partly** | `12_MODEL_LOOKS` §18 is a cost table for rendering features, from code reading. No other report has a "Quest cost" line. | Cost of actors, thinkers, iterators, traces, script, lights, sounds. Nothing here is measured on a device. | `25_QUEST_COST` |
 | 14 | Physics and movement | **partly** | Friction, gravity, velocity and movement traps: `09_MOVEMENT` §0-§3, `02_VEHICLES` §3, `04_FLIGHT_6DOF` §3, `05_GRAPPLE_ROPES` §3. | Written per mechanic, not as a surface. Needs one pass over z-movement, collision flags, pushers, water, crushing, and step and drop rules, and a check for anything the four reports disagree on. | `26_PHYSICS` |
@@ -54,7 +54,7 @@ fully covered.
 | 18 | Game flow: intermissions, cutscenes, services, bots | **missing** | None. | `screenjob.zs`, intermission scripts, the `Service` class for mod-to-mod calls, level changes, bots. | `30_GAME_FLOW` |
 | 19 | Model looks | **covered** | `12_MODEL_LOOKS` (30 capabilities, §0-§19). Its five device checks in §19 are still open. | Nothing in the source reading. The citation check (step 3) has not been run on it yet. | none |
 
-**Count:** 3 covered, 10 partly, 6 missing.
+**Count:** 4 covered, 10 partly, 5 missing.
 
 ---
 

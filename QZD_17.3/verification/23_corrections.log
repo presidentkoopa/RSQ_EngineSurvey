@@ -1,0 +1,142 @@
+23_SAVEGAMES.md - independent citation check
+Date: 2026-12-08
+Engine: /home/claude/engines/qzd, tag qzd17.3. Wrapper: /home/claude/engines/qzd_wrapper (QuestZDoom, tag qzd17.3).
+Read-only, source reading only; nothing was run.
+Seed: 23
+
+STEP 1 - CITATIONS
+Extracted with a script: every backticked `path:line` or shorthand `:line` outside code fences.
+Total 738 (622 with a file name, 116 shorthand resolved from context). 34 point into the wrapper
+(QuestZDoom: prefix, its shorthand, and AndroidManifest.xml), 704 into the engine.
+
+STEP 2 - SAMPLE
+First draw, random.seed(23); random.sample(range(738), 20), gave 0 wrapper citations. The brief asks
+for at least 5, so the sample was redrawn stratified with the same seed:
+random.seed(23); random.sample(engine_indices, 15); random.sample(wrapper_indices, 5).
+
+STEP 3 - THE 20 SAMPLED CITATIONS
+ #  report line  citation (resolved)                                   verdict
+ 1  L75   src/g_game.cpp:2176-2230                                      OK  engine signature (2187), save version (2205), wad check (2223), map name (2228)
+ 2  L78   src/maploader/maploader.cpp:3204                              OK  SpawnThings(position), not conditional on a load
+ 3  L152  src/p_saveg.cpp:1033                                          OK  canvasTextureInfo.Serialize(arc)
+ 4  L206  src/playsim/dthinker.cpp:776-784                              OK  CallPostSerialize calls the script OnLoad
+ 5  L244  src/g_game.cpp:2366-2370                                      OK  autosavenum 0, autosavecount 4
+ 6  L283  src/common/engine/serializer.cpp:1398-1437                    OK  sound written by name, read through S_FindSound (unique names set at serializer_doom.h:31)
+ 7  L310  src/common/scripting/core/imports.cpp:199                     OK  Font pointer handler
+ 8  L349  src/events.cpp:337                                            OK  OF_Transient set; the grep list in the sentence is complete
+ 9  L365  src/events.cpp:589-593                                        OK  InitStaticHandlers returns when savegamerestore
+10  L461  src/events.h:277-295                                          OK  next, prev, Order, IsUiProcessor, RequireMouse
+11  L483  src/playsim/dthinker.cpp:346-364                              OK  linked back into list i
+12  L534  src/g_game.cpp:2274                                           OK  C_SerializeCVars read of servercvars
+13  L561  src/g_level.cpp:1945-1967                                     OK  every snapshot with data is written
+14  L698  src/common/engine/serializer.cpp:387-410                      OK  "Array expected", mErrors++ (the row's wording was wrong in the other direction, fix 5)
+15  L793  src/playsim/p_user.cpp:1727-1825                              OK  PlayInVR is not in player_t::Serialize, nor in CopyFrom (279-377)
+16  L876  QuestZDoom:java/.../GLES3JNIActivity.java:81                  OK  progdir = "/sdcard/QuestZDoom"
+17  L878  QuestZDoom:.../QzDoom/QzDoom_OpenXR.cpp:278                   OK  VR_Init() call; VR_Init spans 225-250 and holds the chdir at 249
+18  L885  QuestZDoom:java/.../GLES3JNIActivity.java:300-324             OK  reads commandline.txt, skips # lines, joins
+19  L909  QuestZDoom:java/.../GLES3JNIActivity.java:111-124             OK  reload(): copies the profile command line, restarts
+20  L916  QuestZDoom:.../QzDoom/TBXR_Common.cpp:1383-1397               OK  pause clears Resumed, stop does nothing, destroy sets a flag
+Result: 20 checked. OK 20 / OFF 0 / WRONG 0 / MISSING 0.
+
+ERRORS FOUND OUTSIDE THE SAMPLE (while reading for step 4)
+ A  OFF    L366, L382  p_mobj.cpp:4945 for "BeginPlay runs on map things". Line 4945 is inside
+           if (!SpawningMapThing) (4943) and is skipped for map things. Their call is p_mobj.cpp:6260.
+ B  OFF    L79, L312, L804  serializer.cpp:702 is a brace; cls->CreateNew() is at 703.
+ C  WRONG  L266, L666  "class: block of a class that no longer exists: skipped, no message". There is
+           a developer message (dobjtype.cpp:173-177).
+ D  WRONG  L698 (row 7)  "scalar <-> struct/array: refused" holds only one way. A saved object or array
+           read into a number or string field raises no error (serializer.cpp:1697-1717, 546-557): reset.
+ E  STALE  L20-21  15_EVENTS, 22_NETPLAY_SYNC, 24_CVARS called "not written yet"; all three exist.
+
+FIXES (before -> after)
+ 1  L20-21  "(`15_EVENTS`, not written yet)" etc. -> "(`15_EVENTS`)", "(`24_CVARS`)", "(`22_NETPLAY_SYNC`)"
+ 2  L79, L312, L804  `serializer.cpp:702` -> `serializer.cpp:703`
+ 3  L366  "BeginPlay runs (`p_mobj.cpp:4945`)" -> "(`p_mobj.cpp:6260`; the call at `:4945` is skipped for map things, `:4943`)"
+    L382  "`p_mobj.cpp:4945`; `p_saveg.cpp:953`" -> "`p_mobj.cpp:6260` (map things), `:4945` (other spawns); `p_saveg.cpp:953`"
+ 4  L266  "skipped (`dobjtype.cpp:155-156`)" -> "skipped with a developer message (`dobjtype.cpp:155`, `:173-177`)"
+    L666  "block skipped, no message | `dobjtype.cpp:155-157`" -> "block skipped, developer message | `dobjtype.cpp:155`, `:173-177`"
+ 5  L698  row 7 "Retype scalar <-> struct, vector, Array, fixed array or Map | refused" -> "Retype a scalar to a
+    struct... | refused. The other way round ... is a reset" with the reverse-path citations added
+ 6  L821  "the exact default values were not traced" -> the defaults are zero and false, with
+    info.cpp:474-497, actor.h:790, actor.h:1652-1668 (by code reading; confirm on device).
+    Reason: §9.3 already stated "OverrideAttackPosDir is false on the first tic" while §9.2 said untraced.
+    Not settled item 1 reworded to match (still "not seen running").
+ 7  §10.1 (coordinator addition): "Those asset files are not in either checkout, so their contents are not
+    known here" -> the shipped command line quoted from QuestZDoom:assets/commandline.txt:1 and the six
+    QuestZDoom:assets/profiles/commandline_*.txt:1 files: no -savedir, no +set; two bundled mods loaded.
+    The savedir grep sentence now says it covers the assets too.
+    Not settled item 12: "The default commandline.txt and profile files shipped in the APK..." -> now only
+    "Each IWAD's autoname"; the command-line half is marked settled. The autoname stays not settled: the
+    engine reads it at d_main.cpp:3223 from IWADINFO data that is not in the engine checkout.
+
+STEP 4 - CHALLENGED CLAIMS (code read independently)
+(a) Loader checks engine signature, save version, IWAD name, map file name, map MD5, ACS modules;
+    no mod-file list or mod version.                                                         HOLDS
+    g_game.cpp:2176-2232; G_CheckSaveGameWads 2056-2076 reads only "Game WAD" and "Map WAD";
+    PutSaveWads 2448-2459 writes only those two. p_saveg.cpp:936-944 (array sizes + MD5).
+    p_acs.cpp:2062-2093 (count, name, order, data size). No other check on the path.
+(b) Script fields saved by name per declaring class; added/removed/renamed fields load;
+    a removed or renamed class with live instances refuses the load.                         HOLDS
+    dobjtype.cpp:94-120 (class:<Name> block), symbols.cpp:389-404, 414-443 (unknown name: DPrintf,
+    skipped). serializer.cpp:692-700 unknown class -> founderrors, 743-748 mObjectErrors,
+    p_saveg.cpp:957 I_Error. One detail corrected (error C: a vanished class block does print a message).
+(c) States stored as class plus index; adding or reordering states silently moves actors
+    to another frame.                                                                         HOLDS
+    serializer_doom.cpp:341-347 writes [owner class name, state - GetStates()]; 385-388 reads it back
+    by index; out of range -> null with an orange warning, no error (396-401). Scope note: the
+    index is into the owning class's own state array, so appending at the end, or changing another
+    class, does not shift it. The report's checklist item 8 already says this.
+(d) On load a per-map EventHandler gets OnRegister but not WorldLoaded; only a StaticEventHandler
+    gets WorldLoaded with IsSaveGame.                                                         HOLDS
+    p_saveg.cpp:1026-1028 (chain read, CallOnRegister), events.cpp:266-272; g_level.cpp:1525-1527;
+    events.cpp:662 skips non-static handlers while savegamerestore; 1753 sets IsSaveGame;
+    g_game.cpp:2263/2296 bracket G_InitNew.
+    Comparison with 15_EVENTS.md (L130, L419, L545-548, L586-590, L615-616, L1289-1296): the two
+    reports agree on every point (handlers not created on a load, OnRegister at p_saveg.cpp:1028,
+    no per-map WorldLoaded, static WorldLoaded with IsSaveGame, no PlayerEntered, NewGame not
+    called). NO DISAGREEMENT FOUND; nothing changed on that account. The only mismatch was this
+    report calling 15_EVENTS "not written yet" (fix 1).
+(e) Every load spawns all map things fresh and destroys them; BeginPlay and OnDestroy run on
+    throwaway copies.                                                                         HOLDS, citation corrected
+    maploader.cpp:3204 and 1434-1447 are unconditional; BeginPlay at p_mobj.cpp:6260 (not 4945,
+    error A); p_saveg.cpp:953 DestroyAllThinkers -> DObject::Destroy calls the script OnDestroy
+    (dobject.cpp:318-331). STAT_STATIC and STAT_TRAVELLING lists are not in that sweep (dthinker.cpp:283).
+(f) The first tic after a load runs before any frame, so the hand pose fields are not yet written. HOLDS
+    g_game.cpp:1290-1293 (load inside the game-action loop), 1433-1436 (same call runs P_Ticker);
+    d_main.cpp:1314-1319 (D_Display after the tics). No render call in the load path (grep of
+    g_level.cpp, p_setup.cpp, p_saveg.cpp). The only writers of OverrideAttackPosDir, AttackPos,
+    OffhandPos, HmdPosition are hw_vrmodes.cpp:438-445, hw_openxrdevice.cpp:587-608 and the PC
+    gl_openvr.cpp, all reached from vrmode->SetUp() (hw_entrypoint.cpp:143; gl/gles_postprocess).
+    Extended: the values on that tic are zero/false (fix 6).
+(g) Quest save folder under /sdcard/QuestZDoom/saves/; an activity destroy exits without the
+    engine shutdown.                                                                          HOLDS
+    i_specialpaths_android.cpp:167-170 "./saves/"; savegamemanager.cpp:559-588 adds the IWAD subfolder;
+    GLES3JNIActivity.java:81, 304; QzDoom_OpenXR.cpp:768-773, 249. Shipped command lines have no
+    -savedir (assets). Destroy: GLES3JNIActivity.java:441-463 kills the process; TBXR_Common.cpp:1392-1398
+    sets a flag; 1965-1971 LeaveVR, VR_Shutdown, exit(0). The config write is only in InitShutdown
+    (d_main.cpp:2345), reached by GameMain returning (3977); no atexit handler is registered on
+    this platform (grep atexit: win32 only).
+(h) OffhandWeapon and PremorphWeaponOffhand are serialized.                                   HOLDS
+    p_user.cpp:1762, 1784; copied into the live player by CopyFrom (p_user.cpp:312, 339) via
+    p_saveg.cpp:839; ZScript fields player.zs:3076, 3104.
+Go/no-go and walls tables read in full. No verdict changed: no WALL found to be open, no EXISTS
+found to be missing.
+
+STEP 5 - EXAMPLE CHECK
+All names used in the code examples exist at the tag:
+Thinker.OnLoad (doombase.zs:191), Tick, STAT_DEFAULT (doombase.zs:178), ThinkerIterator.Create/Next
+(doombase.zs:203-204), LevelLocals.MakeAutoSave (doombase.zs:493), StaticEventHandler.WorldLoaded
+(events.zs:160), WorldEvent.IsSaveGame (events.zs:72), PPShader.SetEnabled / SetUniform1f
+(engine/ppshader.zs:3-4, clearscope so callable from play code), Actor.Touch (actor.zs:521),
+Actor.OffhandPos / OverrideAttackPosDir (actor.zs:272, 276), Inventory.DoEffect (inventory.zs:982),
+Inventory.OnLoad (inventory.zs:89-92), SavegameManager.GetManager / DoSave / LoadSavegame /
+ReadSaveStrings (loadsavemenu.zs:46-70), TexMan.GetCanvas and Canvas (base.zs:325, 522).
+No unknown name. `new` was not traced to the compiler (the report says so itself).
+
+REVERSE CHECK (things the report called unknown about the Quest build)
+- Shipped commandline.txt and profiles: settled from the wrapper assets (fix 7).
+- IWAD autoname: not settled by either tree; left in "Not settled" item 12.
+- Item 17 (tics piling up between pause and resume): not settled by the wrapper files read; left as is.
+
+VERDICT
+Fit to publish after the fixes above. No go/no-go or walls verdict changed.
