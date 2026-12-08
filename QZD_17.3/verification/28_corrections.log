@@ -1,0 +1,204 @@
+28_GAMEPLAY_CLASSES.md - independent citation check (round 2)
+Date: 2026-12-08
+Engine: /home/claude/engines/qzd (tag qzd17.3). Wrapper: /home/claude/engines/qzd_wrapper (QuestZDoom, tag qzd17.3).
+Bundled mods: /home/claude/engines/qzd_bundled_mods. Nothing was run on a device. All verdicts are from reading source.
+Charter note: /home/claude/uzdxrema/CHARTER.md was read. This task is a read-only check of a QZD 17.3 survey report,
+not UZDXREMA engine work; nothing in it conflicts with the charter.
+No earlier log existed for this report; the file as found was treated as the report (VERIFY_ROUND2.md).
+
+SEED AND METHOD
+Seed 28 for the citation sample; 2801 for the flag-table rows; 2802 for the property-table rows.
+Citations extracted by script: every backticked path:line (optionally QuestZDoom:-prefixed), plus bare ":NNN"
+continuations after a backticked name.
+Total before fixes: 1901 (1784 backticked, 117 continuations; 9 wrapper citations).
+Total after fixes:  1972 (1855 backticked, 117 continuations; 10 wrapper citations).
+Every backticked citation after fixes was checked by script to resolve to an existing file with the cited lines
+in range: 0 out of range, 0 missing (9 resolve by context to wadsrc/static/menudef.txt or wadsrc/static/engine/vr/).
+Sample (weighted to prose behaviour claims, as asked): random.seed(28);
+  random.sample(wrapper, 5) + random.sample(prose: lines 58-103 and >=670, 30) + random.sample(section 2 tables, 5).
+The report has only 9 wrapper citations, so 5 of 40 is the minimum the brief asks for.
+
+THE 40 SAMPLED CITATIONS (report line before fixes : citation : verdict)
+ 1  L87   weapons.zs:503                       OK  A_ZoomFactor ZOOM_INSTANT writes player.FOV
+ 2  L277  thingdef_properties.cpp:1290-1304    OK  bobstyle names list
+ 3  L540  actor.zs:517-518                     OK  DoSpecialDamage / TakeSpecialDamage
+ 4  L556  actor.zs:1427                        OK  A_XScream
+ 5  L563  p_actionfunctions.cpp:3985-3994      OK  native DMSS_ enum
+ 6  L619  actor.zs:799                         OK  CheckMeleeRange
+ 7  L707  inventory.zs:789-790                 OK  DropTime = 30 on toss
+ 8  L784  health.zs:121                        OK  HealthPickup AutoUse property
+ 9  L819  inv_misc.zs:68-71                    OK  Key.ShouldStay = multiplayer
+10  L822  a_keys.cpp:471-527                   OK  P_CheckKeys
+11  L822  a_keys.cpp:478                       OK  lock <= 0 opens
+12  L853  thingdef_properties.cpp:1418-1419    OK  negative duration = seconds
+13  L866  powerups.zs:744                      OK  PowerShadow
+14  L869  v_blend.cpp:331-332                  OK  renderer looks up PowerTorch / PowerLightAmp
+15  L872  player.zs:1320                       OK  GetSpeedFactor in TweakSpeeds
+16  L878  powerups.zs:1528-1529                OK  timefreezer bit
+17  L882  powerups.zs:1808-1818                OK  GiveBody(Strength) every 32 tics
+18  L884  powerups.zs:1841                     OK  PowerDoubleFiringSpeed
+19  L906  stateprovider.zs:550-553             OK  CustomInventory Drop chain
+20  L920  inventory.zs:1388-1490               OK  DehackedPickup (class ends 1485, 1487-1491 is the next banner)
+21  L1041 stateprovider.zs:358                 OK  A_CustomPunch LineAttack 'Melee'
+22  L1142 player.zs:1995-1996                  OK  UpSound, refire = 0
+23  L1160 QuestZDoom VrInputDefault.cpp:451-454 OK offhand trigger + dominant grip -> KEY_LALT
+24  L1161 c_bind.cpp:794-803                   OK  defbindN switch (but the sentence before it was wrong; fix F13)
+25  L1180 player.zs:393-396                    OK  stabilised offhand returns
+26  L1181 player.zs:406                        OK  bAltFire = false
+27  L1224 interaction.zs:12-15                 OK  kickback from ReadyWeapon only
+28  L1242 QuestZDoom VrInputDefault.cpp:131-142 OK grip press < 0.5 m sets weaponStabilised, release clears
+29  L1244 QuestZDoom VrInputDefault.cpp:121    OK  getMenuState() == 0 block encloses 131-177
+30  L1281 player.zs:2061-2064                  OK  MinSelAmmo skip
+31  L1294 inventory.zs:1047-1049               OK  sv_respawnsuper, sv_itemrespawn
+32  L1401 QuestZDoom:assets/commandline.txt:1  OK  stock command line loads the cheat menu mod
+33  L1457 p_interaction.cpp:1175               OK  telefrag / LAXTELEFRAGDMG gate
+34  L1495 p_interaction.cpp:1099               OK  DMG_FORCED in the spectral test
+35  L1563 p_map.cpp:6564-6565                  OK  RADF_NOALLIES
+36  L1643 player_morph.zs:327-334              OK  PostMorphWeapon on both remembered weapons
+37  L1749 inv_misc.zs:122-134                  OK  puzzle items shared under sv_coopsharekeys
+38  L1776 p_mobj.cpp:4007-4017                 OK  DoEffect walk
+39  L1830 QuestZDoom VrInputDefault.cpp:131-142 OK conflicts row (08 report)
+40  L1833 player.zs:475-494                    OK  CheckWeaponFire return value
+Result: 40 checked, 40 OK, 0 OFF, 0 WRONG, 0 MISSING. (Not more than 2 OFF/WRONG, so no full line-by-line audit;
+the script range check above covers MISSING for every citation.)
+
+GENERATED TABLE ROWS
+Flag rows (sections 2.1 and 2.3 flag tables, 50 rows), random.seed(2801), 15 rows:
+  AUTOACTIVATE OK, UNDROPPABLE OK, INVBAR OK, NOSCREENFLASH OK, NOTELEPORTFREEZE OK, NOSCREENBLINK OK,
+  ALWAYSPICKUP OK, NEVERLOCAL OK (291 is the co-op share copy, inventory_util.zs:295 the drop), ISKEYITEM OK,
+  DONTBOB OK, NOALERT OK, WIMPY_WEAPON OK, AMMO_CHECKBOTH OK, NOAUTOREVERSE OK,
+  AXEBLOOD: "reader not traced" -> settled, reader is attacks.zs:878-879 (ReadyWeapon only). Fixed (F4).
+Property rows (2.1 fields, 2.3 fields, 2.7 fields/properties, 56 rows), random.seed(2802), 15 rows:
+  RespawnTics, AmmoType1/2, AmmoUse1/2, UpSound/ReadySound, SelectionOrder, MinSelAmmo1/2, BobStyle..,
+  WeaponScaleX/Y, Ammo1/2, SoundClass, HexenArmor, JumpZ, FlechetteType, FullHeight/curBob/prevBob: OK (14).
+  UseRange: WRONG ("the native reads the offhand weapon's value"). Each hand's trace reads its own weapon
+  (p_map.cpp:6176/6185, 6297/6306), only with use_mode > 0 (default 0, p_map.cpp:105). Fixed (F3).
+
+CHALLENGED CLAIMS FROM THE TASK (read in both trees)
+(a) 7.6 shared state. refire: CONFIRMED (one int16, player.zs:3080; also zeroed by A_ClearReFire,
+    stateprovider.zs:520, added). attackdown: CONFIRMED (see b). PendingWeapon: CONFIRMED. PSP_FLASH: CONFIRMED
+    (weapons.zs:234; cleared at player.zs:1976, 2003, weapons.zs:294, 299). extralight: CONFIRMED (actor.zs:780-784).
+    Zoom/User1-4 (and +reload): CONFIRMED (p_pspr.cpp:102-114, hand column per row).
+    Misses found and added: weapon obituary from ReadyWeapon only (player.zs:311-313); AXEBLOOD (attacks.zs:878-879),
+    THRUGHOST in the aim walk (p_map.cpp:4384-4385) and MELEEWEAPON for AVOIDMELEE (p_enemy.cpp:1073-1077) read the
+    main hand only; MBF21 weapon actions use ReadyWeapon and BT_ATTACK (mbf21.zs:431, 451, 473-481, 499);
+    sv_rememberlastweapon keeps ReadyWeapon only (p_mobj.cpp:5694); crosshair from ReadyWeapon (shared_sbar.cpp:230-232).
+    UseRange row was WRONG (not shared; see F3/F15).
+(b) NOAUTOFIRE, tic by tic. TickPSprites ticks layers first (A_WeaponReady sets ready bits), then, if any ready bit
+    is set, attackdown = CheckWeaponFire(0) and ohattackdown = CheckWeaponFire(1) (player.zs:555-584). Both calls
+    test player.attackdown (player.zs:480, 488). CheckWeaponFire returns true only when it called FireWeapon this
+    tic, false when blocked (player.zs:475-494).
+    Main hand held, no offhand: tic R fires -> attackdown true; Fire/Hold states (no ready bit, block skipped, latch
+    kept); first Ready tic blocked -> returns false -> latch cleared; next ready tic fires. Refires with one extra tic.
+    Main hand held, offhand sitting in Ready: the block runs every tic of the main animation, CheckWeaponFire(0)
+    returns false (no main ready bit), latch cleared; main refires on its first ready tic. NOAUTOFIRE has no effect.
+    Offhand held: hand 1 reads the value hand 0 just stored this tic. Blocked only on a tic where the main hand
+    started a shot from Ready. While the main hand is mid-animation or refiring through A_ReFire (which calls
+    FireWeapon directly, stateprovider.zs:501), hand 0 returns false and the offhand fires every ready tic: fully
+    automatic. ohattackdown has no play-code reader (only sbar_mugshot.cpp:260).
+    21_INPUT.md section 4 ("held off while the main hand fires") is too broad: SETTLED in favour of this report's
+    narrower reading. Report's main-hand bullet held but missed the offhand-ready case: ADDED (F12).
+(c) Hand origin for any player LineAttack / SpawnPlayerMissile / RailAttack with the override on, main hand without
+    the offhand flag: CONFIRMED (p_map.cpp:4784-4799, 5649-5666; p_mobj.cpp:7476-7501). Exceptions not in the
+    report, now added: LAF_ABSPOSITION / LAF_ABSOFFSET replace the start (p_map.cpp:4875-4882); offsetz alone is
+    ignored (4883-4887); non-zero offsetforward/offsetside add to a tempos never set to the hand
+    (p_map.cpp:4872, 4888-4910; DVector3 default ctor leaves members uninitialised, vectors.h:357-359) -> start
+    undefined by source reading. No stock action passes those offsets. Added to 6.3, 6.4 and Not settled.
+(d) spawnofs_xy / spawnheight zeroed in VR unless use_action_spawn_yzoffset: CONFIRMED for P_SpawnPlayerMissile
+    (p_mobj.cpp:7503-7504), P_RailAttack (p_map.cpp:5668-5669), A_SpawnItemEx (attacks.zs:492-493). Default false
+    (hw_vrmodes.cpp:123); not set by the stock command line, the profiles' extra args, the wrapper or the bundled mods
+    (searched). WRONG in the report: A_ThrowGrenade does not read the cvar; its zheight is always applied
+    (attacks.zs:607-611). Fixed (F6). Readers of the cvar: p_map.cpp:4896, 5227, 5668; p_mobj.cpp:7503; attacks.zs:492.
+(e) No vertical autoaim in VR: CONFIRMED (p_map.cpp:4646-4651; returned pitch is the pawn's whenever the override
+    is on). Also found: the +-5.6 degree sideways retry of P_SpawnPlayerMissile is discarded (7443 vs 7485/7495).
+    Added (F5).
+(f) A_FireProjectile main hand -angle, offhand +angle: CONFIRMED (stateprovider.zs:295 main, :291 offhand; :302
+    non-VR). Added: sign is per logical hand while the mirror is per physical hand and per NOAUTOREVERSE
+    (hw_vrmodes.cpp:461-469). Separately the report's pitch claim was WRONG: the script re-aim passes the missile
+    as the actor, MapWeaponDir subtracts that actor's own pitch (hw_vrmodes.cpp:401-402), so the pitch offset is
+    zero; and the native only uses the passed pitch on the no-autoaim path (p_mobj.cpp:7426-7444). Fixed (F7).
+(g) Kickback from ReadyWeapon only: CONFIRMED (interaction.zs:12-15; STAFF2_KICKBACK too, :61-62).
+    sv_weapondrop drops the main-hand weapon only: CONFIRMED (player.zs:846-898). The native Die lowers both hands
+    (p_interaction.cpp:674-687) without nulling them, so the drop still sees ReadyWeapon.
+(h) Cached first-class view height: CONFIRMED (function-level static, hw_openxrdevice.cpp:164-168, gated on
+    vr_crouch_use_button, default true hw_vrmodes.cpp:122; compiled for Quest, mobile/Android_src.mk:281).
+    Missed uses added: eye offset (:219) and drawn hand transform (:440). Missed second static added: with the cvar
+    off, defaultViewHeight is cached at :576 for the crouch factor. Fixed (F17).
+(i) bTwoHanded both ways: CONFIRMED (player.zs:1980-1984 and 1989-1993; SwitchWeaponHand :2498). Added: it is not a
+    lock; a later bring-up in the other hand evicts the two-handed weapon at once, including through the ammo
+    pickup auto-switch (player.zs:371-378 from ammo.zs:123-126). Go/no-go row 7 wording changed (F1, F11).
+(j) DamageMobj order walked p_interaction.cpp:1081-1637 top to bottom: all 34 rows in order and on the right lines.
+    Row 19 conditions incomplete (inflictor must exist and not be the target; player source NODMGTHRUST): fixed
+    (F18). The DMG_FORCED row in 10.3 missed rows 24, 25, the Strife auto-health, monster armor and the monster
+    buddha line: fixed (F19).
+(k) slot N 1 precedence slip at player.zs:2468-2470: CONFIRMED (&& binds tighter than ||). Added: the slot command
+    passes checkammo = !sv_dontcheckammo (g_game.cpp:369, d_main.cpp:568), so the slip only matters with that
+    flag on; the inner walk (2443-2456) has no hand filter at any setting (F16).
+
+GO/NO-GO AND WALLS: FIVE CLAIMS A MODDER WOULD BUILD ON
+ 1 Row 7 TWOHANDED "forbids a second weapon" EXISTS: verdict holds as EXISTS, description was misleading (evicts,
+   does not forbid). Changed text.
+ 2 Row 9 hand-origin attacks EXISTS: holds for every stock action; LineAttack exceptions documented.
+ 3 Row 11 per-hand refire WALL: holds (one int16; workaround through FireWeapon(state, hand) valid, player.zs:389).
+ 4 Row 14 opt out of stabilisation WALL: holds (bit forced from the global at p_pspr.cpp:512-515 on every psprite
+   state change; global set by the wrapper, VrInputDefault.cpp:131-142; renderer reads the global directly).
+ 5 Row 21 / walls "custom haptic on fire": WALL direct holds, but the HACK text was wrong ("also deals that
+   damage"). LAF_NOINTERACT returns before damage (p_map.cpp:5041-5044) after the haptic (4764-4775). Fixed (F21).
+   Also added: the hitscan/rail/missile haptics never test for the local player (6.5).
+
+CODE EXAMPLES
+All names in the nine examples exist at the tag: Inventory.MaxAmount/PickupMessage, +INVENTORY.UNDROPPABLE /
+AUTOACTIVATE / ALWAYSPICKUP, DoEffect, ModifyDamage signature (inventory.zs:1174), GiveBody, Level.maptime,
+Ammo.BackpackAmount/BackpackMaxAmount (ammo.zs:43-44), Powerup.Type/Duration (thingdef_properties.cpp:1425, 1410),
+Weapon.SlotNumber/AmmoType/AmmoUse/AmmoGive, A_Raise/A_Lower/A_WeaponReady/WRF_ALLOWRELOAD/A_FireProjectile/A_ReFire,
+DamageMobj signature (actor.zs:801), DMG_FORCED, Player.DisplayName/MaxHealth/ViewHeight/JumpZ/StartItem/WeaponSlot,
+GAMEINFO PlayerClasses/AddPlayerClasses (gi.cpp:380-381), LOCKDEFS keywords, DamageType Factor/NoArmor/Obituary
+(info.cpp:951-968), Health/Radius/Height/Speed/PainChance/Monster/Species/+DONTHARMSPECIES/Obituary, A_Look/A_Chase/
+A_FaceTarget/A_SpawnProjectile/A_Pain/A_ScreamAndUnblock. RSPulseBolt is an example class the reader defines. OK.
+
+FIXES (before -> after, one line each)
+F1  0 row 7: "A weapon that forbids a second weapon" -> "empties the other hand when it comes up ... does not lock it".
+F2  2.1 TOSSED: "reader not traced" -> "set by A_DropItem (inventory_util.zs:669); no reader".
+F3  2.3 field UseRange: "native reads the offhand weapon's value" -> per-hand reads, only with use_mode > 0, view uses Player.UseRange.
+F4  2.3 flags AXEBLOOD / MELEEWEAPON / CHEATNOTWEAPON: "reader not traced" -> attacks.zs:878-879; p_enemy.cpp:1073-1077; player_cheat.zs:193.
+F5  6.3 autoaim: added "sideways retry of P_SpawnPlayerMissile is dropped too (p_mobj.cpp:7443, 7485, 7495)".
+F6  6.3 spawn offsets: "A_SpawnItemEx and A_ThrowGrenade follow the same cvar" -> A_SpawnItemEx does; A_ThrowGrenade always applies zheight (attacks.zs:607-611).
+F7  6.3 pitch: "by reading it does survive" -> "is lost in VR unless FPF_AIMATANGLE (with FPF_NOAUTOAIM or NOAUTOAIM)", reasons cited.
+F8  6.3 new bullet: LineAttack offsetz ignored and forward/side offsets read an unset tempos (p_map.cpp:4872, 4888-4910).
+F9  6.3 angle sign: added the logical-hand vs physical-mirror note. 6.3 recoil: added "gate does not test VR".
+F10 6.4: added LAF_ABSPOSITION / LAF_ABSOFFSET and offset exceptions. 6.5: added "haptics never test for the local player".
+F11 7.2: added paragraph "TWOHANDED is not a lock" with the ammo-pickup path.
+F12 7.3/7.4 NOAUTOFIRE: offhand bullet adds the A_ReFire / mid-animation case; latch bullet adds the offhand-ready case; "unreliable until tested" -> "does not stop a held trigger from refiring in either hand".
+F13 7.3: "Default bindings. In defbind3.txt" -> stock layout is defbind1.txt (cl_defaultconfiguration 1, c_bind.cpp:783), defbind3 is the alternative.
+F14 7.6 refire row: added A_ClearReFire (stateprovider.zs:520).
+F15 7.6 UseRange row: "use check reads OffhandWeapon's value" -> "not shared"; added six rows (obituary; AXEBLOOD/THRUGHOST/MELEEWEAPON; MBF21; sv_rememberlastweapon; crosshair).
+F16 7.6 slot cycling row: added checkammo = !sv_dontcheckammo (g_game.cpp:369, d_main.cpp:568).
+F17 7.7 stabilised draw: "the bit ... is not drawn" -> renderer tests the global and skips every layer called by the offhand weapon. 9.4: added eye offset, hand transform and the second static.
+F18 10.2 row 19: added inflictor-present, not-self and player-source NODMGTHRUST conditions.
+F19 10.3 DMG_FORCED: "skips rows 2, 5, 9-16, 20, 23 and buddha" -> adds 23-25, Strife auto-health, monster armor, both buddha checks, with lines.
+F20 10.3 DMG_EXPLOSION: "no reader found in p_interaction.cpp" -> also set by Hexen blast; no reader anywhere. 10.7: added obituary from ReadyWeapon only.
+F21 Walls, custom haptic: "zero-effect LineAttack ... which also deals that damage" -> LAF_NOINTERACT fires it without damage.
+F22 Not settled: NOAUTOFIRE row reworded to shot rate only; pitch row reworded to "confirm"; new LineAttack-offset row;
+    UseRange row and flag-readers row removed (settled); cached-height row and slot row updated; conflicts row for 21_INPUT marked settled.
+
+CORRECTIONS FOR OTHER REPORTS (not edited)
+- 21_INPUT.md section 4, last gotcha: wrong "an off-hand +NOAUTOFIRE weapon is held off while the main hand fires";
+  right "held off only on a tic where the main hand starts a shot from its ready state; not while the main hand is
+  mid-animation or refiring through A_ReFire" (player.zs:478-484, 583-584; stateprovider.zs:501).
+- 08_BOWS_OFFHAND.md section 2 line 74 and wall W3: wrong "weaponStabilised ... PC/OpenVR only", "driven only by
+  gl_openvr.cpp:1716-1727"; right "the Quest wrapper sets it too" (QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:131-142).
+- _BASELINE_FACTS.md section 2 line 77: incomplete "bTwoHanded forcibly clears the offhand weapon - player.zs:1989-1992";
+  right "works both ways: player.zs:1980-1984 and player.zs:1989-1993".
+- _BASELINE_FACTS.md section 2 line 78: wrong ":2031" for CheckWeaponButtons; right "declared player.zs:2861, called
+  player.zs:587-588" (2031 is the hand filter in BestWeapon).
+
+COORDINATOR ITEM (from the checker of report 13)
+UseRange is read for both hands (main p_map.cpp:6176, 6297; offhand 6185, 6306), only with use_mode > 0 (default 0,
+p_map.cpp:105). Confirmed from source independently; already fixed by F3 (section 2.3), F15 (section 7.6) and F22
+(the Not settled item "Main-hand Weapon.UseRange", item 8 in the table before fixes, removed as settled).
+
+VERDICT
+Citations: 1901 before (1972 after), 40 sampled, 40 OK / 0 OFF / 0 WRONG / 0 MISSING; generated tables 30 rows,
+28 OK, 1 WRONG (UseRange), 1 not-traced now settled (AXEBLOOD). Prose claims changed: A_ThrowGrenade cvar, the
+A_FireProjectile pitch argument, UseRange, default bind layout, DMG_FORCED skip list, the haptic HACK, NOAUTOFIRE
+detail, TWOHANDED wording. With these fixes the report is fit to publish.
