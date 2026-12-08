@@ -389,8 +389,12 @@ name, `-file` for two bundled mods (`mods/laser-sight-0.5.5-vr.pk3`, `mods/Ultim
 the other five differ only in the IWAD name). So a stock install passes **no `+set` and no cvar
 override**, and the only `+` command is `logfile`. It does load two mods next to yours: both archives
 are re-copied to the headset on every start (`GLES3JNIActivity.java:285-286`), while `commandline.txt`
-is copied only when missing (`GLES3JNIActivity.java:271`). The two archives are not in the checkout, so
-which cvars, menus and key sections their own lumps add is not settled (see "Not settled" 4). Their
+is copied only when missing (`GLES3JNIActivity.java:271`). What their own lumps add is now read
+(corrected 2026-12-08; see 29_LUMPS §9.4): the laser sight defines 13 `user` cvars, all prefixed `m8f_`
+(`QuestZDoom:assets/mods/laser-sight-0.5.5-vr.pk3:cvarinfo.txt:1-14`), one KEYCONF key section with three
+aliases and one `AddMenuKey`, no `bind` or `defaultbind` (`QuestZDoom:assets/mods/laser-sight-0.5.5-vr.pk3:keyconf.txt:1-7`),
+an option menu, and the event handler `m8f_ls_EventHandler`; the cheat menu defines no cvars and appends
+a submenu to `OptionsMenu` (`QuestZDoom:assets/mods/Ultimate-Cheat-Menu.zip:Menudef.txt:15`). Their
 CVARINFO names share the cvar name space with yours (§3 gotchas). Per-profile files
 `profiles/commandline_<profile>.txt` replace `commandline.txt` on a restart
 (`GLES3JNIActivity.java:111-115`). The engine's own command-line file reader is compiled out on Android
@@ -772,7 +776,7 @@ Flags: **A** `CVAR_ARCHIVE`, **G** `CVAR_GLOBALCONFIG`, **N** `CVAR_NOINITCALL`.
 | `vr_overlayscreen_dist` | `:87` | Float | 0.0 | A G | Overlay distance. **No Quest reader**; PC only (`ovr:1177`). |
 | `vr_overlayscreen_vpos` | `:88` | Float | 0.0 | A G | Overlay height. **No Quest reader**; PC only (`ovr:1178`). |
 | `vr_overlayscreen_bg` | `:89` | Int | 0 | A G | Overlay background color index. **No Quest reader**; PC only (`ovr:928-942`). |
-| `vr_kill_momentum` | `:91` | Float | 0.0 | A G | **No Quest reader**; PC only (`ovr:2470`). |
+| `vr_kill_momentum` | `:91` | Float | 0.0 | A G | **No live reader on either build**: its only use, `ovr:2470`, is inside `#if 0` (`ovr:2469-2482`). (Corrected 2026-12-08; see 27_VR_LAYER, Conflicts.) |
 | `vr_vunits_per_meter` | `:94` | Float | 34.0 | A G | Map units per metre for head and hand positions (`oxr:154`, `:442`, `:593-595`). |
 | `vr_height_adjust` | `:95` | Float | 0.0 | A G | Metres added to the HMD height (`oxr:154`, `:446`). |
 | `vr_control_scheme` | `:96` | Int | 0 | A G N | Quest: picks which controller is dominant and the button layout; 0 right-handed, 10 left-handed, 11 left-handed alternate (`QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:401-415`; values `QuestZDoom:Projects/Android/jni/QzDoom/TBXR_Common.h:77-79`). Below 10 means right-handed in the renderer too (`oxr:444-445`). Callback resets button states (`hw_vrmodes.cpp:96-99`). |
@@ -878,6 +882,13 @@ ones it depends on into its own options menu (§6.3). What each one removes is c
 | `gl_weaponlight` | `src/rendering/hwrenderer/scene/hw_lighting.cpp:37` | Int 0 | A | muzzle-flash extra light (`src/rendering/hwrenderer/scene/hw_lighting.h:19`) |
 | `gl_light_models` | `src/rendering/hwrenderer/hw_models.cpp:47` | Bool true | A | declared, no reader found (agrees with report 12 §8) |
 | `gl_coronas` | `src/rendering/hwrenderer/scene/hw_drawinfo.cpp:64` | Bool true | A | its only reader is commented out (`hw_drawinfo.cpp:934`) |
+| `gl_sprite_distance_cull` | `hw_sprites.cpp:763` | Float 2000 | A G | sprites and models past this distance are not drawn; tested before the model lookup (`hw_sprites.cpp:786-787`) |
+| `gl_line_distance_cull` | `src/rendering/hwrenderer/scene/hw_bsp.cpp:267` | Float 4000 | A G | walls past this distance are not drawn (`hw_bsp.cpp:271`) |
+| `gl_light_distance_cull` | `src/playsim/a_dynlight.cpp:73` | Float 2000 | A G | dynamic lights past this distance are skipped (`src/rendering/hwrenderer/hw_dynlightdata.h:62`) |
+| `gl_lite_shader` | `src/common/rendering/gl/gl_shader.cpp:55` | Bool false | A G | a reduced shader set (`gl_shader.cpp:715`) and forced Doom light mode (`src/g_level.cpp:164`) |
+| `underwater_fade_scalar`, `blood_fade_scalar`, `pickup_fade_scalar`, `powerup_fade_scalar` | `src/rendering/2d/v_blend.cpp:58-61` | Float **0.0** each | A | screen tints for water, pain, pickups and powerups; 0 turns each off (`v_blend.cpp:125`, `:145`, `:164`, `:323`) |
+
+(The last five rows added 2026-12-08; see 16_RENDERING_WORLD, Conflicts item 5.)
 
 Client effect switches that are read **inside the playsim** (they only set `RF_INVISIBLE` or skip a
 cosmetic spawn, but the code runs in play):
@@ -1129,16 +1140,16 @@ handler when the options menu closes.
    close the app from the system menu, relaunch.
 3. **Which `vr_*` cvars the Quest input code reads: settled** (§10). Eight are read by the wrapper;
    ten have no Quest reader, and two more have no reader in either repo.
-4. **Default values in a fresh Quest install: settled for the engine and the command line, not for
-   the two bundled mods.** The wrapper code adds no cvar overrides and ships no config file (§4.2).
+4. **Default values in a fresh Quest install: settled** (bundled mods settled 2026-12-08; see
+   29_LUMPS §9.4). The wrapper code adds no cvar overrides and ships no config file (§4.2).
    The stock `commandline.txt` and the six profile files are APK assets copied on first run
    (`GLES3JNIActivity.java:271`, `:288-293`) and are in the wrapper checkout: none has a `+set` or any
    cvar override; the only `+` command is `logfile` (`QuestZDoom:assets/commandline.txt:1`;
    `QuestZDoom:assets/profiles/commandline_Doom.txt:1`). So source defaults apply to every engine cvar.
-   Still open: the stock line loads `mods/laser-sight-0.5.5-vr.pk3` and `mods/Ultimate-Cheat-Menu.zip`,
-   and those archives are not checked out. What their CVARINFO, MENUDEF and KEYCONF lumps define or
-   change is not settled. Settle by opening the two archives from an APK or from
-   `/sdcard/QuestZDoom/mods/`. The separate launcher app that rewrites `commandline.txt` is not in
+   The stock line also loads `mods/laser-sight-0.5.5-vr.pk3` and `mods/Ultimate-Cheat-Menu.zip`. Their
+   lumps are now read: the laser sight adds 13 `m8f_` user cvars, a key section with no binds, an
+   option menu and an event handler; the cheat menu adds only a submenu to `OptionsMenu`. Neither
+   changes an engine cvar (§4.2). The separate launcher app that rewrites `commandline.txt` is not in
    either repository.
 5. **KEYCONF `defaultbind` with arbitrary command text.** By reading `c_bind.cpp:634-644` and
    `:901-913` the text runs in safe context when the key is pressed. Settle with a KEYCONF
