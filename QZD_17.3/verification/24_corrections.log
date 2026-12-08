@@ -1,0 +1,132 @@
+24_CVARS.md - independent citation check
+Date: 2026-12-08
+Engine: /home/claude/engines/qzd, tag qzd17.3. Wrapper: /home/claude/engines/qzd_wrapper (QuestZDoom, tag qzd17.3).
+Read-only, source reading only; nothing was run.
+Seed: 24  (random.seed(24); random.sample(engine, 15) + random.sample(wrapper, 5))
+Seed for the section 10 row check: 2424 (random.sample(range(59), 10))
+
+STEP 1 - CITATIONS
+Extracted with a script: every backticked `path:line` or shorthand `:line` outside code fences,
+shorthand and the aliases oxr / ovr / VID resolved from context.
+Total 829 before the fixes (790 engine, 39 written with the QuestZDoom: prefix or the VID alias).
+
+STEP 2/3 - THE 20 SAMPLED CITATIONS
+ #  report line  citation (resolved)                                              verdict
+ 1  L149   src/common/console/c_cvars.h:59                                         OK  CVAR_UNSETTABLE
+ 2  L184   wadsrc/static/zscript/engine/base.zs:699                                OK  native int GetInt()
+ 3  L193   base.zs:708                                                             OK  native void SetFloat(double)
+ 4  L194   base.zs:709                                                             OK  native void SetString(String)
+ 5  L200   base.zs:714-717                                                         OK  CustomIntCVar.ModifyValue
+ 6  L217   src/common/scripting/backend/codegen.cpp:6839-6849                      OK  bare name -> FxCVar; userinfo refused
+ 7  L240   wadsrc/static/zscript/engine/ui/menu/optionmenuitems.zs:1274            OK  ScaleSlider Init arguments
+ 8  L359   QuestZDoom:java/com/drbeef/questzdoom/GLES3JNIActivity.java:81          OK  progdir = "/sdcard/QuestZDoom"
+ 9  L374   QuestZDoom:.../GLES3JNIActivity.java:338                                OK  command line text passed to onCreate
+10  L398   QuestZDoom:Projects/Android/jni/QzDoom/TBXR_Common.cpp:1392-1397        OK  destroy message sets destroyed; exit(0) at 1965-1972
+11  L631   src/g_game.cpp:2862                                                     OK  UNSAFE_CCMD(playdemo)
+12  L762   QuestZDoom:.../VrInputDefault.cpp:194-195                               OK  vr_weaponRotate into offhand angles
+13  L771   QuestZDoom:.../VrInputDefault.cpp:269-293                               OK  snap versus smooth turn at 10
+14  L813   src/playsim/p_actionfunctions.cpp:93                                    OK  ext_haptic_level_global_intensity, Float 1.0, A G
+15  L871   src/playsim/p_mobj.cpp:164                                              OK  cl_missiledecals Bool true
+16  L893   src/d_main.cpp:621                                                      OK  compatmode ARCHIVE|NOINITCALL
+17  L947   src/d_main.cpp:264                                                      OK  fraglimit SERVERINFO
+18  L947   src/d_main.cpp:282                                                      OK  timelimit SERVERINFO
+19  L957   src/d_netinfo.cpp:658-663                                               OK  only settings controllers send
+20  L1134  src/common/rendering/hwrenderer/data/hw_vrmodes.cpp:123                 OK  use_action_spawn_yzoffset definition
+Result: 20 checked (15 engine, 5 wrapper). OK 20 / OFF 0 / WRONG 0 / MISSING 0.
+
+STEP 4 - CHALLENGED CLAIMS (code read independently)
+(a) SetInt/SetFloat/SetString/ResetToDefault abort for a non-CVAR_MOD cvar unless a menu event is
+    in progress; no ui-versus-play test.                                                HOLDS
+    vmnatives.cpp:951-957, 984-990, 1018-1024, 1057-1063: the only test is CVAR_MOD, then
+    DMenu::InMenu == 0 -> ThrowAbortException. InMenu is raised in three places only
+    (menu.cpp:287-289, 301-303, 323-325). struct CVar and its methods carry no scope keyword
+    (base.zs:685-712). SetBool is a script wrapper over SetInt.
+(b) handlerClass exists at this tag and gives mod cvars a script callback.               HOLDS, one gap fixed
+    Parser d_main.cpp:1718-1725, creation :1808 -> c_cvars.cpp:1498-1511; handler objects made at
+    d_main.cpp:3461 (c_cvars.cpp:626-639, 1892-1903); call at c_cvars.cpp:1879-1890 from ForceSet
+    (:268-269); base classes base.zs:714-737.
+    Gap: for a `user` + handlerClass cvar, ForceSet queues the userinfo change (c_cvars.cpp:265-267)
+    BEFORE the callback runs (:268-269), and the per-player shadow is later set natively
+    (d_netinfo.cpp:909-922). So the shadow, which play code must read, holds the unclamped value.
+    The report's own CVARINFO example is a `user handlerClass` cvar. Added to 7.1 and to row 15.
+(c) nosave is its own scope and strips server/user.                                       HOLDS
+    d_main.cpp:1714-1717 sets CVAR_CONFIG_ONLY; :1735-1739 clears SERVERINFO and USERINFO;
+    :1744-1748 requires one of the three.
+(d) Loading a save overwrites current server cvars.                                       HOLDS
+    Write g_game.cpp:2572 (filter :2099). Read :2274 with savegamerestore already true (:2263), so
+    D_SendServerInfoChange returns false (d_netinfo.cpp:656) and SetGenericRep falls through to
+    ForceSet (c_cvars.cpp:301-305). Human players keep current userinfo (p_saveg.cpp:857-859).
+(e) Quest: working directory /sdcard/QuestZDoom, arguments from commandline.txt, a system close
+    exits without saving the config.                                                    HOLDS
+    GLES3JNIActivity.java:81, :304 -> QzDoom_OpenXR.cpp:768-772 (chdir), again at :249. File read
+    java :303-318, '#' lines dropped, passed at :338; split at QzDoom_OpenXR.cpp:577-578; engine
+    + commands c_dispatch.cpp:867-896. System close: java onDestroy :441-463 -> native onDestroy
+    posts MESSAGE_ON_DESTROY (QzDoom_OpenXR.cpp:662-668) -> TBXR_Common.cpp:1392-1397 -> :1965-1972
+    exit(0). No atexit handler exists outside win32 (grep), and M_SaveDefaults is reached only from
+    InitShutdown, restart, writeini, openconfig and CVar.SaveConfig. In-game quit does save:
+    d_main.cpp:3966-3978 -> :2345, before VR_Shutdown (QzDoom_OpenXR.cpp:293-302).
+(f) On Quest VR_HapticEvent is the wrapper's and forwards to Java; engine
+    src/QzDoom/qzdoom_common.cpp is not compiled for Quest.                               HOLDS
+    Engine mobile/Android_src.mk has no qzdoom_common entry and no wildcard; its QZDOOM_SRC list
+    (:557-565) names ../../QzDoom/*.cpp, i.e. the wrapper files. qzdoom_common.cpp appears only in
+    src/CMakeLists.txt:991. The wrapper's jni/Android.mk and Application.mk only include the
+    engine's mobile/Android.mk. Wrapper body: QzDoom_OpenXR.cpp:379-390 -> jni_haptic_event
+    (:476-488) -> Java haptic_event (GLES3JNIActivity.java:126-139), which calls an external haptics
+    service only when one is bound. Engine stub: qzdoom_common.cpp:65-67.
+(g) AddOptionMenu "VROptionsMenu" works although the menu is protected.                   HOLDS
+    menudef.txt:2909 is protected. mProtected is tested only in ReplaceMenu (menudef.cpp:720);
+    ParseAddOptionMenu (:1268-1279) checks only that the target is an option menu. The item
+    "VRWeaponOptions" exists (menudef.txt:2919), so `after "VRWeaponOptions"` resolves
+    (menudef.cpp:820-850). m_simpleoptions defaults to false (doommenu.cpp:81), so the full options
+    menu with the VR link (menudef.txt:367) is the one shown.
+(h) Section 10 table, 10 rows at seed 2424: vr_mode, vr_swap_eyes, vr_overlayscreen,
+    vr_overlayscreen_bg, vr_weaponRotate, vr_2dweaponOffsetZ, vr_use_alternate_mapping,
+    vr_secondary_button_mappings, vr_momentum, vr_automap_fixed_pitch.                     HOLDS (10 of 10)
+    Definition line, type, default and flags match hw_vrmodes.cpp for all ten (and, read in passing,
+    for all 57 definitions in that file; the grep gives 59 in three files as stated). Quest readers
+    match a grep of both trees: VrInputDefault.cpp:159, 194 (weaponRotate), :52-55
+    (secondary mappings), hw_openxrdevice.cpp:415, 291, player.zs:1374; no reader for
+    vr_use_alternate_mapping in either tree; vr_overlayscreen and _bg have no Quest reader
+    (wrapper VR_UseScreenLayer, QzDoom_OpenXR.cpp:107-110). The wrapper reads exactly eight vr_
+    cvars; VrCommon.h:8-18 has eleven EXTERN_CVAR lines. vr_mode has further readers the row does
+    not list (c_bind.cpp:739, gles_stereo3d.cpp:170); not an error.
+Also read: ACS ConsoleCommand stub (p_acs.cpp:10337-10344), DEFCVARS refusal (d_defcvars.cpp:46-54),
+Command/SafeCommand (optionmenuitems.zs:224-298, vmnatives.cpp:1161-1177). All hold.
+No verdict in the go/no-go table or the walls table changed.
+
+STEP 5 - CODE EXAMPLES
+CVARINFO keywords server/user/nosave/noarchive/cheat/handlerClass and the five types: d_main.cpp:1694-1769.
+ZScript: WorldTick (events.zs:177), EventHandler (events.zs:222, play via :147), MAXPLAYERS
+(constants.zs:3), players / playeringame (doombase.zs:22-23), CVar.GetCVar (doombase.zs:82),
+GetBool (base.zs:698), CustomFloatCVar.ModifyValue (base.zs:719-722), clamp (builtin).
+MENUDEF: OptionValue, OptionMenu, Title, Option, StaticText, SafeCommand, Submenu, AddOptionMenu,
+"OnOff" (menudef.txt:328). KEYCONF: alias, addkeysection, addmenukey (c_dispatch.cpp:180-183).
+Console: resetcvar takes several names (c_cvars.cpp:1656-1678), netevent (events.cpp:2433),
+writeini. MAPINFO AddEventHandlers (gi.cpp:395). All exist at the tag. No example changed.
+
+STEP 6 - FIXES (before -> after)
+1. Fact 8.  "written only on a clean exit, a restart, `writeini`, or `CVar.SaveConfig()`"
+   -> adds `openconfig` and its call site m_misc.cpp:316-320 (a fifth writer the list missed).
+2. Go/no-go row 15.  "EXISTS" -> "EXISTS (for a `user` cvar the per-player copy is not clamped, 7.1)".
+3. Section 7.1.  (nothing) -> new bullet: a `user` + handlerClass cvar is clamped only in the named
+   cvar; the shadow gets the raw value (c_cvars.cpp:265-269; d_netinfo.cpp:565-572, 909-922, 388-426).
+4. Section 9.  "The only stock latched server cvar found ... is `deathmatch`" -> "`skill`
+   (g_game.cpp:123) and `deathmatch` (g_game.cpp:125); grep finds no other".
+5. Section 10, second table.  use_action_spawn_yzoffset "not traced in this report" -> its readers
+   (p_map.cpp:4896, 5227, 5668; p_mobj.cpp:7503; attacks.zs:492; menu menudef.txt:3678), read in the playsim.
+6. Section 4.2 (coordinator's addition).  New paragraph "What the shipped files contain (settled)":
+   stock commandline.txt is `qzdoom -file <two bundled mods> +logfile questzdoom.log`
+   (QuestZDoom:assets/commandline.txt:1); profiles add --supersampling, --msaa, -iwad only
+   (QuestZDoom:assets/profiles/commandline_Doom.txt:1); no +set, no cvar override; mods re-copied on
+   every start (GLES3JNIActivity.java:285-286), commandline.txt only when missing (:271).
+7. Not settled 4.  "partly settled ... asset files are not in the wrapper checkout (find finds
+   nothing)" -> settled for the engine and the command line from the asset files; still open: what
+   the lumps of the two bundled mod archives define (archives not checked out).
+8. Not settled 11.  "readers were not traced" -> "settled (section 10, second table)".
+9. Conflicts 7.  "What the Java side does with the event was not traced here" -> it forwards to an
+   external haptics service only if one is bound (GLES3JNIActivity.java:126-139).
+
+REVERSE CHECK ("not in this repository" / "not settled" about Quest)
+Items settled from the wrapper tree: Not settled 4 (fix 6, 7), Conflicts 7 (fix 9).
+Left open, correctly: device timing of a system close (Not settled 2); the launcher app; the two
+bundled mod archives.
