@@ -36,9 +36,9 @@ the offhand writes:
   is taken straight out of `GetWeaponTransform(&mat, VR_MAINHAND)`, i.e. the hand's world
   matrix translation, and `AttackRoll` from `weaponangles[ROLL]`.
 - Offhand, identical shape: `gl_openvr.cpp:2541-2554`.
-- OpenXR backend, same assignments: `src/common/rendering/hwrenderer/data/hw_openxrdevice.cpp:586-597`
-  (main hand), `:599-610` (offhand) — **but see §0a, those two blocks read globals that
-  nothing in this tree writes.**
+- OpenXR backend (Quest), same assignments: `src/common/rendering/hwrenderer/data/hw_openxrdevice.cpp:587-596`
+  (main hand), `:600-609` (offhand). The globals those blocks read are written by the Quest wrapper
+  (§0a). (Corrected 2026-12-08; see 27_VR_LAYER §4.1.)
 
 So **both hands are freely readable in world space, with full yaw/pitch/roll each.** The
 "one-readable-hand problem" does not exist at this tag. Every two-handed mechanic below —
@@ -55,18 +55,21 @@ hand-difference maths yields exactly zero. **Gate every hand-derived control on
 
 ### 0a. A second, worse caveat: which VR backend actually feeds those fields
 
-In this tree, the globals `hmdPosition`, `weaponoffset` and `offhandoffset` are declared in
-`src/QzDoom/qzdoom_common.cpp:11-15` and are **written by exactly one place**:
-`src/rendering/gl/stereo3d/gl_openvr.cpp:1733-1740` (main hand), `:1763-1770` (offhand),
-and `VR_SetHMDPosition` called from `gl_openvr.cpp:2400`. A full-tree grep finds no other
-writer.
+(Rewritten 2026-12-08; see 27_VR_LAYER §2-§3. The October text said the OpenXR-path writer was not in
+this checkout.)
 
-The OpenXR desktop backend `src/common/rendering/hwrenderer/data/hw_openxrdevice.cpp`
-*reads* those globals (`:593-595`, `:606-608`) but nothing in this tree writes them on that
-path — the writer lives in the Android/Quest native layer, which is not in this checkout.
-I could not find an OpenXR-path writer. Treat it as **unverified** that `HmdPosition` and
-`AttackPos`/`OffhandPos` are live when running through OpenXR on PC (VDXR, etc.). Test it
-before building on it; see §7.
+The globals `hmdPosition`, `weaponoffset` and `offhandoffset` are written in two places, one per build:
+
+- **Quest (OpenXR):** by the wrapper repo `github.com/emawind84/QuestZDoom` at tag `qzd17.3` (cited with
+  the prefix `QuestZDoom:`): hands at `QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:147-195`,
+  head at `VR_SetHMDPosition`, `QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:197-208`. The
+  engine's `hw_openxrdevice.cpp` reads them (`:593-595`, `:606-608`).
+- **PC (OpenVR):** `src/rendering/gl/stereo3d/gl_openvr.cpp:1733-1740` (main hand), `:1763-1770`
+  (offhand), and `VR_SetHMDPosition` called from `gl_openvr.cpp:2400`.
+
+A PC build has no OpenXR path at all: `USE_OPENXR` is defined only in the Android makefile
+(`mobile/Android_src.mk:15`). So on both real builds `HmdPosition`, `AttackPos` and `OffhandPos` are
+live; the five-minute print test in §7 is still a good first run.
 
 `Actor.HmdPosition` itself (`actor.zs:277`, `actor.h:1668`, written at
 `hw_vrmodes.cpp:445`) is the raw tracking-space HMD position **in metres**, not map units,
@@ -83,7 +86,7 @@ multiplies the player's horizontal velocity by `0.0001` every tic while on the g
 false, `hw_vrmodes.cpp:120`), so a ground vehicle built on player velocity stops dead every
 tic until you re-set `player.keepmomentum = true` each tic — and `A_ChangeVelocity`, the
 obvious way to push a player, silently does nothing unless `vr_recoil` is on, which also
-defaults off (`actions.zs:74-76`, `src/playsim/p_actionfunctions.cpp:90`); write `Actor.Vel`
+defaults off (`actions.zs:75-77`, `src/playsim/p_actionfunctions.cpp:90`); write `Actor.Vel`
 directly.
 With that handled, a vehicle on this engine must be **the player pawn itself**, not an actor
 the player rides: `PlayerPawn.MovePlayer` and `PlayerPawn.PlayerThink` are plain ZScript virtuals
@@ -205,7 +208,7 @@ no ZScript exposure of those two fields.
 | `Actor.A_SetSize(radius, height, testpos)` | `actor.zs:1314` | grow the hitbox into a car |
 | `Actor.Gravity`, `Mass`, `Speed`, `radius`, `height`, `Friction` | `actor.zs:176`, `:165`, `:113`, property at `:433` | per-actor scalars |
 | `Actor.Pitch`, `Actor.Roll` | `actor.zs:110-111` | lean and pitch, see MODELDEF below |
-| `A_SetAngle/A_SetPitch/A_SetRoll(x, flags, ptr)` | `actor.zs:1272-1274` | `SPF_INTERPOLATE` keeps the renderer smooth |
+| `A_SetAngle/A_SetPitch/A_SetRoll(x, flags, ptr)` | `actor.zs:1272-1274` | `SPF_INTERPOLATE` keeps the renderer smooth. In this fork, when the target is the calling player's own pawn, `A_SetAngle` and `A_SetPitch` do nothing in VR (`src/playsim/p_actionfunctions.cpp:2907-2910`, `:2938-2941`) and `A_SetRoll` does nothing at all, VR or not (`:2967-2971`). (Corrected 2026-12-08; see 20_MAPS_LEVELS, Conflicts.) |
 | `Actor.ClearInterpolation()` | `actor.zs:734` | after any teleport-grade move |
 | `Actor.LinkToWorld` / `UnlinkFromWorld(out LinkContext)` | `actor.zs:841-842` | required around `bSolid`/`bNoBlockmap` changes, see `movingcamera.zs:491-495` |
 | flags `bNOGRAVITY`, `bFLOAT`, `bSOLID`, `bNOCLIP`, `bCANPASS`, `bACTLIKEBRIDGE`, `bTHRUACTORS`, `bNOFRICTION`, `bBLOCKEDBYSOLIDACTORS` | `thingdef_data.cpp:127`, `:130`, `:119`, `:129`, `:158`, `:211`, `:166`, `:324`, `:280` | |
@@ -301,7 +304,7 @@ slopes (`P_CheckSlopeWalk`, `p_mobj.cpp:2160`) and radius-substepped collision f
 2. **keepmomentum self-clears.** `player.zs:1385-1388` clears it once both
    `|vel.x|` and `|vel.y|` fall below `vr_momentum_threshold` (default `1.0`,
    `hw_vrmodes.cpp:121`). Re-set it each tic; do not set it once.
-3. **`A_ChangeVelocity` is a no-op on players** by default (`actions.zs:74-76`).
+3. **`A_ChangeVelocity` is a no-op on players** by default (`actions.zs:75-77`).
 
 **Feel knobs:** `speed` ramp per tic (accel), a per-tic `speed *= drag`, `Angle` rate as a
 function of `speed` (slow at speed = arcade-correct), `Actor.Friction` /
@@ -531,6 +534,9 @@ than the folklore.
 **34.0** (`src/common/rendering/hwrenderer/data/hw_vrmodes.cpp:94`), and a tic is 1/35 s.
 So one unit/tic = 34⁻¹ × 35 m/s = **1.03 m/s = 3.71 km/h = 2.30 mph**. Handy sanity check:
 Doom's run speed is about 12.5 u/tic → ~46 km/h, which is the famous "Doomguy runs 50 km/h".
+(Corrected 2026-12-08; see 26_PHYSICS, Conflicts C14: on this engine, by arithmetic, the VR run speed is
+9.5 u/tic with default cvars and 12.67 with `vr_momentum` on; stock GZDoom's run would give 16.67. The
+conversions above are unaffected.)
 
 | Speed | u/tic | km/h | mph |
 |---|---|---|---|
@@ -594,11 +600,13 @@ tunnel; you pay CPU.** Two real consequences:
 - **Cost scales linearly with speed and inversely with radius.** Growing the hitbox with
   `A_SetSize` (`actor.zs:1314`) to car dimensions *reduces* the substep count. A radius-48
   car at 200 u/tic does ~5 `TryMove`s instead of 14.
-- **Blocked substeps abort the rest of the move** — `P_SlideMove` is invoked with
-  `(onestep, totalsteps)` (`p_mobj.cpp:2283`) and if velocity goes to zero, `steps = 0`
-  (`:2285`). A glancing hit at speed will *stop* a vehicle rather than deflect it unless you
-  re-apply thrust next tic. Build the "scrape along the barrier" feel yourself by detecting
-  `Vel` collapse and restoring the tangential component.
+- **What a blocked substep does depends on `+SLIDESONWALLS`.** With it (the player pawn has it,
+  `player.zs:112`), `P_SlideMove` (`p_mobj.cpp:2281`) writes the wall-parallel remainder back to
+  `Vel` (`p_map.cpp:3331-3332`) and the move continues with it (`p_mobj.cpp:2287-2296`); the steps
+  are dropped only if that remainder is zero (`:2283-2286`). So a player-pawn vehicle scrapes along
+  the barrier for free. A separate vehicle actor without the flag has its XY velocity zeroed
+  (`p_mobj.cpp:2398-2402`): a glancing hit *stops* it, and you restore the tangential component
+  yourself. (Corrected 2026-12-08; see 26_PHYSICS, Conflicts C5.)
 
 **Hitscan and projectile reach is separate:** `PLAYERMISSILERANGE` is 8192
 (`src/playsim/p_local.h:69`) and `MISSILERANGE` 2048 (`:68`) — fine at highway speeds, but a
@@ -860,7 +868,7 @@ someone a day.** None of them error, warn or log.
 2. `keepmomentum` self-clears once speed drops under `vr_momentum_threshold`, default 1.0
    (`player.zs:1385-1388`, `hw_vrmodes.cpp:121`). Set it every tic, not once.
 3. `A_ChangeVelocity` returns without doing anything on a player unless `vr_recoil` is set,
-   and it defaults false (`wadsrc/static/zscript/actors/actions.zs:74-76`,
+   and it defaults false (`wadsrc/static/zscript/actors/actions.zs:75-77`,
    `src/playsim/p_actionfunctions.cpp:90`). Write `Actor.Vel` directly.
 4. `COMPATF_WALLRUN` — off by default (`compatmode 0`, `d_main.cpp:621`) but settable by the
    user's compat preset or by an individual map (`compatibility.cpp:152`) — silently caps
@@ -928,8 +936,9 @@ Steps 1-3 are the whole physics model and are perhaps 120 lines. Steps 4-5 are c
 
 ## 7. Open questions
 
-1. **Does the OpenXR desktop path populate `HmdPosition`, `AttackPos` and `OffhandPos` at
-   all?** In this tree only `gl_openvr.cpp` writes the backing globals (§0a). Resolve with a
+1. **Does the OpenXR path populate `HmdPosition`, `AttackPos` and `OffhandPos` at
+   all?** Settled from source for Quest: yes, the wrapper writes the backing globals (§0a). A PC build
+   has no OpenXR path. (Corrected 2026-12-08; see 27_VR_LAYER §2.) Resolve with a
    five-minute test, not by reading more code: print
    `AttackPos`, `OffhandPos`, `HmdPosition`, `OverrideAttackPosDir`, `PlayInVR` each tic from
    a trivial EventHandler, run once under SteamVR and once under the OpenXR runtime you
