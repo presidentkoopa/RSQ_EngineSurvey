@@ -1,7 +1,8 @@
 # 09 — Advanced movement mechanics as a MOD
 
-Engine surveyed: tag `qzd17.3` of `github.com/emawind84/gzdoom` (QuestZDoom PC edition).
-All citations are repo-relative at that tag. Sprite-layer only: nothing below authors a map,
+Engine surveyed: tag `qzd17.3` of `github.com/emawind84/gzdoom` (QuestZDoom engine).
+Unprefixed citations are repo-relative at that tag; `QuestZDoom:` marks the Quest wrapper repo
+`github.com/emawind84/QuestZDoom` at tag `qzd17.3` (corrected 2026-12-08; see 27_VR_LAYER §2). Sprite-layer only: nothing below authors a map,
 a linedef, a sector or a thing. Walls are found at runtime by trace or by block iterator.
 
 Builds on `_BASELINE_FACTS.md` as corrected: **both hands are fully tracked** (main hand via
@@ -29,7 +30,9 @@ natural end-of-dash, not something you must undo.
 **Trap 2 — `A_ChangeVelocity` on the player is a no-op by default.** The brief named it as an API;
 it is not one. `wadsrc/static/zscript/actors/actions.zs:63-79` short-circuits with
 `if (!vr_recoil) return;` for the player, and `vr_recoil` defaults **false**
-(`src/playsim/p_actionfunctions.cpp:90`). **Write `Actor.Vel` directly** (`actor.zs:112`).
+(`src/playsim/p_actionfunctions.cpp:90`). The gate applies when the pawn, its weapon or its items call
+it on the pawn; it tests the caller's `player` (`actions.zs:75`), so another actor calling it with a
+pointer to the player is not gated. (Corrected 2026-12-08; see 26_PHYSICS, Conflicts C13.) **Write `Actor.Vel` directly** (`actor.zs:112`).
 Any flat-screen movement code ported in will do nothing in a default install and give no error.
 
 ---
@@ -44,11 +47,11 @@ returns `HitLine` and `LineSide` (`wadsrc/static/zscript/actors/actor.zs:51`, `:
 `Line.delta` is readable (`wadsrc/static/zscript/mapdata.zs:212`), so **a true wall normal is
 reconstructible at runtime with no map changes** — that one fact is what makes wall running good
 rather than a fudge. Gravity is per-actor and writable (`Actor.Gravity`, `actor.zs:176`, consumed
-at `src/playsim/actorinlines.h:85-88`), friction is killable per-actor (`bNOFRICTION`,
+at `src/playsim/actorinlines.h:86-90`), friction is killable per-actor (`bNOFRICTION`,
 `src/scripting/thingdef_data.cpp:324`), airborne friction is already effectively absent at default
 settings (`src/playsim/p_mobj.cpp:2447-2463` with `airfriction == 1`, `src/g_level.cpp:1929-1931`),
 and `P_SlideMove` already rewrites `Vel` to the wall-parallel component
-(`src/playsim/p_map.cpp:3328-3329`), so holding a player against a wall while keeping tangential
+(`src/playsim/p_map.cpp:3331-3332`), so holding a player against a wall while keeping tangential
 speed is close to free. Comfort is the real constraint, and it is sharply limited by one hard WALL:
 **script cannot change view pitch, roll or yaw in VR** — the HMD overwrites all three after
 `R_SetupFrame` (`src/rendering/hwrenderer/hw_entrypoint.cpp:117` then `:143` →
@@ -127,7 +130,7 @@ flight through `CheckMoveUpDown` (`player.zs:1577-1590`).
 
 **Wall sliding already preserves tangential speed.** `P_XYMovement` routes blocked player moves
 into `P_SlideMove` (`src/playsim/p_mobj.cpp:2277`, `:2281`), and `FSlide::SlideMove` writes the
-clipped wall-parallel move straight back into `mo->Vel` (`src/playsim/p_map.cpp:3328-3329`).
+clipped wall-parallel move straight back into `mo->Vel` (`src/playsim/p_map.cpp:3331-3332`).
 A player with velocity pressed into a wall keeps the along-wall component with no script help.
 
 ---
@@ -141,8 +144,8 @@ Per-tic order inside one game tic (`src/p_tick.cpp:165-172`):
 1. `P_PlayerThink` for every player — `src/p_tick.cpp:168` → ZScript `PlayerThink`
    (`src/playsim/p_user.cpp:1356`). This is where `MovePlayer` zeroes velocity and
    `CheckJump` adds jump velocity.
-2. `EventHandler.WorldTick` — `src/p_tick.cpp:170` (`wadsrc/static/zscript/events.zs:177`).
-3. `Level->Thinkers.RunThinkers` — `src/p_tick.cpp:172` → `AActor::Tick`, which runs
+2. `EventHandler.WorldTick` — `src/p_tick.cpp:171` (`wadsrc/static/zscript/events.zs:177`).
+3. `Level->Thinkers.RunThinkers` — `src/p_tick.cpp:173` → `AActor::Tick`, which runs
    **`Inventory.DoEffect` on every carried item** (`src/playsim/p_mobj.cpp:4005-4017`,
    declared `wadsrc/static/zscript/actors/inventory/inventory.zs:982`) and *then*
    `P_XYMovement` (`src/playsim/p_mobj.cpp:4344`) and `P_ZMovement`
@@ -164,7 +167,7 @@ Per-tic order inside one game tic (`src/p_tick.cpp:165-172`):
   (`src/playsim/p_mobj.cpp:4344`, `:4372`), so writes to `Vel`, `bFly`, `bNoGravity` and `Gravity`
   land the same tic. Not per-player, so key everything on `players[i]` explicitly — and on the
   owner, per the netplay rule.
-- **`PlayerPawn.TickPSprites()`** (called `player.zs:1796`) — the other clean hook, and the right
+- **`PlayerPawn.TickPSprites()`** (called `player.zs:1798`) — the other clean hook, and the right
   one if the mechanic's visible component lives on the weapon psprite (which, given W7, is where
   most of the "feel" for these mechanics has to go).
 
@@ -173,18 +176,21 @@ Per-tic order inside one game tic (`src/p_tick.cpp:165-172`):
 | API | Where | Notes |
 |---|---|---|
 | `Actor.Vel` (vector3, writable) | `actor.zs:112` | The one reliable mover. Write it, then set `player.keepmomentum = true`. |
-| `Actor.Thrust(speed, angle)` | `actor.zs:860` | **Adds `ThrustAngleOffset`** (`src/playsim/actor.h:1607-1613`), which the OpenVR layer sets from the offhand controller when `vr_move_use_offhand` (`src/rendering/gl/stereo3d/gl_openvr.cpp:2603-2606`) and which is **not exposed to ZScript** (no `DEFINE_FIELD`). So `Thrust` has an unreadable direction bias in VR. Do not use it for a directional dash. |
+| `Actor.Thrust(speed, angle)` | `actor.zs:860` | **Adds `ThrustAngleOffset`** (`src/playsim/actor.h:1607-1613`), which the OpenVR layer sets from the offhand controller when `vr_move_use_offhand` (`src/rendering/gl/stereo3d/gl_openvr.cpp:2603-2606`) and which is **not exposed to ZScript** (no `DEFINE_FIELD`). So on PC SteamVR `Thrust` has an unreadable direction bias. On Quest it has none: the OpenXR write is inside `#if 0` (`hw_openxrdevice.cpp:653-664`) and the wrapper rotates the stick instead (`QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:197-201`), so the offset stays 0. (Corrected 2026-12-08; see 26_PHYSICS, Conflicts C6.) Writing `Vel` is still the portable choice for a directional dash. |
 | `A_ChangeVelocity` | `wadsrc/static/zscript/actors/actions.zs:63-79` | **Trap 2 (§0). Unusable as a mover on the player.** It does show the correct idiom: it sets `player.keepmomentum = true` (`actions.zs:78`). |
 | `Actor.TryMove(newpos, dropoff, missilecheck, tm)` | `actor.zs:831` | Collision-checked relocation; use for blink/teleport comfort variants. |
 | `Actor.CheckMove(newpos, flags, tm)` | `actor.zs:832`, flags `PCM_DROPOFF/NOACTORS/NOLINES` at `constants.zs:545-547` | Probe a position without moving — ledge and clearance tests. |
 | `Actor.SetOrigin(newpos, moving)` | `actor.zs:753` | Unchecked relocation. Only after a `CheckMove`. |
 | `Actor.Vel3DFromAngle` | `src/playsim/actor.h:1620` (native) | |
 
-**The hard speed cap: `MAXMOVE = 30` map units per tic** — `src/playsim/p_local.h:61`, applied in
-`P_XYMovement` at `src/playsim/p_mobj.cpp:2065-2066` (quartered to 7.5 in water unless deeply
-crouched). That is the ceiling on every dash, slide and wall run here: ~1050 units/sec, about 31
-m/s at `vr_vunits_per_meter = 34` (`hw_vrmodes.cpp:94`). Writing a larger `Vel` does not produce a
-larger move; it is clipped. Tune dash speeds against 30, not against a number that feels big.
+**The speed caps** (corrected 2026-12-08; see 26_PHYSICS, Conflicts C1). `MAXMOVE = 30` map units
+per tic (`src/playsim/p_local.h:61`) is a **conditional** clamp: it runs in `P_XYMovement` at
+`src/playsim/p_mobj.cpp:2100-2105` only inside the condition at `:2096-2097` — wallrun compat for a
+player, or water, or `crouchfactor < 0.75`, and not `+NOFRICTION` for the last two. `:2065-2066` only
+picks 30 or 7.5 for it. Outside those conditions the only cap is 5000 on the length of `Vel`
+(`p_mobj.cpp:2107-2111`). 30 per tic is ~1050 units/sec, about 31 m/s at `vr_vunits_per_meter = 34`
+(`hw_vrmodes.cpp:94`): a sensible design ceiling for dashes, slides and wall runs, not an engine limit
+for a dry, standing player.
 Separately, `P_XYMovement` substeps any move larger than `radius - 1` (`p_mobj.cpp:2166-2180`) so
 fast movement does not tunnel through lines — you do not need to substep yourself.
 
@@ -194,14 +200,14 @@ fast movement does not tunnel through lines — you do not need to substep yours
 
 | Knob | Where | Effect |
 |---|---|---|
-| `Actor.Gravity` (double, writable) | `actor.zs:176`, default `1` at `actor.zs:432` | Per-actor multiplier. `GetGravity() = Level->gravity * Sector->gravity * Gravity * 0.00125` — `src/playsim/actorinlines.h:85-88`. Per-player, net-safe, instant. **The right lever for wall-run and hang-time.** |
+| `Actor.Gravity` (double, writable) | `actor.zs:176`, default `1` at `actor.zs:432` | Per-actor multiplier. `GetGravity() = Level->gravity * Sector->gravity * Gravity * 0.00125` — `src/playsim/actorinlines.h:86-90`. Per-player, net-safe, instant. **The right lever for wall-run and hang-time.** |
 | `bNOGRAVITY` | `MF_NOGRAVITY`, `src/scripting/thingdef_data.cpp:127` | Zeroes gravity entirely, but on a player above the floor it *also* enables FlyBob vertical bobbing and applies `FRICTION_FLY` (0.918) to `Vel.Z` — `src/playsim/p_mobj.cpp:2630-2645`. The bobbing is a VR nausea source. Prefer `Gravity = small` over `bNOGRAVITY`. |
-| `bNOFRICTION` (`MF8_NOFRICTION`) | `src/scripting/thingdef_data.cpp:324` | Early-returns out of all ground friction, air friction and the stop-speed clamp — `src/playsim/p_mobj.cpp:2442-2444`. A momentum-preserving slide in one flag. Also suppresses water sink damping (`p_mobj.cpp:2646`) and icy bounce (`p_map.cpp:3037`). |
+| `bNOFRICTION` (`MF8_NOFRICTION`) | `src/scripting/thingdef_data.cpp:324` | Early-returns out of all ground friction, air friction and the stop-speed clamp — `src/playsim/p_mobj.cpp:2442-2444`. A momentum-preserving slide in one flag. Also suppresses water sink damping (`p_mobj.cpp:2646`). It does not stop the icy bounce: `p_map.cpp:3037` tests `MF8_NOFRICTIONBOUNCE`, a different flag (`thingdef_data.cpp:325`). (Corrected 2026-12-08; see 26_PHYSICS, Conflicts C3.) |
 | `level.gravity`, `level.aircontrol`, `level.airfriction` | `wadsrc/static/zscript/doombase.zs:454-456` — all declared `play`, i.e. **writable** | Global, shared by every player. **Writing `level.aircontrol` does not recompute `airfriction`** — the native `AirControlChanged()` (`src/g_level.cpp:1927-1938`) is not exposed, so a mod must write `level.airfriction` itself with the same formula: `airfriction = (aircontrol <= 1/256) ? 1.0 : aircontrol * -0.0941 + 1.0004`. In multiplayer, don't. |
 | `ApplyAirControl(out movefactor, out bobfactor)` override | `player.zs:1328-1332` | **Per-player air control with no global side effects.** The correct lever if you own the player class. |
 | `Sector.friction`, `Sector.movefactor` | `wadsrc/static/zscript/mapdata.zs:370` | Writable, but this is a world-geometry edit in all but name. Out of scope under the hard rule. |
 | `Player.JumpZ` property / `PowerHighJump.Strength` | `player.zs:68`, `powerups.zs:1827` | Jump impulse. |
-| `player.keepmomentum` | `player.zs:3108` | Opts out of the VR velocity kill. **Side effect: in the non-kill branch `Speed = Default.Speed` instead of `Default.Speed * 8`** (`player.zs:1378` vs `:1382`), so stick walking is 8× weaker for as long as you hold it. Hold it only for the duration of a dash/slide. |
+| `player.keepmomentum` | `player.zs:3108` | Opts out of the VR velocity kill. **Side effect: in the non-kill branch `Speed = Default.Speed` instead of `Default.Speed * 8`** (`player.zs:1378` vs `:1382`), so the per-tic stick push is 8× smaller for as long as you hold it. Because the kill no longer runs, velocity builds up under normal friction to about 10.67 times the push, so by arithmetic the top speed is a third higher than with the kill (12.67 against 9.5 units/tic at full run), reached over about a second; acceleration is weaker, top speed is not (`player.zs:1374-1383`, `p_mobj.cpp:2531-2534`). (Corrected 2026-12-08; see 26_PHYSICS, Conflicts C4.) Hold it only for the duration of a dash/slide. |
 
 **Baked in — a mod cannot change these:**
 
@@ -356,9 +362,11 @@ resolution depends on a shorter player (sliding under something) requires
   Never pass `QF_GROUNDONLY` — it disables the effect off the floor (`a_quake.cpp:354`). Full
   caveats in W2. This is the primary impact channel for every mechanic in §4; sound and the weapon
   psprite are the others.
-- **No eye-space vignette.** Script 2D drawing in VR is composited as a world-locked quad at
-  `vr_hud_distance`/`vr_hud_scale` (`hw_openxrdevice.cpp:299-301`), not as an eye overlay, so a
-  tunnelling ring drawn in `RenderOverlay` would appear as a floating billboard. See §5.
+- **No eye-space vignette.** Script 2D drawing in VR is composited as a head-locked quad at
+  `vr_hud_distance`/`vr_hud_scale` (`hw_openxrdevice.cpp:299-301`), placed relative to the head
+  with roll held level by default, not as a full-eye overlay, so a tunnelling ring drawn in
+  `RenderOverlay` would appear as a floating panel in front of the face. See §5. (Corrected
+  2026-12-08; see 15_EVENTS, Conflicts row 2.)
 
 ---
 
@@ -526,10 +534,10 @@ leans into the wall to extend it).
 
 - **Hold against the wall:** add a small inward velocity each tic, `Vel.XY += -n * stickForce`.
   You do not need to zero the outward component yourself: `P_SlideMove` already rewrites `Vel` to
-  the wall-parallel component when the move is blocked (`src/playsim/p_map.cpp:3328-3329`,
+  the wall-parallel component when the move is blocked (`src/playsim/p_map.cpp:3331-3332`,
   reached from `src/playsim/p_mobj.cpp:2277`). This is why wall running is cheap on this engine.
 - **Reduce gravity:** `Gravity = wallRunGravity` (e.g. 0.12) — `actor.zs:176`,
-  consumed at `src/playsim/actorinlines.h:85-88`. Restore to `1` on exit. **Do not use
+  consumed at `src/playsim/actorinlines.h:86-90`. Restore to `1` on exit. **Do not use
   `bNOGRAVITY`**: on a player above the floor it switches on FlyBob vertical bobbing and
   `FRICTION_FLY` damping of `Vel.Z` (`src/playsim/p_mobj.cpp:2630-2645`), and the bobbing is a
   nausea source you did not ask for.
@@ -563,7 +571,8 @@ and lateral. Comfort wall run =
 - **No `SetViewPos` lateral shove** (`actor.zs:1278`) — this one *does* reach the headset
   (§3.6) and would be the same mistake by another route.
 - **Constant tangential speed, not accelerating.** Steady optical flow is tolerable; changing flow
-  is not. Cap it well under `MAXMOVE = 30` (§3.2).
+  is not. Cap it well under 30 units/tic (§3.2); that is a design choice, not an engine limit
+  (corrected 2026-12-08; see 26_PHYSICS, Conflicts C1).
 - **Hard duration cap** (2 s default) so the exposure is bounded.
 - **Partial blend dim** at `BlendA ≈ 0.3` for the duration (`player.zs:3123`) to damp peripheral
   flow — the nearest thing to a vignette this engine gives script (§5).
@@ -636,9 +645,12 @@ The only per-eye overlay a mod can drive is `player.BlendR/G/B/A`
 (`player.zs:3120-3123` → `src/rendering/2d/v_blend.cpp:370` → `V_DrawBlend`,
 `src/rendering/hwrenderer/hw_entrypoint.cpp:200-201`), and `V_DrawBlend` is a flat full-screen
 `Dim` over the whole viewport (`src/rendering/2d/v_blend.cpp:392-393`) — uniform, no radial falloff.
-Script 2D drawing (`RenderOverlay`) is not an alternative: in VR it is composited as a world-locked
+Script 2D drawing (`RenderOverlay`) is not an alternative: in VR it is composited as a head-locked
 quad at `vr_hud_distance` / `vr_hud_scale` (`src/common/rendering/hwrenderer/data/hw_openxrdevice.cpp:299-301`),
-so a drawn ring would float in the world rather than mask the eye.
+built on the eye projection with an identity view matrix (`hw_openxrdevice.cpp:268-316`, `:333-337`), so a
+drawn ring would float in front of the face rather than mask the eye. (Corrected 2026-12-08; see
+15_EVENTS, Conflicts row 2. `Screen.Dim` is the exception: it fills the whole eye, 17_PARTICLES_FX
+Conflicts item 6.)
 **Exact missing piece:** a per-eye radial mask in the post-process chain with a ZScript-settable
 strength — e.g. a `vr_vignette`-style uniform applied in `screen->PostProcessScene`
 (`src/rendering/hwrenderer/hw_entrypoint.cpp:198`) and a `PlayerInfo` field to drive it.
@@ -700,28 +712,33 @@ nearest the wall and leave the other silent. Per-mechanic use is in §4.
 - **The intensity is noise, not a clean pulse.** `QuakePower` returns a random value in
   `[-intensity, +intensity]` (`src/rendering/r_utility.cpp:911-921`). Good for a thud or a buzz;
   it will not give you a crisp click.
-- **This is the OpenVR path** (`OpenVRHaptics::Vibrate`, `gl_openvr.cpp:517-528`), so it inherits
-  the backend question in `00_CAPABILITIES.md` §0. OpenXR parity is unverified here.
+- **On Quest the call reaches the controllers through the OpenXR mode** (`hw_openxrdevice.cpp:755-758`
+  → `QuestZDoom:Projects/Android/jni/QzDoom/OpenXrInput.cpp:508-569`); the pulses are per frame and the
+  amplitude can be negative. On PC it is `OpenVRHaptics::Vibrate` (`gl_openvr.cpp:517-528`).
+  (Corrected 2026-12-08; see 27_VR_LAYER §8.4 C.)
 
 **Still true, and still the clean fix:** neither `VRMode::Vibrate`
 (`src/common/rendering/hwrenderer/data/hw_vrmodes.h:94`, real implementation at
-`gl_openvr.cpp:517-528`) nor `VR_HapticEvent` is bound to ZScript, and `VR_HapticEvent` is in any
-case an empty stub on this build (`src/QzDoom/qzdoom_common.cpp:65-67`), so the playsim's named
-haptic calls (e.g. `src/playsim/p_user.cpp:1301-1304`) do nothing. **Exact missing piece:** a
+`gl_openvr.cpp:517-528`) nor `VR_HapticEvent` is bound to ZScript. `VR_HapticEvent` is an empty stub
+only on PC (`src/QzDoom/qzdoom_common.cpp:65-67`); on Quest the playsim's named haptic calls (e.g.
+`src/playsim/p_user.cpp:1301-1304`) go to an external haptics service, if one is installed
+(`QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:379-390`). (Corrected 2026-12-08; see
+27_VR_LAYER §8.1.) **Exact missing piece:** a
 ZScript-callable `PlayerInfo.Vibrate(hand, duration, intensity)` thunking to `VRMode::Vibrate` —
 **a binding over an existing, working implementation, not a new feature.** One thunk, additive, no
 behaviour change for existing callers. It would turn the HACK above into a BUILDABLE and remove
-every caveat in this entry except the backend question.
+every caveat in this entry.
 
 **W3 — `A_ChangeVelocity` is dead on the player.** Trap 2 of §0. `actions.zs:63-79` short-circuits
 on `!vr_recoil`, default false (`src/playsim/p_actionfunctions.cpp:90`). Any mod code (or borrowed
 mod code) that moves the player with `A_ChangeVelocity` silently does nothing in a default install.
 Not a blocker — write `Vel` directly — but it will bite anyone porting a flat-screen movement mod.
 
-**W4 — `Thrust` has an unreadable direction bias.** `AActor::Thrust` adds `ThrustAngleOffset`
+**W4 — `Thrust` has an unreadable direction bias on PC SteamVR.** `AActor::Thrust` adds `ThrustAngleOffset`
 (`src/playsim/actor.h:1607-1613`), which the OpenVR path sets from the offhand controller when
 `vr_move_use_offhand` (`src/rendering/gl/stereo3d/gl_openvr.cpp:2603-2606`), and the field has no
-`DEFINE_FIELD`. So script can neither read nor cancel it. **Exact missing piece:** a readonly
+`DEFINE_FIELD`. On Quest the offset is never written (`hw_openxrdevice.cpp:653-664` is `#if 0`), so
+`Thrust` has no bias there. (Corrected 2026-12-08; see 26_PHYSICS, Conflicts C6.) So script can neither read nor cancel it. **Exact missing piece:** a readonly
 ZScript field for `ThrustAngleOffset`, or a `ThrustAbsolute()` that skips it. Workaround is total
 (write `Vel`), so this is a WALL only for code that insists on `Thrust`.
 
@@ -829,7 +846,7 @@ fades. Those are polish on a mechanic that is not yet proven, and each is an ind
    wrong for a wall run. Only the headset can answer.
 4. **Which one-sided-wall edge cases does the `BlockLinesIterator` + confirm-trace pair miss?**
    Specifically: 3D floors (`Hit3DFloor`, `actor.zs:53`), line portals (`Line.isLinePortal()`,
-   `mapdata.zs:229`), and polyobjects. None of these are map *edits*, but a wall run that silently
+   `mapdata.zs:230`), and polyobjects. None of these are map *edits*, but a wall run that silently
    grabs a portal line will teleport the player mid-run.
 5. **Can a mod own the player class at all in the target deployment?** Every "cleanest" option in
    §3.1 (overriding `MovePlayer`, `ApplyAirControl`, `FallAndSink`) needs the player class. If this
