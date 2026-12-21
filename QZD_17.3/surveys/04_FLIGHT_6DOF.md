@@ -90,7 +90,7 @@ underlying observation is still half true and still matters: in the **base**
 `AttackAngle = OffhandAngle = viewpoint yaw - 90`), and `OpenVRMode::SetUp()` calls
 `super::SetUp()` first (`gl_openvr.cpp:2327`) before overwriting them. So on a build or a
 frame where the OpenVR block does not run — menu open, `gamestate != GS_LEVEL`
-(`gl_openvr.cpp:2505`), or a non-OpenVR VR mode — **both** hands collapse to the viewpoint and
+(`gl_openvr.cpp:2506`), or a non-OpenVR VR mode — **both** hands collapse to the viewpoint and
 read identically. Design for that: compare `AttackPos` against `OffhandPos`; if they are
 equal you are in the degenerate case and must not drive flight off them.
 
@@ -156,7 +156,7 @@ whole foundation for sprite-layer flight and it is clean.
 ### 2.7 Roll
 
 - `Actor.Roll` and `A_SetRoll` exist and are settable; `AActor::SetRoll` —
-  `p_mobj.cpp:3724+`.
+  `p_mobj.cpp:3725`.
 - A separate view-only roll exists: `A_SetViewRoll` (`actor.zs:1277`,
   `src/playsim/p_actionfunctions.cpp:3046-3062`), feeding `player->ViewAngles.Roll`, applied
   at `src/rendering/r_utility.cpp:685`.
@@ -411,7 +411,7 @@ else                                        player->mo->SetZ(oldZ);
 — `gl_openvr.cpp:2613-2632` (OpenXR: `hw_openxrdevice.cpp:670-687`).
 
 Head height reaches the renderer only as an eye offset
-(`hw_openxrdevice.cpp:221-222`: `eyeOffset[2] += getHmdAdjustedHeightInMapUnit() - ...`) and
+(`hw_openxrdevice.cpp:219`: `eyeOffset[2] += getHmdAdjustedHeightInMapUnit() - ...`) and
 as crouch (`gl_openvr.cpp:2512-2517`, `player->crouchfactor = HmdHeight / defaultViewHeight`).
 So, with the default `vr_crouch_use_button` true, **ducking or standing up never moves your collision
 volume vertically.** You cannot duck under a flying obstacle; you cannot climb by standing. With
@@ -441,7 +441,7 @@ stays a WALL. (Corrected 2026-12-08; see 27_VR_LAYER §8 and `_BASELINE_FACTS.md
 ### 5.6 Not a wall, but say it out loud — what "6DOF" costs here
 The world stays a 2.5D sector world: upright axis-aligned square-box collision (corrected 2026-12-08;
 see 26_PHYSICS, Conflicts C16), floor/ceiling bound
-(`p_mobj.cpp:2769` sets `Z = floorz` and zeroes `Vel.Z` on contact; `:2796-2812` sets
+(`p_mobj.cpp:2740`, `:2770` sets `Z = floorz` and zeroes `Vel.Z` on contact; `:2796-2812` sets
 `Z = ceilingz - Height` and zeroes upward `Vel.Z`), step-up by `MaxStepHeight`, and a view
 that is always level about the world Z axis. What survives:
 

@@ -142,5 +142,6 @@ someone who did not write it: 20 random citations opened at the tag, with fixes 
 
 - `_BASELINE_FACTS.md` §4 and §5 are out of date (see row 15).
 - `README.md` says "Eleven reports". There are twelve, plus the melee deep dive.
-- No existing report has had the 20-citation second pass. The Helion folder has one; this
-  folder has no `verification/` directory yet.
+- Every report has now had the 20-citation second pass. The 16 older ones (00 to 12, 99, the melee
+  deep dive and the baseline facts) were checked on 2026-12-21: `verification/OLDER_corrections.log`.
+  Only line numbers were wrong; they are fixed.

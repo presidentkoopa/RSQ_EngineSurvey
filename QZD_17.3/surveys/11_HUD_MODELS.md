@@ -65,7 +65,7 @@ ternary (`hw_weapon.cpp:256`).
 | `A_Overlay(layer, state)` | **`stateowner`** — the actor whose state is running | `p_pspr.cpp:1225-1243`, `P_CreatePsprite` at `:1240` |
 
 `GetPSprite` bails out entirely when the resolved caller is null — `if (newcaller == nullptr ||
-layer == PSP_CALLERID) return nullptr;` (`p_pspr.cpp:334`). That is the mechanism behind the
+layer == PSP_CALLERID) return nullptr;` (`p_pspr.cpp:335`). That is the mechanism behind the
 `PowerTargeter` trap in `99_OVERLOOKED.md` §1: without the powerup you do not get a layer with a
 null caller, you get **no layer at all**.
 
@@ -234,7 +234,7 @@ new layer is pitched `(0 - 32) / -4 = +8°` until you write `psp.y = 32`. The fi
 | `psprites` cull keeps owned non-weapon callers | persistence across weapon switches | `player.zs:559-563` |
 | `weaponStabilised` skip keyed on the caller | a non-weapon-owned layer is immune to the two-hand trap | `hw_weapon.cpp:832`, `:917` |
 | Hand matrix needs no weapon | draws with nothing in hand | `hw_vrmodes.cpp:455-473`, `gl_openvr.cpp:1273-1301` |
-| `psp.bAddBob` / `psp.bAddWeapon` writable from script | switch off the inherited offhand bob | `p_pspr.cpp:162-163`; `player.zs:2972-2973` |
+| `psp.bAddBob` / `psp.bAddWeapon` writable from script | switch off the inherited offhand bob | `p_pspr.cpp:161-162`; `player.zs:2972-2973` |
 
 **Not available:** per-layer 3D translation from script (`psp.x`/`psp.y` are rotations,
 `hw_weapon.cpp:108`); a model in the targeter band (§2.2); a way to put a non-weapon-owned model on
@@ -343,7 +343,7 @@ Console.Printf("panel: psp=%s caller=%s ready=%s", psp ? "yes" : "NULL",
 ```
 
 Three readings, three diagnoses: `psp=NULL` → `GetPSprite` returned null because the resolved
-caller was null (`p_pspr.cpp:334`, the `PowerTargeter` path); `caller=` the **weapon's** class →
+caller was null (`p_pspr.cpp:335`, the `PowerTargeter` path); `caller=` the **weapon's** class →
 created via `GetPSprite`, caller defaulted to `ReadyWeapon` (`p_pspr.cpp:330-332`), so the MODELDEF
 on the item never matches; `caller=` the item and still nothing drawn → the MODELDEF key is wrong,
 so re-check that the `frameindex` sprite and frame match the state actually set (`models.cpp:1157-1165`).
@@ -470,7 +470,7 @@ missing:**
 > **Two traps, and the first one is worse than stated.** A layer created at or above
 > `PSP_TARGETCENTER` without an explicit caller defaults it to the player's `PowerTargeter` item
 > (`p_pspr.cpp:315-321`). Without that powerup you do not get a null-caller layer that is later
-> culled — `GetPSprite` **returns `nullptr` and creates nothing** (`p_pspr.cpp:334`). Pass
+> culled — `GetPSprite` **returns `nullptr` and creates nothing** (`p_pspr.cpp:335`). Pass
 > `newcaller` explicitly, which from ZScript means
 > `SetPsprite(id, state, pending, newcaller)` (`player.zs:3140`): the `GetPSprite(int id)` binding
 > has **no caller parameter at all** (`player.zs:3142`) and for an ordinary layer defaults the

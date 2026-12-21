@@ -293,7 +293,7 @@ Everything in this section is ZScript-reachable with no engine change.
 | `A_SpawnParticle(...)` / `A_SpawnParticleEx(..., texture, style, roll, rollvel, rollacc)` | `actor.zs:1225-1226` |
 | `Level.SpawnParticle(FSpawnParticleParams)` | `doombase.zs:560`, struct `:382` |
 | `SPF_NOTIMEFREEZE` — particle keeps moving through a world freeze | `constants.zs:721`; honoured at `src/playsim/p_effect.cpp:292` and in the renderer at `src/rendering/hwrenderer/scene/hw_sprites.cpp:1513` |
-| `VisualThinker` — a cheap sprite-only thinker with `Pos`, `Prev`, `Vel`, `Roll`, `Scale`, `Alpha`, `Texture`, render style | `wadsrc/static/zscript/visualthinker.zs:1-45`; spawn via `Level.SpawnVisualThinker()` (`doombase.zs:561`) or `VisualThinker.Spawn(...)` (`visualthinker.zs:38`) |
+| `VisualThinker` — a cheap sprite-only thinker with `Pos`, `Prev`, `Vel`, `Roll`, `Scale`, `Alpha`, `Texture`, render style | `wadsrc/static/zscript/visualthinker.zs:1-45`; spawn via `Level.SpawnVisualThinker()` (`doombase.zs:561`) or `VisualThinker.Spawn(...)` (`visualthinker.zs:39`) |
 | `VisualThinker.IsFrozen()` | `visualthinker.zs:34`; engine side `src/playsim/p_effect.cpp:1282-1290` |
 
 **VR**
@@ -412,7 +412,7 @@ over every actor every tic.
 
 **Hazards, all of them real:**
 - `S_PauseSound` is **not** automatic here. `PowerTimeFreezer` calls it explicitly
-  (`powerups.zs:1526`). If you want the music to drop out, call it yourself.
+  (`powerups.zs:1525`). If you want the music to drop out, call it yourself.
 - Sector specials stop (`src/p_tick.cpp:176`). Doors and lifts in motion will hang. That is
   usually what you want; it will also strand a player riding a lift.
 - `P_PlayerThink` runs regardless (`src/p_tick.cpp:166-168`), so psprites keep ticking
@@ -510,7 +510,7 @@ curve — which is the Matrix look anyway — and put the *motion* information i
   engages.
 - Music: `S_PauseSound(false, false)` / `S_ResumeSound(false)` (`doombase.zs:137-138`) is
   all you get. There is no music pitch control. `PowerTimeFreezer` just kills the music
-  (`powerups.zs:1526`); that is a legitimate choice and it reads as deliberate.
+  (`powerups.zs:1525`); that is a legitimate choice and it reads as deliberate.
 
 **Projectile trails, casings, debris.** Two tiers:
 - `VisualThinker` (`visualthinker.zs:1-45`) for anything that is purely visual: casings,

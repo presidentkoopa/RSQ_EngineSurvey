@@ -73,7 +73,7 @@ is defined only in the Android build (`mobile/Android_src.mk:15`; the PC list is
 `src/CMakeLists.txt:981,992`). On Quest the globals that `hw_openxrdevice.cpp` reads (`:593-608`) are
 written by the wrapper (`QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:147-195`; head at
 `QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:197-208`), and two-hand stabilisation is set
-there too (`QuestZDoom:.../VrInputDefault.cpp:131-142`). So §2.3 applies on Quest as well as PC.
+there too (`QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:131-142`). So §2.3 applies on Quest as well as PC.
 (Corrected 2026-12-08; see 28_GAMEPLAY_CLASSES, Conflicts, and 27_VR_LAYER §7.1.)
 
 ### 2.1 The offhand weapon system
@@ -96,7 +96,7 @@ there too (`QuestZDoom:.../VrInputDefault.cpp:131-142`). So §2.3 applies on Que
 `BT_RELOAD`, `BT_ZOOM`, `BT_USER1..4`, `BT_USE`.
 Bindable names: `+oh_attack`, `+oh_altatk`, `+oh_reload`, `+mh_reload` — `src/d_main.cpp:2726,2740,2747,2756`;
 cmd assembly at `src/g_game.cpp:766-781`.
-Script reads them from `player.cmd.buttons` (`player.zs:3134`, `UserCmd.buttons` `player.zs:3`)
+Script reads them from `player.cmd.buttons` (`player.zs:3134`, `UserCmd.buttons` `player.zs:4`)
 with edge detection against `player.oldbuttons` (`player.zs:3064`); `player.ohattackdown`
 (`player.zs:3062`) is the engine's own offhand-held latch.
 
@@ -162,8 +162,8 @@ All of them are gated on `player.mo.OverrideAttackPosDir`.
     (`QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:379-390`). (Corrected 2026-12-08; see
     27_VR_LAYER §8.1.)
   - `VRMode::Vibrate(duration, channel, intensity)` is **real on Quest**
-    (`hw_openxrdevice.cpp:755-758` → `QuestZDoom:.../QzDoom_OpenXR.cpp:392-395` →
-    `QuestZDoom:.../OpenXrInput.cpp:508-569`, not gated on `vr_enable_haptics`) and **real on PC/OpenVR** —
+    (`hw_openxrdevice.cpp:755-758` → `QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:392-395` →
+    `QuestZDoom:Projects/Android/jni/QzDoom/OpenXrInput.cpp:508-569`, not gated on `vr_enable_haptics`) and **real on PC/OpenVR** —
     `src/rendering/gl/stereo3d/gl_openvr.h:121-124` → `OpenVRHaptics::Vibrate`
     `gl_openvr.cpp:517-528`, pumped by `ProcessHaptics` `:530+`, gated on `vr_enable_haptics`.
     The base class is a no-op (`hw_vrmodes.h:94`).
@@ -226,7 +226,7 @@ in map space and is rendered with the same stretch the hand transform used.
 Vector3 shot = mo.OffhandPos - mo.AttackPos;      // bow hand minus draw hand
 double ang = atan2(shot.Y, shot.X);
 double pit = -atan2(shot.Z, shot.XY.Length());    // Vel3DFromAngle: Vel.Z = -sin(pitch)
-arrow.Vel3DFromAngle(speed, ang, pit);            // actor.zs:861, src/playsim/actor.h:1620-1626
+arrow.Vel3DFromAngle(speed, ang, pit);            // actor.zs:857, src/playsim/actor.h:1620-1626
 ```
 
 **B3 — Stroke along the weapon axis.** For pump/rack/crank, project the offhand onto the main
@@ -289,7 +289,7 @@ the hand-to-hand line. Use `Spawn()` at `mo.AttackPos` then B2 with
 
 **Arc and gravity.** The arrow is an ordinary `+MISSILE` actor **without** `+NOGRAVITY`, with
 `Gravity` tuned (`actor.zs:176`). That gives a real ballistic arc with no extra code. Face the
-model to flight with `A_SetPitch(PitchFromVel())` in the arrow's Spawn loop (`actor.zs:860`).
+model to flight with `A_SetPitch(PitchFromVel())` in the arrow's Spawn loop (`actor.zs:1273`, `:854`).
 Flat-ish at full draw, visibly lobbed at half draw — the arc *is* the draw-power feedback.
 
 **Haptic.** Give the arrow a `SeeSound` or non-zero damage and the release buzzes the firing
@@ -453,10 +453,10 @@ two-weapon swap, and it refuses `bNoHandSwitch` weapons and bails if either weap
 |---|---|---|
 | W1 | **No haptics from script — and a bow is the worst case for it.** | `VRMode::Vibrate` (`hw_vrmodes.h:94`, really implemented at `gl_openvr.cpp:517-528`) has no `DEFINE_ACTION_FUNCTION`; `VR_HapticEvent` (`hw_vrmodes.h:97`) is an empty stub on PC (`qzdoom_common.cpp:65-67`) and only sends named events to an external service on Quest. `Vibrate` is real on Quest too (`hw_openxrdevice.cpp:755-758`; corrected 2026-12-08, see 27_VR_LAYER §8.1). Zero hits for haptic/rumble/vibrate in `wadsrc/static/zscript`. Reachable **only** as a side effect of a damaging/sounding attack (`p_mobj.cpp:7545-7563`, `p_map.cpp:4765-4776`, `:5692-5705`) — a release buzz is free, but **rising draw tension cannot be felt at all**, and that is most of what sells a bow. Missing piece: one thunk exposing `Vibrate(duration, hand, intensity)`. Mod-side substitute is audio only: a creak loop whose pitch tracks `drawFrac`. |
 | W2 | **The bowstring cannot be drawn.** | There is no runtime vertex/bone write from ZScript. `A_OverlayVertexOffset` (`p_pspr.cpp:817-836`) moves the four corners of a *2D* psprite quad only. A 3D string that stretches between the hands needs per-frame geometry, which does not exist. Workaround: a frame-stepped bow model (N draw frames), which is what every shipping VR bow does anyway. |
-| W3 | **Stabilisation silently disables the offhand, and a mod cannot opt out.** | `weaponStabilised` is a C++ global (`qzdoom_common.cpp:19`) driven by `gl_openvr.cpp:1716-1727` on PC and by `QuestZDoom:.../VrInputDefault.cpp:131-142` on Quest (corrected 2026-12-08; see 28_GAMEPLAY_CLASSES, Conflicts); `WF_TWOHANDSTABILIZED` is re-asserted on every psprite state set (`p_pspr.cpp:512-515`), so script cannot durably clear it. Missing piece: a per-weapon "never stabilise" flag, or exposing `weaponStabilised` as a settable bool. Mod-side mitigation only: detect and warn. |
+| W3 | **Stabilisation silently disables the offhand, and a mod cannot opt out.** | `weaponStabilised` is a C++ global (`qzdoom_common.cpp:19`) driven by `gl_openvr.cpp:1716-1727` on PC and by `QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:131-142` on Quest (corrected 2026-12-08; see 28_GAMEPLAY_CLASSES, Conflicts); `WF_TWOHANDSTABILIZED` is re-asserted on every psprite state set (`p_pspr.cpp:512-515`), so script cannot durably clear it. Missing piece: a per-weapon "never stabilise" flag, or exposing `weaponStabilised` as a settable bool. Mod-side mitigation only: detect and warn. |
 | W4 | **Six verbs per hand, hard cap.** | `ButtonChecks` (`p_pspr.cpp:100-116`) is a fixed table: Zoom, Reload, User1-4. No seventh. A rich bow (nock / draw / aim-assist / quiver-cycle / unnock / stow) runs out. Workaround: dispatch within one `User1` state from script-read `cmd.buttons` and gesture state. |
-| W5 | **No grip-button state in script.** | On PC the offhand grip is consumed entirely in C++ (`gl_openvr.cpp:1718-1726`) and never reaches `cmd.buttons` (`g_game.cpp:766-781` has no grip entry). On Quest, with the main-hand grip not held, the off grip sends the key `KEY_PAD_RTHUMB`, which a bind can turn into a button, whether or not the press also trips the latch (`QuestZDoom:.../VrInputDefault.cpp:442-445`). It is still not a ticcmd bit of its own. (Corrected 2026-12-08; see 27_VR_LAYER §7.3.) Without such a bind a "squeeze to hold the string" design is not available; use trigger. |
-| W6 | **Not a wall** (corrected 2026-12-08; see 27_VR_LAYER §3.3). | `hw_openxrdevice.cpp:593-608` reads `weaponoffset`/`offhandoffset`/`hmdPosition`; on PC they are assigned by `gl_openvr.cpp:1733-1771`, and on Quest by the wrapper (`QuestZDoom:.../VrInputDefault.cpp:147-195`, `QuestZDoom:.../QzDoom_OpenXR.cpp:197-208`). Hand poses are populated on both builds, and §2.3 applies on both. |
+| W5 | **No grip-button state in script.** | On PC the offhand grip is consumed entirely in C++ (`gl_openvr.cpp:1718-1726`) and never reaches `cmd.buttons` (`g_game.cpp:766-781` has no grip entry). On Quest, with the main-hand grip not held, the off grip sends the key `KEY_PAD_RTHUMB`, which a bind can turn into a button, whether or not the press also trips the latch (`QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:442-445`). It is still not a ticcmd bit of its own. (Corrected 2026-12-08; see 27_VR_LAYER §7.3.) Without such a bind a "squeeze to hold the string" design is not available; use trigger. |
+| W6 | **Not a wall** (corrected 2026-12-08; see 27_VR_LAYER §3.3). | `hw_openxrdevice.cpp:593-608` reads `weaponoffset`/`offhandoffset`/`hmdPosition`; on PC they are assigned by `gl_openvr.cpp:1733-1771`, and on Quest by the wrapper (`QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:147-195`, `QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:197-208`). Hand poses are populated on both builds, and §2.3 applies on both. |
 | W7 | **35 Hz, and nothing between samples.** | Baseline §3. Not fixable in a mod. Every gesture above is written as a threshold-and-extremum test for this reason; no design in this report depends on seeing a path. |
 
 ---
@@ -491,8 +491,8 @@ are all observable in one shot.
 ## 7. Open questions
 
 1. **Does the Quest/Android build populate `AttackPos`/`OffhandPos` at all?** Settled from source:
-   yes. The writers are in the Quest wrapper (`QuestZDoom:.../VrInputDefault.cpp:147-195`,
-   `QuestZDoom:.../QzDoom_OpenXR.cpp:197-208`; W6). (Corrected 2026-12-08; see 27_VR_LAYER §3.3.)
+   yes. The writers are in the Quest wrapper (`QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:147-195`,
+   `QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:197-208`; W6). (Corrected 2026-12-08; see 27_VR_LAYER §3.3.)
 2. **Is `vr_two_handed_weapons` on in the owner's config?** If it is, §4.1 must ship the W3
    mitigation from day one, and the bow's nock distance has to sit outside the 0.50 m grip
    window or the player will stabilise by accident mid-draw.

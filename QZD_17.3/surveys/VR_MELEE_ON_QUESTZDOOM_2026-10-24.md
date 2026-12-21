@@ -594,7 +594,7 @@ and a 35 Hz tic, roughly two render frames land per tic. So:
 - `BlockThingsIterator` / `BlockLinesIterator` / `ThinkerIterator` carry no scope qualifier
   (`doombase.zs:201-238`) so the compiler will not stop you calling them from `ui`;
   `CreateFromPos` resolves the level through the C++ global `currentVMLevel`
-  (`src/scripting/vmiterators.cpp:195`), which defaults to `&level`
+  (`src/scripting/vmiterators.cpp:188`), which defaults to `&level`
   (`src/g_level.cpp:203`) and is only reassigned while ticking sublevels. It will *work*
   from `ui` on a single-level map, but anything you then do to the actors you find is a play
   write and is rejected. Treat iteration as play-scope work.
@@ -1304,8 +1304,8 @@ double SrcAngleFromTarget, int originaldamage, int actualdamage)` —
 `wadsrc/static/zscript/actors/attacks.zs:873-898`, called **on the victim** from
 `p_map.cpp:5082-5086`. Override it on your own monsters, or let stock run:
 `SpawnBlood` normally, `BloodSplatter` if the attacker has `bBloodSplatter` or the weapon
-has `bAxeBlood` — and that weapon is `player.ReadyWeapon` only (`attacks.zs:876`), so
-`+WEAPON.AXEBLOOD` on an off-hand weapon does nothing. `random[LineAttack]()` at `:892`.
+has `bAxeBlood` — and that weapon is `player.ReadyWeapon` only (`attacks.zs:878`), so
+`+WEAPON.AXEBLOOD` on an off-hand weapon does nothing. `random[LineAttack]()` at `:893`.
 
 `P_TraceBleed` (`p_map.cpp:5090`; ZScript `TraceBleed`/`TraceBleedAngle`,
 `actor.zs:795-796`) sticks blood on walls behind the victim.
@@ -1680,7 +1680,7 @@ player's position, angles or health. (Corrected 2026-12-08; see 22_NETPLAY_SYNC,
 - `pr_lightning`, `pr_poison` in `TriggerPainChance` for `'Electric'` / `'PoisonCloud'`
   (`:995`, `:1025`)
 - `random[Kickback]`, `frandom[Kickback]` in `ApplyKickback` (`interaction.zs:31`, `:51`)
-- `random[LineAttack]` in `SpawnLineAttackBlood` (`attacks.zs:892`)
+- `random[LineAttack]` in `SpawnLineAttackBlood` (`attacks.zs:893`)
 - `pr_checksight` / `pr_botchecksight` in `P_CheckSight` (`p_sight.cpp:879`) — skipped with
   `SF_IGNOREVISIBILITY`
 - `pr_quake` in `DoQuakeDamage` (`a_quake.cpp:193`, `:196`, `:208`) — skipped with

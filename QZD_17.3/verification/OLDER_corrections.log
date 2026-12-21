@@ -1,0 +1,398 @@
+The 16 older QuestZDoom reports - independent citation check
+Reports: 00 to 12, 99_OVERLOOKED, VR_MELEE_ON_QUESTZDOOM_2026-10-24, _BASELINE_FACTS
+Date: 2026-12-21
+Engine: emawind84/gzdoom tag qzd17.3 (9afc750). Wrapper: QuestZDoom acb37cd.
+Source reading only. Nothing was run on a Quest.
+The checker did not write these reports.
+
+STEP 1 - EVERY REFERENCE, BY SCRIPT (3,670 references that name a file and a line)
+ - does the file exist, and is the line inside it: 36 written in a way that did not lead to the file, all fixed
+   (31 used ".../" for the wrapper folder, 4 had a_quake.cpp in the wrong folder, 1 lacked "QuestZDoom:").
+   None pointed past the end of a file.
+ - does it land on a blank line or a lone bracket: 33 did. All opened. Most were one or two lines early or late.
+   Fixed, listed below.
+ - shorthand references (":123" with no file name) were NOT covered by the script.
+
+STEP 2 - 20 DRAWN AT RANDOM FROM EACH REPORT (320), READ AGAINST THE SOURCE
+ - 307 land where they say.
+ - 13 were off by 1 to 6 lines, or named the line of a neighbour. Fixed:
+     00:614 and 02:131,312,521  ApplyAirControl    player.zs:1325 -> 1328
+     01:878   BlockThingsIterator.Create           doombase.zs:225 -> 224
+     02:29    OffhandDir                           actor.h:1667 -> 1666
+     02:126   HandleMovement                       player.zs:1611 -> 1612
+     03:661   quake rumble                         r_utility.cpp:1091-1092 -> 1090-1091
+     04:159   SetRoll                              p_mobj.cpp:3724 -> 3725
+     04:414   eye height line                      hw_openxrdevice.cpp:221-222 -> 219
+     05:201,445  LineTracer.Trace                  doombase.zs:309 -> 310
+     07:574   CheckWeaponButtons                   player.zs:588,2031 -> 2861, called 587-588
+     08:229   Vel3DFromAngle                       actor.zs:861 -> 857
+     08:292   A_SetPitch, PitchFromVel             actor.zs:860 -> 1273, 854
+     09:66,338,645  BlendR/G/B/A                   player.zs:3120-3123 -> 3119-3122
+     11:237   bAddWeapon, bAddBob                  p_pspr.cpp:162-163 -> 161-162
+ - No statement about what the engine does was found to be false. Only line numbers were wrong.
+
+WHAT THIS DOES NOT PROVE
+ - 320 of 3,670 were read by eye. The rest were only checked by script.
+ - Designs and comfort advice in 01 to 10 are ideas, not facts, and were not judged.
+
+FIXES FROM THE BLANK-LINE PASS (report:line  old -> new)
+  02_VEHICLES:50  hw_vrmodes.cpp:436 -> hw_vrmodes.cpp:437
+  02_VEHICLES:97  hw_openxrdevice.cpp:569 -> hw_openxrdevice.cpp:570
+  02_VEHICLES:130  player.zs:1286 -> player.zs:1287
+  02_VEHICLES:316  hw_openxrdevice.cpp:569 -> hw_openxrdevice.cpp:570
+  02_VEHICLES:495  player.zs:1370 -> player.zs:1369
+  02_VEHICLES:612  p_local.h:69`) and `MISSILERANGE` 2048 (`:68`) -> p_local.h:68`) and `MISSILERANGE` 2048 (`:67`)
+  02_VEHICLES:800  hw_openxrdevice.cpp:569 -> hw_openxrdevice.cpp:570
+  04_FLIGHT_6DOF:93  gl_openvr.cpp:2505 -> gl_openvr.cpp:2506
+  05_GRAPPLE_ROPES:170  p_mobj.cpp:2637 -> p_mobj.cpp:2638
+  05_GRAPPLE_ROPES:343  p_mobj.cpp:2637 -> p_mobj.cpp:2638
+  05_GRAPPLE_ROPES:754  hw_openxrdevice.cpp:571 -> hw_openxrdevice.cpp:572
+  07_SHIELDS_PARRY:215  p_things.cpp:819 -> p_things.cpp:820
+  07_SHIELDS_PARRY:262  p_map.cpp:1417 -> p_map.cpp:1418
+  07_SHIELDS_PARRY:594  p_map.cpp:3875 -> p_map.cpp:3869
+  07_SHIELDS_PARRY:859  p_map.cpp:1595 -> p_map.cpp:1594
+  07_SHIELDS_PARRY:880  p_maputl.cpp:509 -> p_maputl.cpp:512
+  07_SHIELDS_PARRY:892  p_map.cpp:3875 -> p_map.cpp:3869
+  08_BOWS_OFFHAND:99  player.zs:3` -> player.zs:4`
+  09_MOVEMENT:548  player.zs:1532 -> player.zs:1533
+  09_MOVEMENT:595  player.zs:1532 -> player.zs:1533
+  09_MOVEMENT:682  r_utility.cpp:1065 -> r_utility.cpp:1066
+  09_MOVEMENT:858  player.zs:1442 -> player.zs:1441
+  10_TIME:296  visualthinker.zs:38 -> visualthinker.zs:39
+  10_TIME:415  powerups.zs:1526 -> powerups.zs:1525
+  10_TIME:513  powerups.zs:1526 -> powerups.zs:1525
+  11_HUD_MODELS:68  p_pspr.cpp:334 -> p_pspr.cpp:335
+  11_HUD_MODELS:346  p_pspr.cpp:334 -> p_pspr.cpp:335
+  11_HUD_MODELS:473  p_pspr.cpp:334 -> p_pspr.cpp:335
+  99_OVERLOOKED:51  p_pspr.cpp:334 -> p_pspr.cpp:335
+  99_OVERLOOKED:95  a_quake.cpp:205 -> a_quake.cpp:206
+  99_OVERLOOKED:96  a_quake.cpp:207 -> a_quake.cpp:208
+  99_OVERLOOKED:97  a_quake.cpp:208-209 -> a_quake.cpp:209-210
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:1307  attacks.zs:876 -> attacks.zs:878
+  05_GRAPPLE_ROPES:688  player.zs:1370 -> player.zs:1369
+  09_MOVEMENT:615  player.zs:1476 -> actor.zs:1476
+  04_FLIGHT_6DOF:444  p_mobj.cpp:2769 -> p_mobj.cpp:2740`, `:2770
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:597  vmiterators.cpp:195 -> vmiterators.cpp:188
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:1308,1683  attacks.zs:892 -> 893
+
+THE 320 THAT WERE READ (report:line  reference)
+  00_CAPABILITIES:28  QuestZDoom:Projects/Android/jni/QzDoom/OpenXrInput.cpp:441
+  00_CAPABILITIES:28  QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:147-176
+  00_CAPABILITIES:44  QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:379-390
+  00_CAPABILITIES:75  actor.h:1661
+  00_CAPABILITIES:76  actor.zs:273
+  00_CAPABILITIES:78  actor.h:1663
+  00_CAPABILITIES:83  actor.zs:270
+  00_CAPABILITIES:166  hw_vrmodes.cpp:120
+  00_CAPABILITIES:356  player.zs:1989-1993
+  00_CAPABILITIES:424  hw_weapon.cpp:108
+  00_CAPABILITIES:518  vmnatives.cpp:981-990
+  00_CAPABILITIES:525  hw_openxrdevice.cpp:736-751
+  00_CAPABILITIES:584  gl_openvr.cpp:1467
+  00_CAPABILITIES:609  p_map.cpp:3331-3332
+  00_CAPABILITIES:613  g_level.cpp:1928-1931
+  00_CAPABILITIES:614  player.zs:1325
+  00_CAPABILITIES:628  player.zs:1977-1993
+  00_CAPABILITIES:636  player.zs:393-396
+  00_CAPABILITIES:654  QuestZDoom:.../VrInputDefault.cpp:123-128
+  00_CAPABILITIES:654  gl_openvr.cpp:1709-1714
+  01_MELEE:6  src/version.h:44
+  01_MELEE:19  vmthunks_actors.cpp:2188
+  01_MELEE:20  vmthunks_actors.cpp:2189
+  01_MELEE:22  actor.h:1652
+  01_MELEE:38  src/common/rendering/hwrenderer/data/hw_openxrdevice.cpp:755-758
+  01_MELEE:45  gl_openvr.cpp:1704
+  01_MELEE:46  QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:218-220
+  01_MELEE:49  gl_openvr.cpp:1716-1728
+  01_MELEE:56  p_pspr.cpp:512-515
+  01_MELEE:127  actor.zs:804
+  01_MELEE:128  constants.zs:948-962
+  01_MELEE:139  actor.zs:205
+  01_MELEE:146  src/rendering/gl/stereo3d/gl_openvr.h:121-124
+  01_MELEE:277  p_map.cpp:1418
+  01_MELEE:418  hw_vrmodes.cpp:121
+  01_MELEE:538  doombase.zs:82
+  01_MELEE:713  actor.zs:859
+  01_MELEE:725  actor.zs:753
+  01_MELEE:878  doombase.zs:225
+  01_MELEE:1009  actions.zs:63-79
+  02_VEHICLES:29  actor.h:1659
+  02_VEHICLES:74  actor.h:1668
+  02_VEHICLES:126  player.zs:1611
+  02_VEHICLES:140  player.zs:473
+  02_VEHICLES:205  actor.zs:942
+  02_VEHICLES:227  player.zs:3110
+  02_VEHICLES:414  p_pspr.cpp:506-515
+  02_VEHICLES:441  gl_openvr.cpp:1717
+  02_VEHICLES:472  gl_openvr.cpp:2513-2516
+  02_VEHICLES:502  actor.zs:522
+  02_VEHICLES:627  hw_vrmodes.cpp:455-472
+  02_VEHICLES:661  d_player.h:384
+  02_VEHICLES:690  actor.zs:832
+  02_VEHICLES:721  actor.zs:1232
+  02_VEHICLES:736  actor.zs:272
+  02_VEHICLES:817  models.cpp:228-233
+  02_VEHICLES:839  src/playsim/p_interaction.cpp:1441-1444
+  02_VEHICLES:869  hw_vrmodes.cpp:121
+  02_VEHICLES:898  p_mobj.cpp:2096-2105
+  02_VEHICLES:962  actor.zs:1314
+  03_MECHS:29  gl_openvr.cpp:1464
+  03_MECHS:78  gl_openvr.cpp:1282-1292
+  03_MECHS:154  player.zs:714
+  03_MECHS:166  player.zs:53
+  03_MECHS:222  actor.zs:1283-1284
+  03_MECHS:285  hw_weapon.cpp:1072
+  03_MECHS:326  actor.zs:1232
+  03_MECHS:330  actor.zs:942
+  03_MECHS:415  p_map.cpp:6170-6187
+  03_MECHS:422  player.zs:393-396
+  03_MECHS:500  hw_openxrdevice.cpp:740-741
+  03_MECHS:504  r_utility.cpp:1067
+  03_MECHS:521  actor.zs:1278
+  03_MECHS:532  actor.zs:1284
+  03_MECHS:564  player.zs:3110
+  03_MECHS:582  src/playsim/actor.h:732-749
+  03_MECHS:585  r_utility.cpp:769
+  03_MECHS:608  player.zs:117
+  03_MECHS:658  r_utility.cpp:1063
+  03_MECHS:661  r_utility.cpp:1091-1092
+  04_FLIGHT_6DOF:19  src/playsim/p_user.cpp:682-684
+  04_FLIGHT_6DOF:27  gl_openvr.cpp:1464
+  04_FLIGHT_6DOF:48  player.zs:1570-1575
+  04_FLIGHT_6DOF:51  player.zs:81
+  04_FLIGHT_6DOF:89  hw_vrmodes.cpp:442-444
+  04_FLIGHT_6DOF:102  hw_vrmodes.cpp:94
+  04_FLIGHT_6DOF:108  gl_openvr.cpp:2601-2610
+  04_FLIGHT_6DOF:125  p_mobj.cpp:4344
+  04_FLIGHT_6DOF:141  src/rendering/r_utility.cpp:636
+  04_FLIGHT_6DOF:159  p_mobj.cpp:3724
+  04_FLIGHT_6DOF:160  actor.zs:1277
+  04_FLIGHT_6DOF:174  player.zs:2-10
+  04_FLIGHT_6DOF:230  src/g_game.cpp:844-847
+  04_FLIGHT_6DOF:267  player.zs:1249-1256
+  04_FLIGHT_6DOF:270  actor.zs:113
+  04_FLIGHT_6DOF:350  player.zs:3124-3125
+  04_FLIGHT_6DOF:369  src/rendering/gl/stereo3d/gl_openvr.cpp:1467
+  04_FLIGHT_6DOF:370  hw_openxrdevice.cpp:740-741
+  04_FLIGHT_6DOF:414  hw_openxrdevice.cpp:221-222
+  04_FLIGHT_6DOF:419  hw_openxrdevice.cpp:574-579
+  05_GRAPPLE_ROPES:24  p_actionfunctions.cpp:90
+  05_GRAPPLE_ROPES:61  actor.zs:271
+  05_GRAPPLE_ROPES:62  actor.h:1659
+  05_GRAPPLE_ROPES:63  actor.zs:274
+  05_GRAPPLE_ROPES:79  actor.zs:276
+  05_GRAPPLE_ROPES:102  src/playsim/d_player.h:414
+  05_GRAPPLE_ROPES:102  player.zs:3108
+  05_GRAPPLE_ROPES:104  p_lnspec.cpp:1224
+  05_GRAPPLE_ROPES:130  src/scripting/vmthunks_actors.cpp:480-500
+  05_GRAPPLE_ROPES:146  inventory.zs:982
+  05_GRAPPLE_ROPES:201  doombase.zs:309
+  05_GRAPPLE_ROPES:203  actor.zs:38-46
+  05_GRAPPLE_ROPES:219  player.zs:3061-3062
+  05_GRAPPLE_ROPES:227  p_map.cpp:5305
+  05_GRAPPLE_ROPES:396  actor.zs:753
+  05_GRAPPLE_ROPES:432  p_mobj.cpp:2107-2111
+  05_GRAPPLE_ROPES:517  actor.zs:53
+  05_GRAPPLE_ROPES:534  player.zs:3061-3062
+  05_GRAPPLE_ROPES:594  hw_openxrdevice.cpp:593-595
+  05_GRAPPLE_ROPES:778  player.zs:1977-1998
+  06_GRAB_INTERACTION:23  src/playsim/actor.h:1652-1657
+  06_GRAB_INTERACTION:26  src/common/rendering/hwrenderer/data/hw_vrmodes.cpp:441-444
+  06_GRAB_INTERACTION:30  wadsrc/static/zscript/actors/attacks.zs:467
+  06_GRAB_INTERACTION:41  src/p_tick.cpp:151-162
+  06_GRAB_INTERACTION:69  src/scripting/thingdef_data.cpp:156
+  06_GRAB_INTERACTION:69  actor.zs:200
+  06_GRAB_INTERACTION:71  mapdata.zs:256-257
+  06_GRAB_INTERACTION:73  wadsrc/static/zscript/mapdata.zs:574-575
+  06_GRAB_INTERACTION:93  actor.zs:841-842
+  06_GRAB_INTERACTION:97  src/p_tick.cpp:151-162
+  06_GRAB_INTERACTION:119  actor.zs:200
+  06_GRAB_INTERACTION:154  src/playsim/p_maputl.cpp:563-571
+  06_GRAB_INTERACTION:181  actor.zs:1314
+  06_GRAB_INTERACTION:308  src/playsim/p_map.cpp:4673-4700
+  06_GRAB_INTERACTION:331  src/playsim/p_mobj.cpp:3988-3992
+  06_GRAB_INTERACTION:336  src/playsim/p_interaction.cpp:427
+  06_GRAB_INTERACTION:429  mapdata.zs:215
+  06_GRAB_INTERACTION:445  src/p_tick.cpp:151-162
+  06_GRAB_INTERACTION:450  src/playsim/p_map.cpp:1670-1676
+  06_GRAB_INTERACTION:456  src/playsim/p_mobj.cpp:3948-3952
+  07_SHIELDS_PARRY:19  src/playsim/p_mobj.cpp:3468-3472
+  07_SHIELDS_PARRY:45  src/playsim/p_trace.cpp:695-696
+  07_SHIELDS_PARRY:47  wadsrc/static/zscript/actors/actor.zs:562
+  07_SHIELDS_PARRY:85  p_mobj.cpp:3491-3502
+  07_SHIELDS_PARRY:98  wadsrc/static/zscript/actors/actor.zs:887
+  07_SHIELDS_PARRY:114  src/common/rendering/hwrenderer/data/hw_openxrdevice.cpp:585-597
+  07_SHIELDS_PARRY:181  player.zs:393
+  07_SHIELDS_PARRY:213  src/playsim/p_maputl.cpp:563-571
+  07_SHIELDS_PARRY:218  src/playsim/p_mobj.cpp:3434-3446
+  07_SHIELDS_PARRY:221  constants.zs:958
+  07_SHIELDS_PARRY:344  p_map.cpp:1437-1456
+  07_SHIELDS_PARRY:375  src/playsim/p_map.cpp:1677-1680
+  07_SHIELDS_PARRY:464  constants.zs:941
+  07_SHIELDS_PARRY:499  src/scripting/thingdef_data.cpp:378
+  07_SHIELDS_PARRY:503  thingdef_data.cpp:253
+  07_SHIELDS_PARRY:516  p_map.cpp:1677-1680
+  07_SHIELDS_PARRY:574  player.zs:588
+  07_SHIELDS_PARRY:665  p_map.cpp:6585
+  07_SHIELDS_PARRY:714  p_actionfunctions.cpp:5062-5094
+  07_SHIELDS_PARRY:850  hw_vrmodes.cpp:440-444
+  08_BOWS_OFFHAND:53  wadsrc/static/zscript/actors/actor.zs:268
+  08_BOWS_OFFHAND:53  src/playsim/actor.h:1654
+  08_BOWS_OFFHAND:82  wadsrc/static/zscript/constants.zs:800
+  08_BOWS_OFFHAND:84  weapons.zs:99
+  08_BOWS_OFFHAND:101  player.zs:3062
+  08_BOWS_OFFHAND:137  wadsrc/static/zscript/actors/inventory/stateprovider.zs:239-307
+  08_BOWS_OFFHAND:156  wadsrc/static/zscript/engine/base.zs:42
+  08_BOWS_OFFHAND:180  src/playsim/p_map.cpp:1553-1559
+  08_BOWS_OFFHAND:229  actor.zs:861
+  08_BOWS_OFFHAND:270  gl_openvr.cpp:1746-1753
+  08_BOWS_OFFHAND:291  actor.zs:176
+  08_BOWS_OFFHAND:292  actor.zs:860
+  08_BOWS_OFFHAND:371  player.zs:393-396
+  08_BOWS_OFFHAND:402  src/playsim/p_map.cpp:1553-1559
+  08_BOWS_OFFHAND:426  player.zs:2495
+  08_BOWS_OFFHAND:454  hw_vrmodes.h:94
+  08_BOWS_OFFHAND:457  p_pspr.cpp:100-116
+  08_BOWS_OFFHAND:459  gl_openvr.cpp:1733-1771
+  08_BOWS_OFFHAND:474  hw_vrmodes.cpp:442-444
+  08_BOWS_OFFHAND:510  gl_openvr.cpp:517-528
+  09_MOVEMENT:115  hw_openxrdevice.cpp:219
+  09_MOVEMENT:127  player.zs:1320
+  09_MOVEMENT:145  src/playsim/p_user.cpp:1356
+  09_MOVEMENT:184  src/playsim/actor.h:1620
+  09_MOVEMENT:210  player.zs:1378
+  09_MOVEMENT:214  src/doomdef.h:274-275
+  09_MOVEMENT:294  src/g_game.cpp:834-842
+  09_MOVEMENT:295  src/common/rendering/hwrenderer/data/hw_vrmodes.cpp:445
+  09_MOVEMENT:329  wadsrc/static/zscript/doombase.zs:479
+  09_MOVEMENT:338  player.zs:3120-3123
+  09_MOVEMENT:359  r_utility.cpp:116
+  09_MOVEMENT:542  src/playsim/p_mobj.cpp:2630-2645
+  09_MOVEMENT:558  hw_openxrdevice.cpp:665-688
+  09_MOVEMENT:672  src/rendering/r_utility.cpp:1085
+  09_MOVEMENT:674  src/rendering/r_utility.cpp:1087
+  09_MOVEMENT:684  src/rendering/r_utility.cpp:116
+  09_MOVEMENT:695  a_quake.cpp:206-211
+  09_MOVEMENT:697  constants.zs:677
+  09_MOVEMENT:763  src/rendering/gl/stereo3d/gl_openvr.cpp:1467
+  09_MOVEMENT:810  actor.zs:805
+  10_TIME:70  constants.zs:721
+  10_TIME:72  src/playsim/p_user.cpp:1330-1333
+  10_TIME:184  src/common/scripting/interface/vmnatives.cpp:981-990
+  10_TIME:238  src/scripting/thingdef_data.cpp:254
+  10_TIME:241  doombase.zs:192
+  10_TIME:249  actor.zs:1285
+  10_TIME:288  doombase.zs:140
+  10_TIME:295  src/rendering/hwrenderer/scene/hw_sprites.cpp:1513
+  10_TIME:464  src/playsim/p_map.cpp:4718
+  10_TIME:492  src/r_data/gldefs.cpp:1514-1763
+  10_TIME:511  doombase.zs:137-138
+  10_TIME:520  src/playsim/p_effect.cpp:1282-1290
+  10_TIME:523  doombase.zs:560
+  10_TIME:523  constants.zs:721
+  10_TIME:526  src/rendering/hwrenderer/scene/hw_sprites.cpp:1513
+  10_TIME:537  actor.zs:268-271
+  10_TIME:589  events.zs:163
+  10_TIME:605  events.zs:201
+  10_TIME:703  actor.zs:134
+  10_TIME:748  src/d_main.cpp:217-234
+  11_HUD_MODELS:34  src/r_data/models.cpp:1237
+  11_HUD_MODELS:39  wadsrc/static/zscript/actors/player/player.zs:3142
+  11_HUD_MODELS:43  p_pspr.cpp:298-308
+  11_HUD_MODELS:60  p_pspr.cpp:287-292
+  11_HUD_MODELS:60  player.zs:3140
+  11_HUD_MODELS:92  models.cpp:1219-1223
+  11_HUD_MODELS:99  p_pspr.cpp:241-254
+  11_HUD_MODELS:112  src/r_data/models.cpp:220
+  11_HUD_MODELS:124  src/common/rendering/hwrenderer/data/hw_openxrdevice.cpp:431-470
+  11_HUD_MODELS:153  wadsrc/static/zscript/actors/player/player.zs:559
+  11_HUD_MODELS:219  src/playsim/p_pspr.h:41
+  11_HUD_MODELS:237  p_pspr.cpp:162-163
+  11_HUD_MODELS:257  p_pspr.cpp:537-543
+  11_HUD_MODELS:292  p_pspr.cpp:1273-1274
+  11_HUD_MODELS:313  models.cpp:221
+  11_HUD_MODELS:369  hw_openxrdevice.cpp:431-470
+  11_HUD_MODELS:408  hw_weapon.cpp:830
+  11_HUD_MODELS:453  p_pspr.cpp:1245-1286
+  11_HUD_MODELS:481  p_pspr.cpp:241-254
+  11_HUD_MODELS:484  hw_weapon.cpp:1070
+  12_MODEL_LOOKS:71  src/r_data/gldefs.cpp:1311-1421
+  12_MODEL_LOOKS:104  models.cpp:1021-1030
+  12_MODEL_LOOKS:155  models.cpp:585
+  12_MODEL_LOOKS:168  models.cpp:77-79
+  12_MODEL_LOOKS:178  image.cpp:180-185
+  12_MODEL_LOOKS:262  wadsrc/static/zscript/engine/base.zs:50-74
+  12_MODEL_LOOKS:269  hw_sprites.cpp:1229
+  12_MODEL_LOOKS:271  main.fp:205-210
+  12_MODEL_LOOKS:274  hw_sprites.cpp:142-160
+  12_MODEL_LOOKS:274  hw_sprites.cpp:1279-1290
+  12_MODEL_LOOKS:294  hw_sprites.cpp:189-193
+  12_MODEL_LOOKS:345  hw_renderstate.h:410
+  12_MODEL_LOOKS:406  main.fp:4
+  12_MODEL_LOOKS:412  gl_renderstate.cpp:193-205
+  12_MODEL_LOOKS:563  p_actionfunctions.cpp:5265-5291
+  12_MODEL_LOOKS:579  models.cpp:542-579
+  12_MODEL_LOOKS:618  src/gamedata/textures/animations.cpp:335-338
+  12_MODEL_LOOKS:696  vmthunks_actors.cpp:2280-2287
+  12_MODEL_LOOKS:734  hw_sprites.cpp:838-847
+  12_MODEL_LOOKS:749  hw_models.cpp:66-69
+  99_OVERLOOKED:13  src/playsim/p_pspr.h:59
+  99_OVERLOOKED:19  src/playsim/p_pspr.cpp:1273-1274
+  99_OVERLOOKED:40  hw_weapon.cpp:1072
+  99_OVERLOOKED:42  hw_weapon.cpp:252-258
+  99_OVERLOOKED:50  p_pspr.cpp:310-318
+  99_OVERLOOKED:71  src/rendering/r_utility.cpp:1087
+  99_OVERLOOKED:113  r_utility.cpp:911-921
+  99_OVERLOOKED:130  src/playsim/p_map.cpp:4764-4769
+  99_OVERLOOKED:134  p_map.cpp:4927-4937
+  99_OVERLOOKED:136  p_map.cpp:4718
+  99_OVERLOOKED:142  src/rendering/2d/v_blend.cpp:131-142
+  99_OVERLOOKED:171  player.zs:3064
+  99_OVERLOOKED:176  src/playsim/p_pspr.cpp:104-107
+  99_OVERLOOKED:190  src/g_game.cpp:796
+  99_OVERLOOKED:191  src/d_main.cpp:2755
+  99_OVERLOOKED:192  src/ct_chat.cpp:238-239
+  99_OVERLOOKED:202  wadsrc/static/zscript/actors/actions.zs:87-89
+  99_OVERLOOKED:202  attacks.zs:476-478
+  99_OVERLOOKED:202  attacks.zs:596-597
+  99_OVERLOOKED:227  wadsrc/static/zscript/actors/actor.zs:53
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:273  r_utility.cpp:1236
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:346  src/common/utility/matrix.cpp:173-178
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:384  p_actionfunctions.cpp:1306
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:386  hw_vrmodes.cpp:443
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:424  src/QzDoom/qzdoom_common.cpp:10-13
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:441  hw_vrmodes.cpp:445
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:455  r_utility.cpp:1236
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:456  hw_openxrdevice.cpp:608
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:556  events.cpp:953-963
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:958  p_map.cpp:5600
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:1093  constants.zs:193
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:1148  p_map.cpp:4919
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:1162  player.zs:2498
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:1281  p_map.cpp:4736
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:1654  src/common/engine/i_net.h:23
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:1754  p_map.cpp:4896-4897
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:1854  g_game.cpp:1381
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:1864  hw_vrmodes.cpp:401-402
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:1880  hw_openxrdevice.cpp:281-282
+  VR_MELEE_ON_QUESTZDOOM_2026-10-24:4298  p_interaction.cpp:1151
+  _BASELINE_FACTS:11  mobile/Android_src.mk:557-565
+  _BASELINE_FACTS:33  vmthunks_actors.cpp:2193
+  _BASELINE_FACTS:34  actor.h:1663
+  _BASELINE_FACTS:34  actor.zs:275
+  _BASELINE_FACTS:35  actor.zs:859
+  _BASELINE_FACTS:36  actor.zs:858
+  _BASELINE_FACTS:37  vmthunks_actors.cpp:2187
+  _BASELINE_FACTS:38  actor.zs:269
+  _BASELINE_FACTS:38  actor.h:1655
+  _BASELINE_FACTS:39  actor.zs:270
+  _BASELINE_FACTS:41  actor.zs:276
+  _BASELINE_FACTS:44  d_player.h:164
+  _BASELINE_FACTS:73  src/common/rendering/hwrenderer/data/hw_openxrdevice.cpp:600-609
+  _BASELINE_FACTS:97  hw_vrmodes.cpp:445
+  _BASELINE_FACTS:115  hw_vrmodes.cpp:441-444
+  _BASELINE_FACTS:176  src/common/rendering/hwrenderer/data/hw_vrmodes.h:94
+  _BASELINE_FACTS:177  hw_openxrdevice.cpp:755-758
+  _BASELINE_FACTS:182  src/QzDoom/qzdoom_common.cpp:65-67
+  _BASELINE_FACTS:185  src/playsim/p_actionfunctions.cpp:93-101
+  _BASELINE_FACTS:186  src/rendering/gl/stereo3d/gl_openvr.cpp:532

@@ -177,7 +177,7 @@ Two consequences, and they pull in opposite directions:
   On Quest it drives the controllers: `hw_openxrdevice.cpp:755-758` →
   `QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:392-395` →
   `QuestZDoom:Projects/Android/jni/QzDoom/OpenXrInput.cpp:508-569`. A new pulse on a busy hand is
-  dropped (`OpenXrInput.cpp:515-516`).
+  dropped (`QuestZDoom:Projects/Android/jni/QzDoom/OpenXrInput.cpp:515-516`).
 - `VR_HapticEvent(event, position, intensity, angle, yHeight)` — `hw_vrmodes.h:97`. An empty stub only on
   PC (`src/QzDoom/qzdoom_common.cpp:65-67`, a file the Quest build does not compile). On Quest it sends a
   named event to an external haptics service, if one is installed

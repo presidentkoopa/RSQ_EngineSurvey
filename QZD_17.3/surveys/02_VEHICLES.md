@@ -26,7 +26,7 @@ alongside the offhand ones and registered in the VM in the same block:
 | `Actor.OverrideAttackPosDir` (bool) | `actor.zs:276` | `actor.h:1652` | `vmthunks_actors.cpp:2186` |
 | `Actor.AttackDir(actor, angle, pitch)` | `actor.zs:858` | `actor.h:1659` (fn ptr) | — |
 
-`AttackDir` mirrors `OffhandDir` exactly (`actor.zs:858-859`, `actor.h:1659` / `:1667`), so
+`AttackDir` mirrors `OffhandDir` exactly (`actor.zs:858-859`, `actor.h:1659` / `:1666`), so
 each hand has both a position and a direction-from-that-hand helper.
 
 They are written per rendered frame from the real main-hand controller transform, next to
@@ -47,7 +47,7 @@ plus the aim vector.
 
 `OverrideAttackPosDir` (`actor.zs:276`) is the gate: it is set true only when VR (or
 `vr_override_weap_pos`) is active and purist mode is off
-(`src/common/rendering/hwrenderer/data/hw_vrmodes.cpp:436`). When it is false, the base
+(`src/common/rendering/hwrenderer/data/hw_vrmodes.cpp:437`). When it is false, the base
 `VRMode::SetUp` collapses both hands onto the player's own position
 (`hw_vrmodes.cpp:441-443`: `AttackPos = OffhandPos = player->mo->PosAtZ(shootz)`), so any
 hand-difference maths yields exactly zero. **Gate every hand-derived control on
@@ -94,7 +94,7 @@ the player rides: `PlayerPawn.MovePlayer` and `PlayerPawn.PlayerThink` are plain
 entire locomotion model with car physics in about two hundred lines and no engine change —
 whereas riding a separate actor hits two hard walls, an engine that never carries a rider's
 XY velocity and a VR layer that stops updating hand and head poses the moment
-`player.camera` is not a player (`gl_openvr.cpp:2406`, `hw_openxrdevice.cpp:569`).
+`player.camera` is not a player (`gl_openvr.cpp:2406`, `hw_openxrdevice.cpp:570`).
 Speed is **not** the make-or-break problem it is usually assumed to be, and the widely
 repeated claim that `MAXMOVE` = 30 units/tic is the player's top speed is **false at this
 tag**: that clamp is inside a conditional that only fires in water, while crouched below
@@ -123,12 +123,12 @@ costs the entire tactile channel.
 - `PlayerPawn.PlayerThink()` — `player.zs:1734`, invoked by name from C++ at
   `src/playsim/p_user.cpp:1356-1360` (`IFVIRTUALPTRNAME(... NAME_PlayerPawn, PlayerThink)`).
   A subclass can replace the whole think.
-- `PlayerPawn.HandleMovement()` — `player.zs:1611`, calls `MovePlayer()`, `CheckJump()`,
+- `PlayerPawn.HandleMovement()` — `player.zs:1612`, calls `MovePlayer()`, `CheckJump()`,
   `CheckMoveUpDown()`.
 - `PlayerPawn.MovePlayer()` — `player.zs:1340`. Reads `player.cmd` (`UserCmd`), applies yaw,
   friction, `TweakSpeeds`, `ForwardThrust`, `Thrust`, `Bob`.
-- `PlayerPawn.TweakSpeeds(forward, side)` — `player.zs:1286`, virtual.
-- `PlayerPawn.ApplyAirControl(movefactor, bobfactor)` — `player.zs:1325`, virtual.
+- `PlayerPawn.TweakSpeeds(forward, side)` — `player.zs:1287`, virtual.
+- `PlayerPawn.ApplyAirControl(movefactor, bobfactor)` — `player.zs:1328`, virtual.
 - `Actor.FallAndSink(grav, oldfloorz)` — `actor.zs:522`, `virtual native`, called through
   `AActor::CallFallAndSink` (`src/playsim/p_mobj.cpp:3042`). Custom gravity curves per
   vehicle without touching `sv_gravity`.
@@ -309,11 +309,11 @@ slopes (`P_CheckSlopeWalk`, `p_mobj.cpp:2160`) and radius-substepped collision f
 **Feel knobs:** `speed` ramp per tic (accel), a per-tic `speed *= drag`, `Angle` rate as a
 function of `speed` (slow at speed = arcade-correct), `Actor.Friction` /
 `GetFriction()` for surface grip, `level.aircontrol` through `ApplyAirControl`
-(`player.zs:1325`) for mid-jump steering, `A_SetSize` to widen the hitbox at speed.
+(`player.zs:1328`) for mid-jump steering, `A_SetSize` to widen the hitbox at speed.
 
 **Why this wins over riding an actor:** it keeps `player.camera == player.mo`, which is the
 only configuration in which the VR backends write the hand and head poses at all
-(`gl_openvr.cpp:2406`, `hw_openxrdevice.cpp:569` — both do
+(`gl_openvr.cpp:2406`, `hw_openxrdevice.cpp:570` — both do
 `r_viewpoint.camera ? r_viewpoint.camera->player : nullptr`). It keeps the player's own
 collision, Z handling, damage, and `PlayerLandedMakeGruntSound`. And it needs zero engine
 changes.
@@ -492,7 +492,7 @@ halve your top speed. Either keep `vr_crouch_use_button true` while driving, or 
 air; level out before you land.
 
 **Detection:** wheelie = `barTilt` (§4.3) plus hand-toward-body distance; both from
-`AttackPos`/`OffhandPos`. Airborne = `!player.onground` (set each tic at `player.zs:1370`:
+`AttackPos`/`OffhandPos`. Airborne = `!player.onground` (set each tic at `player.zs:1369`:
 `pos.z <= floorz + 2 || bOnMobj || …`). In-air pitch authority = continued `barTilt`.
 
 **Resolution:**
@@ -518,7 +518,7 @@ returns). `airfriction` is 1.0 — i.e. no loss at all — whenever `aircontrol 
 **The trap:** raising `sv_aircontrol` to get mid-air steering flips `airfriction` to
 `aircontrol * -0.0941 + 1.0004` (`g_level.cpp:1936`), which immediately makes every jump
 lossy. You cannot have both from the cvar. **Override `ApplyAirControl(movefactor, bobfactor)`
-(`player.zs:1325`) in the vehicle pawn instead** — it scales air movement locally without
+(`player.zs:1328`) in the vehicle pawn instead** — it scales air movement locally without
 touching `Level->aircontrol`, so jumps stay lossless and you still steer.
 
 **Feel knobs:** air pitch rate, landing tolerance window in degrees, speed loss curve,
@@ -609,7 +609,7 @@ tunnel; you pay CPU.** Two real consequences:
   yourself. (Corrected 2026-12-08; see 26_PHYSICS, Conflicts C5.)
 
 **Hitscan and projectile reach is separate:** `PLAYERMISSILERANGE` is 8192
-(`src/playsim/p_local.h:69`) and `MISSILERANGE` 2048 (`:68`) — fine at highway speeds, but a
+(`src/playsim/p_local.h:68`) and `MISSILERANGE` 2048 (`:67`) — fine at highway speeds, but a
 projectile fired *forward* from a 200 u/tic vehicle will be overtaken by the vehicle unless
 you add the vehicle's velocity to the missile's `Vel` on spawn.
 
@@ -797,7 +797,7 @@ piece is named in §5, Wall 2.
 **Wall 1 — `player.camera` on a non-player actor kills all VR input.**
 Both VR backends select the player as `r_viewpoint.camera ? r_viewpoint.camera->player : nullptr`
 (`src/rendering/gl/stereo3d/gl_openvr.cpp:2406`,
-`src/common/rendering/hwrenderer/data/hw_openxrdevice.cpp:569`), and `r_viewpoint.camera`
+`src/common/rendering/hwrenderer/data/hw_openxrdevice.cpp:570`), and `r_viewpoint.camera`
 is `player->camera` (`src/rendering/r_utility.cpp:968`). Point `player.camera` at a vehicle
 actor and `AttackPos`, `OffhandPos`, `HmdPosition`, `crouchfactor` and the teleport logic all
 stop updating, because a vehicle actor's `->player` is null.

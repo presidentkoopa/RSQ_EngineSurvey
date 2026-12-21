@@ -48,7 +48,7 @@ translations (`hw_weapon.cpp:108`). A head-locked cockpit frame is a **WALL**; s
 
 1. A layer created at or above `PSP_TARGETCENTER` defaults its `Caller` to the player's
    `PowerTargeter` item (`p_pspr.cpp:310-318`). Without that powerup the layer is **not
-   created at all** — `GetPSprite` returns `nullptr` (`p_pspr.cpp:334`). It is not "culled
+   created at all** — `GetPSprite` returns `nullptr` (`p_pspr.cpp:335`). It is not "culled
    later", as this entry first said; nothing ever exists. Pass `newcaller` explicitly.
 2. The targeter render pass starts at `FindPSprite(PSP_TARGETCENTER)` (`hw_weapon.cpp:1068`),
    which matches that id **exactly** (`p_pspr.cpp:241-254`). So a layer at `PSP_TARGETCENTER + 1`
@@ -91,10 +91,10 @@ footfalls (left stride in X, right in Y).
 **`thrustMultiplier` defaults to 0.5, and the thrust adds randomised velocity to the player:**
 
 ```
-src/playsim/a_quake.cpp:191   if (dist < m_DamageRadius && victim->Z() <= victim->floorz)
-src/playsim/a_quake.cpp:205       if (!(victim->flags7 & MF7_DONTTHRUST) && m_ThrustMultiplier > 0)
-src/playsim/a_quake.cpp:207           DAngle an = victim->Angles.Yaw + DAngle::fromDeg(pr_quake());
-src/playsim/a_quake.cpp:208-209       victim->Vel.X += m_Intensity.X * an.Cos() * m_ThrustMultiplier * thrustfalloff;
+src/playsim/mapthinkers/a_quake.cpp:191   if (dist < m_DamageRadius && victim->Z() <= victim->floorz)
+src/playsim/mapthinkers/a_quake.cpp:206       if (!(victim->flags7 & MF7_DONTTHRUST) && m_ThrustMultiplier > 0)
+src/playsim/mapthinkers/a_quake.cpp:208           DAngle an = victim->Angles.Yaw + DAngle::fromDeg(pr_quake());
+src/playsim/mapthinkers/a_quake.cpp:209-210       victim->Vel.X += m_Intensity.X * an.Cos() * m_ThrustMultiplier * thrustfalloff;
 ```
 
 and the same block can damage the player (`:193-203`).

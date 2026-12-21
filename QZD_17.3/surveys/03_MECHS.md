@@ -658,7 +658,7 @@ wrong and the mech is dead on this engine.
    (`r_utility.cpp:1063`) does a per-camera lookup I did not read. *Settles it:* fire one and feel
    it.
 5. **Is there any way to reach `VR_HapticEvent`'s named events other than quake/damage/pickup?**
-   I found the quake caller (`r_utility.cpp:1091-1092`); I did not enumerate the rest of the call
+   I found the quake caller (`r_utility.cpp:1090-1091`); I did not enumerate the rest of the call
    sites. Worth one grep pass if the mech wants distinct haptic textures per event.
 6. **Monster scale policy** is a design decision, not an engine one, and it is outside this lane:
    scaling monsters up to match a mech re-creates W6 for them.

@@ -42,8 +42,8 @@ Facts that follow:
 4. **`VR_HapticEvent` is an empty function only on PC** (`src/QzDoom/qzdoom_common.cpp:65-67`, a file the
    Quest build does not compile). On Quest it sends a named event to an external haptics service
    (`QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:379-390`), and controller vibration is real
-   (`hw_openxrdevice.cpp:755-758` → `QuestZDoom:.../QzDoom_OpenXR.cpp:392-395` →
-   `QuestZDoom:.../OpenXrInput.cpp:508-569`). See §1.6.
+   (`hw_openxrdevice.cpp:755-758` → `QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:392-395` →
+   `QuestZDoom:Projects/Android/jni/QzDoom/OpenXrInput.cpp:508-569`). See §1.6.
 
 **How to read the citations in this survey.** On Quest the `hw_openxrdevice.cpp` and `QuestZDoom:`
 citations are the operative ones; on a PC build the `gl_openvr.cpp` ones are. Several October reports
@@ -241,11 +241,11 @@ Per-hand button dispatch already exists in the player code: `CheckWeaponButtons(
     → `QuestZDoom:Projects/Android/jni/QzDoom/OpenXrInput.cpp:508-569`. Real controller vibration.
   - **PC:** `OpenVRHaptics::Vibrate` (`src/rendering/gl/stereo3d/gl_openvr.cpp:517-527`), through the
     `VRMode::Vibrate` override (`gl_openvr.h:121-124`), gated on `vr_enable_haptics` (`gl_openvr.cpp:532`).
-  - On both, **a new pulse on a busy hand is dropped, not queued** (`QuestZDoom:.../OpenXrInput.cpp:515-516`;
+  - On both, **a new pulse on a busy hand is dropped, not queued** (`QuestZDoom:Projects/Android/jni/QzDoom/OpenXrInput.cpp:515-516`;
     `gl_openvr.cpp:519-520`).
 - `VR_HapticEvent(event, position, intensity, angle, yHeight)` — `hw_vrmodes.h:97`. On Quest it sends a
   named event to an external haptics service, if one is installed
-  (`QuestZDoom:.../QzDoom_OpenXR.cpp:379-390`). It is an empty stub only on PC
+  (`QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:379-390`). It is an empty stub only on PC
   (`src/QzDoom/qzdoom_common.cpp:65-67`).
 - Intensity cvars `ext_haptic_level_*` — `src/playsim/p_actionfunctions.cpp:93-101`
   (global, damage_projectile, pickup_weapon, pickup, fire_weapon, poison, healstation,
@@ -611,7 +611,7 @@ surveys; each names the report that proved it.
    restore the tangential component yourself. (Corrected 2026-12-08; see 26_PHYSICS, Conflicts C5.) Airborne friction is skipped
    (`p_mobj.cpp:2447-2463`), so air movement is lossless — but only at the default
    `sv_aircontrol`; raising it flips `airfriction` off 1.0 (`g_level.cpp:1928-1931`) and makes
-   every jump lossy. Override `ApplyAirControl` (`player.zs:1325`) instead.
+   every jump lossy. Override `ApplyAirControl` (`player.zs:1328`) instead.
    (02_VEHICLES, which corrected this; 09_MOVEMENT)
 6. **No velocities — you difference positions.** (§1.3)
 7. **35 Hz sampling of a per-frame value.** Fresh, but sparse. Test chords, not points. (§1.4)
@@ -648,23 +648,23 @@ surveys; each names the report that proved it.
     Three details that make it nastier, found by 02_VEHICLES:
     - It latches on the **rising edge** of the grip (`gl_openvr.cpp:1718-1720`), and releasing
       grip clears it with **no distance test** (`:1724-1726`; Quest: the same logic at
-      `QuestZDoom:.../VrInputDefault.cpp:131-142`). So moving your hands apart while
+      `QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:131-142`). So moving your hands apart while
       still holding grip does **not** release it — the failure looks arbitrary.
     - The 0.50 m is **raw tracking-space metres** between controller poses
-      (Quest: `QuestZDoom:.../VrInputDefault.cpp:123-128`, `:136`; PC: `gl_openvr.cpp:1709-1714`) —
+      (Quest: `QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:123-128`, `:136`; PC: `gl_openvr.cpp:1709-1714`) —
       a true physical 50 cm, no pixelstretch involved, so you can
       check a design against real hardware dimensions.
     - Which means: **motorcycle bars (0.65–0.85 m) are safe by construction; a car steering
       wheel is not** — a 0.37 m wheel puts hands at 9-and-3 about 0.36 m apart, inside the trap.
     **It fires on Quest with the default settings.** (Corrected 2026-12-08; the October text said
     it was OpenVR-only. See 27_VR_LAYER §7.1.) The Quest wrapper sets `weaponStabilised` on the
-    off-hand grip edge with the same 0.50 m test (`QuestZDoom:.../VrInputDefault.cpp:131-142`), gated
+    off-hand grip edge with the same 0.50 m test (`QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:131-142`), gated
     on `vr_two_handed_weapons` and on no menu being open.
     **The robust defence is not geometry, it is to use no offhand weapon at all** — drive the
     mechanic from `AttackPos` / `OffhandPos`, whose positions `weaponStabilised` never touches, and
     take grab state from `BT_OFFHANDATTACK` (the trigger) rather than the grip. With no offhand weapon
     the latch has nothing to switch off. One catch: while latched, `AttackAngle` and `AttackPitch` are
-    replaced by the hand-to-hand direction (`QuestZDoom:.../VrInputDefault.cpp:163-176`), so read the
+    replaced by the hand-to-hand direction (`QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:163-176`), so read the
     main hand's aim from positions, not angles, during a two-hand hold. (Corrected 2026-12-08; see
     27_VR_LAYER §7.2.)
     **The render skip tests the CALLER, not the layer id** — both skips are

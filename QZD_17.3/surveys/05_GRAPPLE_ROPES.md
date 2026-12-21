@@ -167,7 +167,7 @@ skipped while predicting (`p_mobj.cpp:4003`); `WorldTick` is not part of predict
 - Below `STOPSPEED` (`0x1000/65536` = 0.0625) with no input, velocity is zeroed outright —
   `p_mobj.cpp:2497-2515`.
 - A `bNOGRAVITY` player in the air gets `Vel.Z *= FRICTION_FLY` unless `bNOFRICTION`
-  (`p_mobj.cpp:2641-2643`), and gets a vertical bob added at `p_mobj.cpp:2637` when the user cvar
+  (`p_mobj.cpp:2641-2643`), and gets a vertical bob added at `p_mobj.cpp:2638` when the user cvar
   `FViewBob` is on. **In VR that bob is a comfort problem** — if you use `bNOGRAVITY` for a hang,
   zero the pawn's `FlyBob`.
 
@@ -198,7 +198,7 @@ There is **no line/beam primitive**. A rope is a chain of short segments, full s
 |---|---|---|
 | Fire a hook from the real controller | `LineTrace(self.Angle, dist, self.Pitch, TRF_USEWEAPON\|TRF_ISOFFHAND\|TRF_SOLIDACTORS\|TRF_BLOCKUSE, data: d)` | `actor.zs:805`; the offhand remap is `p_map.cpp:5183-5192` |
 | …from the main hand | same, `TRF_USEWEAPON` without `TRF_ISOFFHAND` | `p_map.cpp:5193-5199` |
-| Trace between two arbitrary world points (rope line-of-sight) | `LineTracer.Trace(start, sec, dir, maxDist, flags, wallMask, ignoreAllActors, ignore)` | `doombase.zs:309` |
+| Trace between two arbitrary world points (rope line-of-sight) | `LineTracer.Trace(start, sec, dir, maxDist, flags, wallMask, ignoreAllActors, ignore)` | `doombase.zs:310` |
 | Sector for a LineTracer start | `Level.PointInSector(vec2)` | `doombase.zs:514` |
 | What the trace hit | `d.HitType` (`TRACE_HitFloor/Ceiling/Wall/Actor/HasHitSky`) | `actor.zs:38-46` |
 | Where | `d.HitLocation` (vector3), `d.Distance` | `actor.zs:54,56`; filled `p_map.cpp:5304,5306` |
@@ -340,7 +340,7 @@ p.mo.Vel    = u * REEL_SPEED;                // REEL_SPEED in units/tic, cap at 
 p.mo.bNOGRAVITY = true;                      // otherwise gravity bends the line into a sag
 ```
 
-Clear `bNOGRAVITY` on detach. Remember the `FViewBob` bob at `p_mobj.cpp:2637` — zero the pawn's
+Clear `bNOGRAVITY` on detach. Remember the `FViewBob` bob at `p_mobj.cpp:2638` — zero the pawn's
 `FlyBob` property or the player gets a sine wave added to their eye height for the whole ride.
 
 **4.1b Pull the enemy to you.** Each tic:
@@ -442,7 +442,7 @@ granularity and the player will systematically release late. Buffer the last 4 t
 into a mechanic that rewards intent rather than reflex sampling.
 
 **Rope wrapping around corners (Worms 2 ninja rope).** Keep a stack of pivots. Each tic, run a
-`LineTracer.Trace` (`doombase.zs:309`) from the current pivot to `P`. If it is blocked by a wall:
+`LineTracer.Trace` (`doombase.zs:310`) from the current pivot to `P`. If it is blocked by a wall:
 take `d.HitLine.v1` / `.v2` (`mapdata.zs:211`), pick the endpoint nearest the blocked segment,
 offset it along the reconstructed wall normal (§3.1) by ~2 units, push it as the new pivot, and
 set `L -= |previousPivot - newPivot|`. To unwrap, test each tic whether the top pivot has gone
@@ -685,7 +685,7 @@ if (tension > BREAK_FORCE) Detach();             // the rope snaps
 
 **Why the two flagged lines are make-or-break, and no other mechanic here needs them.** Rocket
 Jockey is played *on the ground*. That means `player.onground` is true
-(`player.zs:1370`), which means `vel.XY *= 0.0001` fires **every single tic**
+(`player.zs:1369`), which means `vel.XY *= 0.0001` fires **every single tic**
 (`player.zs:1374-1379`) unless `keepmomentum` is set; and it means ground friction applies
 (`p_mobj.cpp:2529-2531`, `ORIG_FRICTION` 0.90625, ~9% bled per tic, half-life ~7 tics) unless
 `bNOFRICTION` is set. Swinging, climbing and hookshot-to-ceiling are all airborne and dodge both.
@@ -751,7 +751,7 @@ anchor, plus tuning against `MAXMOVE`, is genuinely a few weeks of iteration.
    taut straight rope this is fine; for a slack catenary with 20 segments at 35 Hz it will look
    steppy. **HACK, cost M.** Missing piece: a textured quad-strip primitive.
 3. **Multiplayer.** Hand poses are written from the renderer for `r_viewpoint.camera->player` only
-   (`hw_openxrdevice.cpp:571`, `gl_openvr.cpp:2525`). Remote players' hands do not exist in the
+   (`hw_openxrdevice.cpp:572`, `gl_openvr.cpp:2525`). Remote players' hands do not exist in the
    playsim, so no hand-driven rope mechanic replicates. **WALL for MP. Missing piece: hand pose in
    the netcode / usercmd.** Single-player and local play are unaffected.
 4. **`A_ChangeVelocity` on the player.** Gated off by `vr_recoil` (default false,

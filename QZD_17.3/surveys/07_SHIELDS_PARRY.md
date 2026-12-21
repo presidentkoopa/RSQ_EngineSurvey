@@ -212,7 +212,7 @@ Hitscans honour `ThruBits` too, but only via the **puff's** bits
 |---|---|---|
 | `SetOrigin(vector3, bool moving)` | `actor.zs:753`; impl `src/playsim/p_maputl.cpp:563-571` | Unlink / `SetXYZ` / relink / `P_FindFloorCeiling`. **No collision test.** `moving=true` keeps interpolation. |
 | `SetXYZ(vector3)` | `actor.zs:754` | Writes the position **without relinking the blockmap**. Collision then uses stale links. Never use it to move a collider. |
-| `Warp(...)` | `actor.zs:942`; impl `src/playsim/p_things.cpp:~700-820` | Calls `SetOrigin`, then `P_TestMobjLocation`, **reverts on failure** (`p_things.cpp:819`), and ends with `P_TryMove` (`p_things.cpp:816`). |
+| `Warp(...)` | `actor.zs:942`; impl `src/playsim/p_things.cpp:~700-820` | Calls `SetOrigin`, then `P_TestMobjLocation`, **reverts on failure** (`p_things.cpp:820`), and ends with `P_TryMove` (`p_things.cpp:816`). |
 | `A_SetSize(r, h, testpos)` | `actor.zs:1314`; impl `src/playsim/p_actionfunctions.cpp:5062-5094` | Unlink, write `radius`/`Height`, relink; `testpos` reverts if the new size doesn't fit. |
 | `CanCollideWith(other, passive)` | `actor.zs:562`; impl `src/playsim/p_map.cpp:153-185`, called `:1514` | Asked of **both** actors. Only runs for `SOLID`/`TOUCHY`/`BUMPSPECIAL` vs `SOLID`/`MISSILE`/`BLASTED`/… |
 | `SpecialMissileHit(victim)` | `actor.zs:588`; impl `src/playsim/p_mobj.cpp:3434-3446`, called `p_map.cpp:1655` | **On the missile, not the shield.** Useless for foreign projectiles. |
@@ -259,7 +259,7 @@ therefore the one motion a plate-based shield will drop.
 
 **The missile side does not have this problem.** `P_XYMovement` substeps a missile at
 `maxmove = mo->radius - 1` (`src/playsim/p_mobj.cpp:2166-2192`), and the blocking test uses
-`thing->radius + tm.thing->radius` (`p_map.cpp:1417`), so a fast rocket cannot tunnel through a
+`thing->radius + tm.thing->radius` (`p_map.cpp:1418`), so a fast rocket cannot tunnel through a
 stationary plate. **Exception worth naming:** a projectile with `radius <= 1` falls back to
 `maxmove = MAXMOVE` = 30 (`p_mobj.cpp:2168-2171`, `src/playsim/p_local.h:61`), so a zero-radius
 projectile above ~1000 units/s *can* step clean over a small plate.
@@ -440,7 +440,7 @@ optimistic in another; here is what is actually in the tree.
   through `QuestZDoom:Projects/Android/jni/QzDoom/OpenXrInput.cpp:508-569`. **Haptics are real on
   Quest.** `vr_enable_haptics` has no Quest reader. (Corrected 2026-12-08; see 27_VR_LAYER §8.1.)
 - `VR_HapticEvent(...)` is an **empty stub on PC only** — `src/QzDoom/qzdoom_common.cpp:65-67`. On Quest
-  it sends a named event to an external haptics service (`QuestZDoom:.../QzDoom_OpenXR.cpp:379-390`).
+  it sends a named event to an external haptics service (`QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:379-390`).
 - **Neither is bound to ZScript.** Zero hits for vibrate/haptic/rumble in `wadsrc/static/zscript`.
 
 **But `Vibrate` is called from playsim, on a path a mod controls.** `P_LineAttack`,
@@ -571,7 +571,7 @@ Not available on a frozen engine.
 a projectile arrives.
 **Detection:**
 - *Button:* since the shield is not a `Weapon` (§2.4), read the button directly rather than through
-  `CheckWeaponButtons(hand)` (`player.zs:588`, `:2031`, which is offhand-*weapon* machinery and is
+  `CheckWeaponButtons(hand)` (declared `player.zs:2861`, called `:587-588`, which is offhand-*weapon* machinery and is
   gated off by `WF_TWOHANDSTABILIZED` at `p_pspr.cpp:755-758` anyway): poll `player.cmd.buttons`
   against the `BT_*` mask in the plate's `Tick` (`UserCmd.buttons`, `player.zs:4`). This is also
   immune to the §2.4 trap.
@@ -591,7 +591,7 @@ missile arriving within ±45° of the plate's `Angles.Yaw` is re-aimed at its ow
 `Speed` (`p_mobj.cpp:3468-3477` for the cone; `p_map.cpp:3845-3850` for the aim) instead of
 exploding. Outside the cone it explodes — i.e. the shield still *blocks*, it just doesn't *parry*.
 That cone/blocked split is exactly the feel you want and it is already written.
-**Kill credit:** `P_ReflectOffActor` ends with `mo->target = blocking` (`p_map.cpp:3875`). Set the
+**Kill credit:** `P_ReflectOffActor` ends with `mo->target = blocking` (`p_map.cpp:3869`). Set the
 plate's `target`/`master` to the player, or re-point `mo->target` in the plate's `Tick`.
 
 **The parry's real enemy is §3.1.** At 5 m/s the plate skips 4.9 units per tic, so a *swatting*
@@ -825,7 +825,7 @@ for it, that still works and is unaffected — the suppression only ever targets
     binding for `VRMode::Vibrate` (`hw_vrmodes.h:93`) — **the single highest-value engine addition
     for this topic**, one thunk, no new state, immediately useful to every mod in the family.
     The OpenXR haptic path is real on Quest: `QzDoom_Vibrate` is defined at
-    `QuestZDoom:.../QzDoom_OpenXR.cpp:392-395`, and `VR_HapticEvent` is an empty stub only on PC
+    `QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:392-395`, and `VR_HapticEvent` is an empty stub only on PC
     (`qzdoom_common.cpp:65-67`). (Corrected 2026-12-08; see 27_VR_LAYER §8.1.)
 
 **Not a wall, recorded so nobody re-derives it:** the plate's one-tic positional lag is inherent
@@ -856,7 +856,7 @@ lines of ZScript and no new art beyond a cube.
 3. **Verify blocking first, before anything else:** stand in front of an imp, hold the offhand in
    the fireball's path, confirm the fireball dies on nothing visible. If it does not, the bug is
    almost certainly `SetXYZ` instead of `SetOrigin`, or `+NONSHOOTABLE` inherited from a parent
-   class (`p_map.cpp:1595`).
+   class (`p_map.cpp:1594`).
 4. **Then verify the mismatch number:** log `(OffhandPos - prev).Length() * 35` each tic while
    blocking normally. If it sits under ~70 units/s you are in the 2 m/s row of §3.1 and the plate
    is solid; if it routinely exceeds 170 you need the §4.4 iterator path, not the plate.
@@ -877,7 +877,7 @@ Steps 1-3 are the whole central problem. If they land, everything in §4 is addi
 
 1. **Is `OffhandPos` portal-correct?** It is computed as `player->mo->X() - offset*34`
    (`hw_openxrdevice.cpp:605-607`), a flat subtraction with no portal-group handling, while
-   `LinkToWorld` does `CollectConnectedGroups` (`p_maputl.cpp:509`). A shield reached through a
+   `LinkToWorld` does `CollectConnectedGroups` (`p_maputl.cpp:512`). A shield reached through a
    line portal is untested here. I did not find any portal adjustment on the offhand path.
 2. **What is the real hand-speed distribution for this owner?** Every threshold in §4.4/§4.7/§4.9
    is derived from the unit conversion, not from measurement. The §6 step-4 log should set them.
@@ -889,7 +889,7 @@ Steps 1-3 are the whole central problem. If they land, everything in §4 is addi
    (`hw_vrmodes.cpp:467-470`), and MODELDEF offsets are authored in the model's own frame. The
    plate offset along `OffhandAngle` has to be measured against the drawn model, not guessed.
 5. **Can a parried missile's `target` be re-pointed cleanly for kill credit?**
-   `P_ReflectOffActor` sets `mo->target = blocking` (`p_map.cpp:3875`); whether overwriting it in
+   `P_ReflectOffActor` sets `mo->target = blocking` (`p_map.cpp:3869`); whether overwriting it in
    the plate's `Tick` the following tic gives the player the frag is untested.
 6. **Is `A_SetSize` safe every tic for an actor that is also being `SetOrigin`'d every tic?** Both
    unlink/relink (`p_actionfunctions.cpp:5074-5078`, `p_maputl.cpp:565-567`); doing both in one
@@ -902,10 +902,10 @@ Steps 1-3 are the whole central problem. If they land, everything in §4 is addi
    would sit exactly on the muzzle. Offsetting it along `AttackAngle` is the obvious fix, by how
    much is a measurement, not a guess.
 9. **Is `weaponStabilised` reachable on the OpenXR path by any route I did not find?** Settled: the
-   Quest wrapper sets it (`QuestZDoom:.../VrInputDefault.cpp:131-142`), so the §2.4 trap is live on
+   Quest wrapper sets it (`QuestZDoom:Projects/Android/jni/QzDoom/VrInputDefault.cpp:131-142`), so the §2.4 trap is live on
    Quest and the plate+overlay hosting is mandatory there. (Corrected 2026-12-08; see 27_VR_LAYER §7.1.)
 10. **Is `QzDoom_Vibrate` defined anywhere outside this repository?** Settled: yes, in the Quest
-   wrapper (`QuestZDoom:.../QzDoom_OpenXR.cpp:392-395`), so the §3.5 haptic thump works on Quest.
+   wrapper (`QuestZDoom:Projects/Android/jni/QzDoom/QzDoom_OpenXR.cpp:392-395`), so the §3.5 haptic thump works on Quest.
    (Corrected 2026-12-08; see 27_VR_LAYER §8.1.)
 11. **Does `LAF_NOINTERACT` with `damage = 1` really reach `p_map.cpp:4772` with no side effects?**
    The code path reads that way and the `nointeract` branches are all downstream, but it spawns a

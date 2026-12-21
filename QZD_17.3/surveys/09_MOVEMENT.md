@@ -63,7 +63,7 @@ routes intensity X and Y to the left and right controllers independently
 is off by default in VR (`r_quakeintensity` is 0.0f, "Defaulted to 0 for VR",
 `src/rendering/r_utility.cpp:116`) — per-hand rumble with no view motion, which is exactly the
 channel W7 took away. That is a HACK rather than a clean API (W2), but it works today. With it,
-plus the flat full-screen blend `player.BlendR/G/B/A` (`player.zs:3120-3123`, drawn per eye at
+plus the flat full-screen blend `player.BlendR/G/B/A` (`player.zs:3119-3122`, drawn per eye at
 `hw_entrypoint.cpp:200-201`), camera *position* (which script can still move), sound and the weapon
 psprite, every mechanic can be given real impact and a blink/fade comfort variant without ever
 touching the view.
@@ -335,7 +335,7 @@ resolution depends on a shorter player (sliding under something) requires
 
 ### 3.6 Feedback channels available to script
 
-- **Full-screen blend** — `player.BlendR/G/B/A` (`player.zs:3120-3123`, native
+- **Full-screen blend** — `player.BlendR/G/B/A` (`player.zs:3119-3122`, native
   `src/playsim/d_player.h:434`, thunk `src/playsim/p_user.cpp:1926`). Composited into
   `V_CalcBlend` (`src/rendering/2d/v_blend.cpp:370`) and drawn by `V_DrawBlend` **inside the
   per-eye loop** (`src/rendering/hwrenderer/hw_entrypoint.cpp:200-201`). So it works in VR.
@@ -545,7 +545,7 @@ leans into the wall to extend it).
   velocity. `player.keepmomentum = true` each tic.
 - **Exit jump:** on `BT_JUMP` rising edge, `Vel.XY = (tangent * exitForward + n * exitOut).Unit() * exitSpeed`
   and `Vel.Z = JumpZ * exitUp` — note `CheckJump` will not fire for you, because it requires
-  `player.onground` (`player.zs:1532`), so you must do the whole jump yourself.
+  `player.onground` (`player.zs:1533`), so you must do the whole jump yourself.
 - **Exit conditions:** the trace stops finding the wall, a timer expires, the player lets go of
   the along-wall input, or `Vel.XY` tangential magnitude falls below a floor. Restore `Gravity = 1`
   and clear any flags on every exit path, including death and level change.
@@ -592,7 +592,7 @@ and lateral. Comfort wall run =
 **How script detects it.** `cmd.buttons & BT_JUMP` rising edge against `player.oldbuttons`
 (`player.zs:3064`) while `!player.onground` (`player.zs:1369`), with a `jumpsUsed` counter that
 resets on landing. The stock `CheckJump` will ignore the press for you — it requires
-`player.onground && player.jumpTics == 0` (`player.zs:1532`) — so there is no conflict to resolve.
+`player.onground && player.jumpTics == 0` (`player.zs:1533`) — so there is no conflict to resolve.
 One trap: `CheckCrouch` clears `BT_CROUCH` whenever `BT_JUMP` is held (`player.zs:1199-1202`),
 so do not try to read a crouch+jump chord.
 
@@ -612,7 +612,7 @@ whether it adds horizontal velocity in the stick direction.
 tolerated axis, and the arc is self-limiting. Comfort variant = cap the second jump's `Vel.Z` so
 the total apex is not much higher than a single jump, and **do not add a landing viewheight kick**
 (`player.deltaviewheight`, `player.zs:681`) — the stock engine already applies one on hard landings
-(`player.zs:1476`), and in VR it is a camera move with no head move. If the mod ships a landing kick
+(`actor.zs:1476`), and in VR it is a camera move with no head move. If the mod ships a landing kick
 at all, make it a weapon-psprite dip, not a camera dip.
 
 **Label: BUILDABLE. Cost: S.**
@@ -642,7 +642,7 @@ at all, make it a weapon-psprite dip, not a camera dip.
 **W1 — No eye-space comfort vignette.** The standard VR locomotion comfort tool is a tunnelling
 vignette that darkens the periphery of each eye during motion. Script cannot draw one.
 The only per-eye overlay a mod can drive is `player.BlendR/G/B/A`
-(`player.zs:3120-3123` → `src/rendering/2d/v_blend.cpp:370` → `V_DrawBlend`,
+(`player.zs:3119-3122` → `src/rendering/2d/v_blend.cpp:370` → `V_DrawBlend`,
 `src/rendering/hwrenderer/hw_entrypoint.cpp:200-201`), and `V_DrawBlend` is a flat full-screen
 `Dim` over the whole viewport (`src/rendering/2d/v_blend.cpp:392-393`) — uniform, no radial falloff.
 Script 2D drawing (`RenderOverlay`) is not an alternative: in VR it is composited as a head-locked
@@ -679,7 +679,7 @@ src/rendering/r_utility.cpp:1091       vrmode->Vibrate(10, 1, (float)right);   /
 So `intensityX` → left hand, `intensityY` → right hand, independently.
 
 **And the camera shake that would normally come with it is off by default in VR.** The view-offset
-branches above it use `quakeFactor = r_quakeintensity` (`src/rendering/r_utility.cpp:1065`,
+branches above it use `quakeFactor = r_quakeintensity` (`src/rendering/r_utility.cpp:1066`,
 applied `:1067-1082`), and `r_quakeintensity` defaults to **0.0f** with the literal comment
 "Defaulted to 0 for VR" (`src/rendering/r_utility.cpp:116`). The haptic branch reads
 `vr_quake_haptic_level` instead (default 0.8, `hw_vrmodes.cpp:127`), so by default you get rumble
@@ -855,7 +855,7 @@ fades. Those are polish on a mechanic that is not yet proven, and each is an ind
    prevent it). This is a scoping decision, not an engine fact.
 6. **Netplay.** `level.gravity` / `aircontrol` / `airfriction` are level-global
    (`doombase.zs:454-456`) and shared by every player. Per-player `Actor.Gravity` is the net-safe
-   lever. I did not audit prediction (`CF_PREDICTING`, e.g. `player.zs:1442`) against velocity
+   lever. I did not audit prediction (`CF_PREDICTING`, e.g. `player.zs:1441`) against velocity
    written in `DoEffect` or `WorldTick`; a dash may mispredict. Worth a pass before any of this
    ships multiplayer.
 7. **Will the owner run `vr_crouch_use_button 0`?** The slide design (4.3) and any
