@@ -14,8 +14,8 @@ STEP 1 - EVERY REFERENCE, BY SCRIPT (3,670 references that name a file and a lin
  - shorthand references (":123" with no file name) were NOT covered by the script.
 
 STEP 2 - 20 DRAWN AT RANDOM FROM EACH REPORT (320), READ AGAINST THE SOURCE
- - 307 land where they say.
- - 13 were off by 1 to 6 lines, or named the line of a neighbour. Fixed:
+ - 308 land where they say.
+ - 12 were off by 1 to 6 lines, or named the line of a neighbour (02:29 was seen beside one of them). Fixed:
      00:614 and 02:131,312,521  ApplyAirControl    player.zs:1325 -> 1328
      01:878   BlockThingsIterator.Create           doombase.zs:225 -> 224
      02:29    OffhandDir                           actor.h:1667 -> 1666
