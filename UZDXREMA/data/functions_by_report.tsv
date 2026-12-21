@@ -1,0 +1,716 @@
+class	function	declared (wadsrc/static/zscript/)	engine side	family	report	callers	settled
+Actor	A_AttachLightEx	actors/actor.zs:2954	src/playsim/a_dynlight.cpp:978	Lights on things	10	-	Selaco's, line O
+Actor	A_SetUserVarName	actors/actor.zs:2897	src/playsim/p_actionfunctions.cpp:3438	Reading any script value by name	15	-	waiting for a mod
+Actor	A_SpawnDefinedParticle	actors/actor.zs:2579	src/playsim/p_actionfunctions.cpp:1780	Particles	10	-	spare part of a feature in use
+Actor	A_SpawnDefinedParticleProjectile	actors/actor.zs:2580	src/playsim/p_actionfunctions.cpp:1982	Particles	10	-	spare part of a feature in use
+Actor	A_SpawnDefinedParticleProjectileSpeed	actors/actor.zs:2581	src/playsim/p_actionfunctions.cpp:1996	Particles	10	-	spare part of a feature in use
+Actor	AffectDownTics	actors/actor.zs:2019	src/scripting/vmthunks_actors.cpp:582	Knock-back and deflection	10	-	waiting for a mod
+Actor	AffectHit	actors/actor.zs:2008	src/scripting/vmthunks_actors.cpp:517	Knock-back and deflection	10	-	waiting for a mod
+Actor	AffectHold	actors/actor.zs:2014	src/scripting/vmthunks_actors.cpp:559	Knock-back and deflection	10	-	waiting for a mod
+Actor	AffectHoldTics	actors/actor.zs:2021	src/scripting/vmthunks_actors.cpp:594	Knock-back and deflection	10	-	waiting for a mod
+Actor	AffectHoldsAI	actors/actor.zs:2026	src/scripting/vmthunks_actors.cpp:621	Knock-back and deflection	10	-	waiting for a mod
+Actor	AffectInMotionFromHit	actors/actor.zs:2029	src/scripting/vmthunks_actors.cpp:629	Knock-back and deflection	10	-	waiting for a mod
+Actor	AffectKnockTics	actors/actor.zs:2022	src/scripting/vmthunks_actors.cpp:600	Knock-back and deflection	10	-	waiting for a mod
+Actor	AffectMeter	actors/actor.zs:2024	src/scripting/vmthunks_actors.cpp:612	Knock-back and deflection	10	-	waiting for a mod
+Actor	AffectPush	actors/actor.zs:2011	src/scripting/vmthunks_actors.cpp:542	Knock-back and deflection	10	-	waiting for a mod
+Actor	AffectResistOf	actors/actor.zs:2033	src/scripting/vmthunks_actors.cpp:656	Knock-back and deflection	10	engine:6	in use
+Actor	AffectStunTics	actors/actor.zs:2020	src/scripting/vmthunks_actors.cpp:588	Knock-back and deflection	10	-	waiting for a mod
+Actor	AffectThrownTics	actors/actor.zs:2023	src/scripting/vmthunks_actors.cpp:606	Knock-back and deflection	10	-	waiting for a mod
+Actor	AttackChainTics	actors/actor.zs:2513	src/playsim/p_enemy.cpp:3535	A blow is coming	09	-	line E
+Actor	AttackDir	actors/actor.zs:2157	src/playsim/p_actionfunctions.cpp:9456	Hands in the game	05	engine:15	in use
+Actor	CalculateMissileDamage	actors/actor.zs:2251	src/scripting/vmthunks_actors.cpp:1800	Hit reactions	16	-	line O
+Actor	CaptureHandHold	actors/actor.zs:2638	src/r_data/models.cpp:1128	Where and how big is a model	14	-	waiting for a mod
+Actor	CheckSightPoint	actors/actor.zs:1622	src/scripting/vmthunks_actors.cpp:2369	Extra sight points	16	-	waiting for a mod
+Actor	ClearHurtVolumes	actors/actor.zs:1571	src/scripting/vmthunks_actors.cpp:2279	Body hit boxes	16	-	waiting for a mod
+Actor	ClearModelJointDrawPose	actors/actor.zs:3234	src/r_data/model_jointdrive.cpp:736	Parts driven by your hand	03	-	line V
+Actor	ClearModelJointDrive	actors/actor.zs:3266	src/r_data/model_jointdrive.cpp:1049	Parts driven by your hand	03	-	line V
+Actor	ClearModelJointOffset	actors/actor.zs:3251	src/r_data/model_jointdrive.cpp:840	Parts driven by your hand	03	-	line V
+Actor	ClearModelStateFrames	actors/actor.zs:2761	src/playsim/p_actionfunctions.cpp:8480	Moving gun parts	03	-	spare part of a feature in use
+Actor	ClearModelSurfaceDrive	actors/actor.zs:2694	src/playsim/p_actionfunctions.cpp:8356	Parts driven by your hand	03	-	line V
+Actor	ClearModelSurfaceOffset	actors/actor.zs:2669	src/playsim/p_actionfunctions.cpp:8008	Moving gun parts	03	-	spare part of a feature in use
+Actor	ClearModelSurfaces	actors/actor.zs:2760	src/playsim/p_actionfunctions.cpp:8446	Moving gun parts	03	engine:1	in use
+Actor	ClearSightPoints	actors/actor.zs:1616	src/scripting/vmthunks_actors.cpp:2346	Extra sight points	16	-	waiting for a mod
+Actor	CountStateLabels	actors/actor.zs:2833	src/playsim/p_actionfunctions.cpp:8513	Moving gun parts	03	-	spare part of a feature in use
+Actor	Deflect	actors/actor.zs:1982	src/scripting/vmthunks_actors.cpp:453	Knock-back and deflection	10	-	waiting for a mod
+Actor	DeflectedTics	actors/actor.zs:1987	src/scripting/vmthunks_actors.cpp:474	Knock-back and deflection	10	-	waiting for a mod
+Actor	DeleteAttachedLights	actors/actor.zs:1481	src/playsim/a_dynlight.cpp:817	Lights on things	10	-	Selaco's, line O
+Actor	FindBoneIndex	actors/actor.zs:3183	src/playsim/p_actionfunctions.cpp:5817	Moving gun parts	03	-	spare part of a feature in use
+Actor	FindModelJointIndex	actors/actor.zs:2801	src/playsim/p_actionfunctions.cpp:6039	Moving gun parts	03	-	spare part of a feature in use
+Actor	FindModelSurfaceIndex	actors/actor.zs:2782	src/playsim/p_actionfunctions.cpp:5921	Moving gun parts	03	-	spare part of a feature in use
+Actor	FollowHandLocal	actors/actor.zs:2644	src/r_data/models.cpp:1208	Where and how big is a model	14	-	waiting for a mod
+Actor	FreezeFollowHand	actors/actor.zs:2627	src/r_data/models.cpp:1200	Where and how big is a model	14	-	waiting for a mod
+Actor	GetClassModelFile	actors/actor.zs:2821	src/playsim/p_actionfunctions.cpp:6107	Moving gun parts	03	-	spare part of a feature in use
+Actor	GetClassModelJointCount	actors/actor.zs:2824	src/playsim/p_actionfunctions.cpp:6153	Moving gun parts	03	-	spare part of a feature in use
+Actor	GetClassModelJointName	actors/actor.zs:2825	src/playsim/p_actionfunctions.cpp:6168	Moving gun parts	03	-	spare part of a feature in use
+Actor	GetClassModelSurfaceCount	actors/actor.zs:2822	src/playsim/p_actionfunctions.cpp:6123	Moving gun parts	03	-	spare part of a feature in use
+Actor	GetClassModelSurfaceName	actors/actor.zs:2823	src/playsim/p_actionfunctions.cpp:6138	Moving gun parts	03	-	spare part of a feature in use
+Actor	GetDrawnShape	actors/actor.zs:1638	src/scripting/vmthunks_actors.cpp:2544	Hits on what you see	16	-	waiting for a mod
+Actor	GetModelFrameCount	actors/actor.zs:2789	src/playsim/p_actionfunctions.cpp:6003	Moving gun parts	03	-	spare part of a feature in use
+Actor	GetModelJointCount	actors/actor.zs:2812	src/playsim/p_actionfunctions.cpp:6053	Moving gun parts	03	-	spare part of a feature in use
+Actor	GetModelJointDrawnValue	actors/actor.zs:3267	src/r_data/model_jointdrive.cpp:1070	Parts driven by your hand	03	-	line V
+Actor	GetModelJointName	actors/actor.zs:2813	src/playsim/p_actionfunctions.cpp:6067	Moving gun parts	03	-	spare part of a feature in use
+Actor	GetModelPlacementPrefix	actors/actor.zs:2811	src/playsim/p_actionfunctions.cpp:5970	Moving gun parts	03	-	spare part of a feature in use
+Actor	GetModelSurfaceCount	actors/actor.zs:2783	src/playsim/p_actionfunctions.cpp:5935	Moving gun parts	03	-	spare part of a feature in use
+Actor	GetModelSurfaceDrawnValue	actors/actor.zs:2751	src/playsim/p_actionfunctions.cpp:8383	Parts driven by your hand	03	-	line V
+Actor	GetModelSurfaceName	actors/actor.zs:2784	src/playsim/p_actionfunctions.cpp:5984	Moving gun parts	03	-	spare part of a feature in use
+Actor	GetSpriteTextureID	actors/actor.zs:1856	src/scripting/vmthunks_actors.cpp:2729	Hits on what you see	16	-	waiting for a mod
+Actor	GetStateLabelAt	actors/actor.zs:2834	src/playsim/p_actionfunctions.cpp:8523	Moving gun parts	03	-	spare part of a feature in use
+Actor	Grunt	actors/actor.zs:1489	src/playsim/p_map.cpp:4599	Hit reactions	16	-	line O
+Actor	HasHandHold	actors/actor.zs:2640	src/r_data/models.cpp:1142	Where and how big is a model	14	-	waiting for a mod
+Actor	HasModelFrame	actors/actor.zs:3174	src/r_data/models.cpp:1311	Moving gun parts	03	-	spare part of a feature in use
+Actor	HasVoxelFrame	actors/actor.zs:3175	src/r_data/models.cpp:1321	Where and how big is a model	14	-	waiting for a mod
+Actor	HurtVolumeCount	actors/actor.zs:1572	src/scripting/vmthunks_actors.cpp:2291	Body hit boxes	16	-	waiting for a mod
+Actor	HurtVolumeEnd	actors/actor.zs:1578	src/scripting/vmthunks_actors.cpp:2406	Body hit boxes	16	-	waiting for a mod
+Actor	HurtVolumeNearest	actors/actor.zs:1594	src/scripting/vmthunks_actors.cpp:2462	Body hit boxes	16	-	waiting for a mod
+Actor	HurtVolumeRadius	actors/actor.zs:1579	src/scripting/vmthunks_actors.cpp:2421	Body hit boxes	16	-	waiting for a mod
+Actor	HurtVolumeStart	actors/actor.zs:1577	src/scripting/vmthunks_actors.cpp:2389	Body hit boxes	16	-	waiting for a mod
+Actor	HurtVolumeZone	actors/actor.zs:1580	src/scripting/vmthunks_actors.cpp:2434	Body hit boxes	16	-	waiting for a mod
+Actor	HurtVolumesGovern	actors/actor.zs:1599	src/scripting/vmthunks_actors.cpp:2478	Body hit boxes	16	-	waiting for a mod
+Actor	IncomingStrike	actors/actor.zs:2503	src/playsim/p_enemy.cpp:3517	A blow is coming	09	engine:1	in use
+Actor	ModelFollowFrameToWorld	actors/actor.zs:3167	src/r_data/models.cpp:1280	Where and how big is a model	14	-	waiting for a mod
+Actor	ModelPointToWorld	actors/actor.zs:3159	src/r_data/models.cpp:1018	Where and how big is a model	14	-	waiting for a mod
+Actor	OffhandDir	actors/actor.zs:2158	src/playsim/p_actionfunctions.cpp:9470	Hands in the game	05	engine:15	in use
+Actor	PlaysimHeadPos	actors/actor.zs:1629	src/scripting/vmthunks_actors.cpp:2489	Body hit boxes	16	-	waiting for a mod
+Actor	PlaysimHeadSource	actors/actor.zs:1630	src/scripting/vmthunks_actors.cpp:2504	Body hit boxes	16	-	waiting for a mod
+Actor	PuffHit	actors/actor.zs:2075	src/playsim/p_mobj.cpp:7770	Hit reactions	16	-	line O
+Actor	PuffSplash	actors/actor.zs:2073	src/playsim/p_mobj.cpp:7756	Hit reactions	16	-	line O
+Actor	PuffThrough	actors/actor.zs:2078	src/playsim/p_mobj.cpp:7777	Hit reactions	16	-	line O
+Actor	RegisterModelStateFrame	actors/actor.zs:2595	src/playsim/p_actionfunctions.cpp:7895	Moving gun parts	03	-	spare part of a feature in use
+Actor	ReleaseHandHold	actors/actor.zs:2639	src/r_data/models.cpp:1135	Where and how big is a model	14	-	waiting for a mod
+Actor	SetAttachedLightAnchor	actors/actor.zs:2970	src/playsim/a_dynlight.cpp:1270	Lights on things	10	radiance:1	in use
+Actor	SetAttachedLightModelAnchor	actors/actor.zs:3009	src/playsim/a_dynlight.cpp:1325	Lights on things	10	-	spare part of a feature in use
+Actor	SetHurtVolume	actors/actor.zs:1570	src/scripting/vmthunks_actors.cpp:2261	Body hit boxes	16	-	waiting for a mod
+Actor	SetModelJointDrawOffset	actors/actor.zs:3232	src/r_data/model_jointdrive.cpp:703	Parts driven by your hand	03	-	line V
+Actor	SetModelJointDrawPose	actors/actor.zs:3231	src/r_data/model_jointdrive.cpp:662	Parts driven by your hand	03	-	line V
+Actor	SetModelJointDrive	actors/actor.zs:3262	src/r_data/model_jointdrive.cpp:861	Parts driven by your hand	03	-	line V
+Actor	SetModelJointDriveHinge	actors/actor.zs:3264	src/r_data/model_jointdrive.cpp:937	Parts driven by your hand	03	-	line V
+Actor	SetModelJointDriveRotation	actors/actor.zs:3263	src/r_data/model_jointdrive.cpp:904	Parts driven by your hand	03	-	line V
+Actor	SetModelJointDriveStage	actors/actor.zs:3265	src/r_data/model_jointdrive.cpp:989	Parts driven by your hand	03	-	line V
+Actor	SetModelJointOffset	actors/actor.zs:3250	src/r_data/model_jointdrive.cpp:800	Parts driven by your hand	03	-	line V
+Actor	SetModelSurfaceBlend	actors/actor.zs:2649	src/playsim/p_actionfunctions.cpp:8426	Moving gun parts	03	-	spare part of a feature in use
+Actor	SetModelSurfaceDrive	actors/actor.zs:2693	src/playsim/p_actionfunctions.cpp:8052	Parts driven by your hand	03	-	line V
+Actor	SetModelSurfaceDriveHinge	actors/actor.zs:2714	src/playsim/p_actionfunctions.cpp:8175	Parts driven by your hand	03	-	line V
+Actor	SetModelSurfaceDriveRotation	actors/actor.zs:2703	src/playsim/p_actionfunctions.cpp:8118	Parts driven by your hand	03	-	line V
+Actor	SetModelSurfaceDriveStage	actors/actor.zs:2745	src/playsim/p_actionfunctions.cpp:8263	Parts driven by your hand	03	-	line V
+Actor	SetModelSurfaceHidden	actors/actor.zs:2623	src/playsim/p_actionfunctions.cpp:8395	Moving gun parts	03	-	spare part of a feature in use
+Actor	SetModelSurfaceOffset	actors/actor.zs:2668	src/playsim/p_actionfunctions.cpp:7977	Moving gun parts	03	engine:1	in use
+Actor	SetModelSurfacePos	actors/actor.zs:2622	src/playsim/p_actionfunctions.cpp:7924	Moving gun parts	03	-	spare part of a feature in use
+Actor	SetSightPoint	actors/actor.zs:1615	src/scripting/vmthunks_actors.cpp:2331	Extra sight points	16	-	waiting for a mod
+Actor	SightPointCount	actors/actor.zs:1617	src/scripting/vmthunks_actors.cpp:2358	Extra sight points	16	-	waiting for a mod
+Actor	StartSound	actors/actor.zs:2552	src/scripting/vmthunks_actors.cpp:250	Sound	14	engine:3	in use
+Actor	SweepDrawnShape	actors/actor.zs:1677	src/scripting/vmthunks_actors.cpp:2565	Hits on what you see	16	-	waiting for a mod
+Actor	SweepDrawnShapeSimple	actors/actor.zs:1703	src/scripting/vmthunks_actors.cpp:2644	Hits on what you see	16	-	waiting for a mod
+Actor	WorldToModelPoint	actors/actor.zs:2646	src/r_data/models.cpp:1219	Where and how big is a model	14	-	waiting for a mod
+AmbientSound	ActivateAmbient	actors/shared/soundsequence.zs:77	src/sound/s_advsound.cpp:2142	Background sounds	14	engine:3	in use
+AmbientSound	AmbientTick	actors/shared/soundsequence.zs:71	src/sound/s_advsound.cpp:2057	Background sounds	14	engine:1	in use
+AmbientSound	DeactivateAmbient	actors/shared/soundsequence.zs:78	src/sound/s_advsound.cpp:2187	Background sounds	14	engine:3	in use
+AmbientSound	GetAudibleRange	actors/shared/soundsequence.zs:75	src/sound/s_advsound.cpp:2024	Background sounds	14	engine:3	in use
+AmbientSound	IsLooping	actors/shared/soundsequence.zs:72	src/sound/s_advsound.cpp:2030	Background sounds	14	engine:2	in use
+AmbientSound	StartPlaying	actors/shared/soundsequence.zs:73	src/sound/s_advsound.cpp:2037	Background sounds	14	engine:2	in use
+AmbientSound	StopPlaying	actors/shared/soundsequence.zs:74	src/sound/s_advsound.cpp:2049	Background sounds	14	engine:2	in use
+ChatTextEnterMenu	CancelChatMessage	engine/ui/menu/chattextentermenu.zs:19	src/common/scripting/interface/vmnatives.cpp:1331	Typing in menus	15	engine:1	in use
+ChatTextEnterMenu	IsTeamChat	engine/ui/menu/chattextentermenu.zs:20	src/common/scripting/interface/vmnatives.cpp:1337	Typing in menus	15	engine:1	in use
+ChatTextEnterMenu	SubmitChatMessage	engine/ui/menu/chattextentermenu.zs:18	src/common/scripting/interface/vmnatives.cpp:1323	Typing in menus	15	engine:1	in use
+CheatMenu	DoCommand	engine/ui/menu/cheatmenu.zs:26	src/common/scripting/interface/vmnatives.cpp:1342	Typing in menus	15	engine:6	in use
+ConsoleTextEnterMenu	DoCommand	engine/ui/menu/consoletextentermenu.zs:22	src/common/scripting/interface/vmnatives.cpp:1342	Typing in menus	15	engine:6	in use
+DataValidation	Refuse	engine/datavalidator.zs:22	src/gamedata/datavalidation.cpp:102	Mod data check	16	ballistics:9	in use
+DataValidation	Running	engine/datavalidator.zs:24	src/gamedata/datavalidation.cpp:112	Mod data check	16	-	spare part of a feature in use
+Globals	Get	engine/base.zs:968	src/m_misc.cpp:445	Selaco's script helpers	15	engine:10 radiance:6 ballistics:51	in use
+Globals	GetInt	engine/base.zs:969	src/m_misc.cpp:455	Selaco's script helpers	15	engine:24 avatar:3 radiance:11 ballistics:6	in use
+Globals	GetKeys	engine/base.zs:970	src/m_misc.cpp:465	Selaco's script helpers	15	-	line O
+Globals	Save	engine/base.zs:973	src/m_misc.cpp:506	Selaco's script helpers	15	avatar:4	in use
+Globals	Set	engine/base.zs:971	src/m_misc.cpp:479	Selaco's script helpers	15	engine:1 radiance:2 ballistics:5 avatar~3	in use
+Globals	SetInt	engine/base.zs:972	src/m_misc.cpp:492	Selaco's script helpers	15	engine:7 radiance:9	in use
+JoystickConfig	AddVibration	engine/ui/menu/menu.zs:120	src/common/menu/joystickmenu.cpp:263	Controller settings	01	engine:1	in use
+JoystickConfig	GetAxis	engine/ui/menu/menu.zs:117	src/common/menu/joystickmenu.cpp:242	Controller settings	01	-	spare part of a feature in use
+JoystickConfig	GetAxisAcceleration	engine/ui/menu/menu.zs:115	src/common/menu/joystickmenu.cpp:226	Controller settings	01	-	spare part of a feature in use
+JoystickConfig	GetJoystick	engine/ui/menu/menu.zs:124	src/common/menu/joystickmenu.cpp:285	Controller settings	01	engine:2	in use
+JoystickConfig	GetRawAxis	engine/ui/menu/menu.zs:118	src/common/menu/joystickmenu.cpp:249	Controller settings	01	-	spare part of a feature in use
+JoystickConfig	NumJoysticks	engine/ui/menu/menu.zs:123	src/common/menu/joystickmenu.cpp:279	Controller settings	01	engine:2	in use
+JoystickConfig	RestoreDefaults	engine/ui/menu/menu.zs:119	src/common/menu/joystickmenu.cpp:256	Controller settings	01	-	spare part of a feature in use
+JoystickConfig	SetAxisAcceleration	engine/ui/menu/menu.zs:116	src/common/menu/joystickmenu.cpp:233	Controller settings	01	-	spare part of a feature in use
+JoystickConfig	SetVibration	engine/ui/menu/menu.zs:121	src/common/menu/joystickmenu.cpp:271	Controller settings	01	engine:1	in use
+LevelLocals	AddBillboard	doombase.zs:1149	src/scripting/vmthunks.cpp:3180	Floating panels	11	-	waiting for a mod
+LevelLocals	AddBillboardGroup	doombase.zs:1300	src/scripting/vmthunks.cpp:3693	Floating panels	11	-	waiting for a mod
+LevelLocals	AddBillboardPersistent	doombase.zs:1151	src/scripting/vmthunks.cpp:3210	Floating panels	11	-	waiting for a mod
+LevelLocals	AddShape	doombase.zs:2040	src/scripting/vmthunks.cpp:5719	Marks and shapes	11	-	line AB
+LevelLocals	AimBillboard	doombase.zs:1621	src/scripting/vmthunks.cpp:9750	Floating panels	11	-	waiting for a mod
+LevelLocals	AnimateBillboardGroup	doombase.zs:1303	src/scripting/vmthunks.cpp:3754	Floating panels	11	-	waiting for a mod
+LevelLocals	AttachBillboard	doombase.zs:1153	src/scripting/vmthunks.cpp:3243	Floating panels	11	-	waiting for a mod
+LevelLocals	BeamOutlineAlive	doombase.zs:2613	src/scripting/vmthunks.cpp:7527	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlineBudget	doombase.zs:2594	src/scripting/vmthunks.cpp:7472	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlineDegraded	doombase.zs:2618	src/scripting/vmthunks.cpp:7563	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlineDrop	doombase.zs:2609	src/scripting/vmthunks.cpp:7501	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlineLight	doombase.zs:2575	src/scripting/vmthunks.cpp:7435	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlineMat	doombase.zs:2589	src/scripting/vmthunks.cpp:7454	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlineOpen	doombase.zs:2523	src/scripting/vmthunks.cpp:7314	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlinePhase	doombase.zs:2614	src/scripting/vmthunks.cpp:7539	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlinePoint	doombase.zs:2529	src/scripting/vmthunks.cpp:7331	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlinePosts	doombase.zs:2558	src/scripting/vmthunks.cpp:7383	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlineRaise	doombase.zs:2605	src/scripting/vmthunks.cpp:7489	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlineRelease	doombase.zs:2611	src/scripting/vmthunks.cpp:7514	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlineSlots	doombase.zs:2619	src/scripting/vmthunks.cpp:7575	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlineStanding	doombase.zs:2617	src/scripting/vmthunks.cpp:7551	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlineStrandHeights	doombase.zs:2534	src/scripting/vmthunks.cpp:7351	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlineStyle	doombase.zs:2563	src/scripting/vmthunks.cpp:7399	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlineStyleScroll	doombase.zs:2567	src/scripting/vmthunks.cpp:7414	Drawn floor outlines	11	-	line E
+LevelLocals	BeamOutlineTiming	doombase.zs:2552	src/scripting/vmthunks.cpp:7366	Drawn floor outlines	11	-	line E
+LevelLocals	BeamWakeDraws	doombase.zs:2431	src/scripting/vmthunks.cpp:6829	Beams	11	-	spare part of a feature in use
+LevelLocals	BillboardFontCount	doombase.zs:1197	src/scripting/vmthunks.cpp:3364	Floating panels	11	-	waiting for a mod
+LevelLocals	BillboardFontName	doombase.zs:1200	src/scripting/vmthunks.cpp:3378	Floating panels	11	-	waiting for a mod
+LevelLocals	CarveSmoke	doombase.zs:1780	src/scripting/vmthunks.cpp:4544	Smoke	10	ballistics:2	in use
+LevelLocals	ClaimBeam	doombase.zs:2387	src/scripting/vmthunks.cpp:6737	Beams	11	engine:3	in use
+LevelLocals	ClearBeamStyle	doombase.zs:2451	src/scripting/vmthunks.cpp:7270	Beams	11	-	spare part of a feature in use
+LevelLocals	ClearBeams	doombase.zs:2369	src/scripting/vmthunks.cpp:6705	Beams	11	engine:3	in use
+LevelLocals	ClearBloomLook	doombase.zs:2172	src/scripting/vmthunks.cpp:7993	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	ClearBloomOverride	doombase.zs:2158	src/scripting/vmthunks.cpp:7920	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	ClearDarkness	doombase.zs:1957	src/scripting/vmthunks.cpp:8111	Glow, fog, darkness, sweeps, bloom	08	-	spare part of a feature in use
+LevelLocals	ClearDrawnLine	doombase.zs:2820	src/scripting/vmthunks.cpp:7725	Drawn lines	11	ballistics:3	in use
+LevelLocals	ClearDrawnLines	doombase.zs:2821	src/scripting/vmthunks.cpp:7738	Drawn lines	11	-	spare part of a feature in use
+LevelLocals	ClearFogDisturb	doombase.zs:1987	src/scripting/vmthunks.cpp:6016	Glow, fog, darkness, sweeps, bloom	08	radiance:2	in use
+LevelLocals	ClearFogGradientOverride	doombase.zs:2004	src/scripting/vmthunks.cpp:6185	Glow, fog, darkness, sweeps, bloom	08	-	spare part of a feature in use
+LevelLocals	ClearFogIgniteColor	doombase.zs:2008	src/scripting/vmthunks.cpp:6224	Glow, fog, darkness, sweeps, bloom	08	-	spare part of a feature in use
+LevelLocals	ClearFogSlab	doombase.zs:2135	src/scripting/vmthunks.cpp:7765	Glow, fog, darkness, sweeps, bloom	08	radiance:2	in use
+LevelLocals	ClearFogSlabOverride	doombase.zs:2141	src/scripting/vmthunks.cpp:7825	Glow, fog, darkness, sweeps, bloom	08	-	spare part of a feature in use
+LevelLocals	ClearGlowWave	doombase.zs:1914	src/scripting/vmthunks.cpp:5075	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	ClearGpuParticles	doombase.zs:2282	src/scripting/vmthunks.cpp:6511	Particles	10	-	spare part of a feature in use
+LevelLocals	ClearHeatSource	doombase.zs:1722	src/scripting/vmthunks.cpp:4165	Heat, blast, blindness, ringing	10	-	spare part of a feature in use
+LevelLocals	ClearShapes	doombase.zs:2075	src/scripting/vmthunks.cpp:5884	Marks and shapes	11	-	line AB
+LevelLocals	ClearSmoke	doombase.zs:1794	src/scripting/vmthunks.cpp:4608	Smoke	10	-	spare part of a feature in use
+LevelLocals	ClearSurfaceStamps	doombase.zs:2228	src/scripting/vmthunks.cpp:6454	Marks and shapes	11	-	line AB
+LevelLocals	ClearSweep	doombase.zs:1892	src/scripting/vmthunks.cpp:8157	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	ClearVolumetricBeam	doombase.zs:1684	src/scripting/vmthunks.cpp:3971	Light beams in the air	11	engine:2 radiance:2 ballistics:2	in use
+LevelLocals	ClockFor	doombase.zs:2257	src/scripting/vmthunks.cpp:2886	World clock	16	engine:4	in use
+LevelLocals	CollectMissiles	doombase.zs:2640	src/scripting/vmthunks.cpp:6881	Missiles in the air	16	-	waiting for a mod
+LevelLocals	CollectStrikes	doombase.zs:2744	src/scripting/vmthunks.cpp:7189	A blow is coming	09	-	line E
+LevelLocals	CountMissiles	doombase.zs:2642	src/scripting/vmthunks.cpp:6897	Missiles in the air	16	-	waiting for a mod
+LevelLocals	CountStrikes	doombase.zs:2733	src/scripting/vmthunks.cpp:7130	A blow is coming	09	-	line E
+LevelLocals	DeclareHandStrike	doombase.zs:2721	src/scripting/vmthunks.cpp:7070	A blow is coming	09	-	line E
+LevelLocals	DeclareStrike	doombase.zs:2684	src/scripting/vmthunks.cpp:6944	A blow is coming	09	-	line E
+LevelLocals	DrawnLineCapacity	doombase.zs:2824	src/scripting/vmthunks.cpp:7752	Drawn lines	11	-	spare part of a feature in use
+LevelLocals	EmissiveVolumeDefinition	doombase.zs:2339	src/scripting/vmthunks.cpp:4427	Fire volumes	10	ballistics:2	in use
+LevelLocals	EmissiveVolumeEnabled	doombase.zs:2340	src/scripting/vmthunks.cpp:4439	Fire volumes	10	ballistics:2	in use
+LevelLocals	EmitSmoke	doombase.zs:1776	src/scripting/vmthunks.cpp:4322	Smoke	10	ballistics:6	in use
+LevelLocals	ExposureImpulse	doombase.zs:1807	src/scripting/vmthunks.cpp:4683	Heat, blast, blindness, ringing	10	ballistics:2	in use
+LevelLocals	FieldAt	doombase.zs:1539	src/scripting/vmthunks.cpp:9244	Reading any script value by name	15	-	waiting for a mod
+LevelLocals	FieldCount	doombase.zs:1538	src/scripting/vmthunks.cpp:9229	Reading any script value by name	15	-	waiting for a mod
+LevelLocals	FloorRegionOutlineCount	doombase.zs:875	src/scripting/vmthunks.cpp:10976	Is there room here	06	engine:1	in use
+LevelLocals	FloorRegionOutlinePoint	doombase.zs:876	src/scripting/vmthunks.cpp:10993	Is there room here	06	engine:1	in use
+LevelLocals	FloorRegionRelease	doombase.zs:877	src/scripting/vmthunks.cpp:11003	Is there room here	06	engine:1	in use
+LevelLocals	FogDisturb	doombase.zs:1986	src/scripting/vmthunks.cpp:5996	Glow, fog, darkness, sweeps, bloom	08	radiance:4	in use
+LevelLocals	ForceVRLaser	doombase.zs:1366	src/scripting/vmthunks.cpp:8554	Sticks, laser, view	01	engine:3	in use
+LevelLocals	ForgetStrike	doombase.zs:2726	src/scripting/vmthunks.cpp:7093	A blow is coming	09	-	line E
+LevelLocals	ForgetStrikesFrom	doombase.zs:2730	src/scripting/vmthunks.cpp:7109	A blow is coming	09	-	line E
+LevelLocals	FreeBeamSlots	doombase.zs:2460	src/scripting/vmthunks.cpp:7591	Drawn floor outlines	11	-	line E
+LevelLocals	GetActorModelClass	doombase.zs:1619	src/scripting/vmthunks.cpp:9743	Where and how big is a model	14	-	waiting for a mod
+LevelLocals	GetFieldBool	doombase.zs:1523	src/scripting/vmthunks.cpp:9125	Reading any script value by name	15	-	waiting for a mod
+LevelLocals	GetFieldFloat	doombase.zs:1526	src/scripting/vmthunks.cpp:9086	Reading any script value by name	15	-	waiting for a mod
+LevelLocals	GetFieldInt	doombase.zs:1513	src/scripting/vmthunks.cpp:9014	Reading any script value by name	15	-	waiting for a mod
+LevelLocals	GetFieldIntArray	doombase.zs:1519	src/scripting/vmthunks.cpp:9050	Reading any script value by name	15	-	waiting for a mod
+LevelLocals	GetFieldName	doombase.zs:1528	src/scripting/vmthunks.cpp:9162	Reading any script value by name	15	-	waiting for a mod
+LevelLocals	GetFieldObject	doombase.zs:1529	src/scripting/vmthunks.cpp:9182	Reading any script value by name	15	-	waiting for a mod
+LevelLocals	GetFieldString	doombase.zs:1527	src/scripting/vmthunks.cpp:9144	Reading any script value by name	15	-	waiting for a mod
+LevelLocals	GetGuardPlate	doombase.zs:1571	src/scripting/vmthunks.cpp:9509	Shields	04	-	line T
+LevelLocals	GetModelBoundsHint	doombase.zs:1609	src/scripting/vmthunks.cpp:9703	Where and how big is a model	14	-	waiting for a mod
+LevelLocals	GetModelOffsetHint	doombase.zs:1559	src/scripting/vmthunks.cpp:9409	Where and how big is a model	14	-	waiting for a mod
+LevelLocals	GetModelOrientationHint	doombase.zs:1550	src/scripting/vmthunks.cpp:9342	Where and how big is a model	14	-	waiting for a mod
+LevelLocals	GetModelWorldOffset	doombase.zs:1595	src/scripting/vmthunks.cpp:9628	Where and how big is a model	14	-	waiting for a mod
+LevelLocals	GetRawStickMove	doombase.zs:1349	src/scripting/vmthunks.cpp:8503	Sticks, laser, view	01	engine:1 avatar:1	in use
+LevelLocals	GetRawStickTurn	doombase.zs:1356	src/scripting/vmthunks.cpp:8526	Sticks, laser, view	01	engine:1 avatar:1	in use
+LevelLocals	GetStrike	doombase.zs:2736	src/scripting/vmthunks.cpp:7147	A blow is coming	09	-	line E
+LevelLocals	GetTimeScale	doombase.zs:2244	src/scripting/vmthunks.cpp:2850	World clock	16	engine:1	in use
+LevelLocals	HandPeakAgeMs	doombase.zs:1469	src/scripting/vmthunks.cpp:8759	Hands in the game	05	-	spare part of a feature in use
+LevelLocals	HandPos	doombase.zs:1463	src/scripting/vmthunks.cpp:8729	Hands in the game	05	-	spare part of a feature in use
+LevelLocals	HandVelAtPoint	doombase.zs:1465	src/scripting/vmthunks.cpp:8738	Hands in the game	05	-	spare part of a feature in use
+LevelLocals	HasField	doombase.zs:1512	src/scripting/vmthunks.cpp:9002	Reading any script value by name	15	-	waiting for a mod
+LevelLocals	HearingImpulse	doombase.zs:1813	src/scripting/vmthunks.cpp:4717	Heat, blast, blindness, ringing	10	ballistics:2	in use
+LevelLocals	HeatSourceCapacity	doombase.zs:1724	src/scripting/vmthunks.cpp:4180	Heat, blast, blindness, ringing	10	-	spare part of a feature in use
+LevelLocals	HeatmapAdd	doombase.zs:2126	src/scripting/vmthunks.cpp:5534	Tornado, heatmap, colour	11	-	line AC
+LevelLocals	HeatmapAt	doombase.zs:2129	src/scripting/vmthunks.cpp:5639	Tornado, heatmap, colour	11	-	line AC
+LevelLocals	HeatmapClear	doombase.zs:2127	src/scripting/vmthunks.cpp:5551	Tornado, heatmap, colour	11	-	line AC
+LevelLocals	IsBeamClaimed	doombase.zs:2389	src/scripting/vmthunks.cpp:6764	Beams	11	engine:5	in use
+LevelLocals	IsVRInputSuppressed	doombase.zs:1490	src/scripting/vmthunks.cpp:9297	Sticks, laser, view	01	-	spare part of a feature in use
+LevelLocals	IsWorldSlowed	doombase.zs:2245	src/scripting/vmthunks.cpp:2857	World clock	16	engine:1	in use
+LevelLocals	JSONProfileBegin	doombase.zs:1484	src/scripting/vmthunks.cpp:8920	Saved number files	15	-	waiting for a mod
+LevelLocals	JSONProfileGetDouble	doombase.zs:1486	src/scripting/vmthunks.cpp:8936	Saved number files	15	-	waiting for a mod
+LevelLocals	JSONProfileLoad	doombase.zs:1488	src/scripting/vmthunks.cpp:8951	Saved number files	15	-	waiting for a mod
+LevelLocals	JSONProfileSave	doombase.zs:1487	src/scripting/vmthunks.cpp:8944	Saved number files	15	-	waiting for a mod
+LevelLocals	JSONProfileSetDouble	doombase.zs:1485	src/scripting/vmthunks.cpp:8927	Saved number files	15	-	waiting for a mod
+LevelLocals	LinkShape	doombase.zs:2072	src/scripting/vmthunks.cpp:5850	Marks and shapes	11	-	line AB
+LevelLocals	MakeQuickSave	doombase.zs:801	src/g_game.cpp:4131	Selaco's menu commands	15	-	line O
+LevelLocals	MeasureBillboardText	doombase.zs:1209	src/scripting/vmthunks.cpp:3469	Floating panels	11	-	waiting for a mod
+LevelLocals	MeasureBillboardTextBlock	doombase.zs:1215	src/scripting/vmthunks.cpp:3512	Floating panels	11	-	waiting for a mod
+LevelLocals	MoveBillboard	doombase.zs:1259	src/scripting/vmthunks.cpp:3536	Floating panels	11	-	waiting for a mod
+LevelLocals	MoveShape	doombase.zs:2048	src/scripting/vmthunks.cpp:5791	Marks and shapes	11	-	line AB
+LevelLocals	OrientBillboard	doombase.zs:1260	src/scripting/vmthunks.cpp:3556	Floating panels	11	-	waiting for a mod
+LevelLocals	PaintSurfaceDamage	doombase.zs:1828	?	Wall damage	10	ballistics:1	in use
+LevelLocals	ParticleDefinition	doombase.zs:2313	src/scripting/vmthunks.cpp:6529	Particles	10	ballistics:10	in use
+LevelLocals	PooledParticleDensity	doombase.zs:2866	src/playsim/p_pooledparticles.cpp:2234	Particles	10	-	spare part of a feature in use
+LevelLocals	PushEffectImpulse	doombase.zs:1800	src/scripting/vmthunks.cpp:4638	Heat, blast, blindness, ringing	10	ballistics:3	in use
+LevelLocals	QueryFloorRegion	doombase.zs:862	src/scripting/vmthunks.cpp:10960	Is there room here	06	engine:1	in use
+LevelLocals	QuitGame	doombase.zs:804	src/g_level.cpp:1670	Selaco's menu commands	15	-	line O
+LevelLocals	RealSeconds	doombase.zs:2247	src/scripting/vmthunks.cpp:2874	World clock	16	-	spare part of a feature in use
+LevelLocals	ReleaseBeam	doombase.zs:2388	src/scripting/vmthunks.cpp:6751	Beams	11	engine:3	in use
+LevelLocals	RemoveBillboard	doombase.zs:1279	src/scripting/vmthunks.cpp:3660	Floating panels	11	-	waiting for a mod
+LevelLocals	RemoveBillboardGroup	doombase.zs:1308	src/scripting/vmthunks.cpp:3807	Floating panels	11	-	waiting for a mod
+LevelLocals	RemoveShape	doombase.zs:2074	src/scripting/vmthunks.cpp:5867	Marks and shapes	11	-	line AB
+LevelLocals	ResizeBillboard	doombase.zs:1271	src/scripting/vmthunks.cpp:3598	Floating panels	11	-	waiting for a mod
+LevelLocals	ReturnToTitle	doombase.zs:803	src/g_level.cpp:1655	Selaco's menu commands	15	-	line O
+LevelLocals	RollBillboard	doombase.zs:1270	src/scripting/vmthunks.cpp:3581	Floating panels	11	-	waiting for a mod
+LevelLocals	RollBillboardFonts	doombase.zs:1193	src/scripting/vmthunks.cpp:3348	Floating panels	11	-	waiting for a mod
+LevelLocals	SetBeam	doombase.zs:2343	src/scripting/vmthunks.cpp:6633	Beams	11	engine:3	in use
+LevelLocals	SetBeamAnchor	doombase.zs:2348	src/scripting/vmthunks.cpp:6594	Beams	11	engine:2	in use
+LevelLocals	SetBeamCount	doombase.zs:2365	src/scripting/vmthunks.cpp:6668	Beams	11	-	spare part of a feature in use
+LevelLocals	SetBeamLight	doombase.zs:2450	src/scripting/vmthunks.cpp:6815	Beams	11	-	spare part of a feature in use
+LevelLocals	SetBeamLook	doombase.zs:2368	src/scripting/vmthunks.cpp:6691	Beams	11	-	spare part of a feature in use
+LevelLocals	SetBeamOnModel	doombase.zs:2364	src/scripting/vmthunks.cpp:6622	Beams	11	-	spare part of a feature in use
+LevelLocals	SetBeamStyle	doombase.zs:2393	src/scripting/vmthunks.cpp:6776	Beams	11	engine:1	in use
+LevelLocals	SetBeamStyleScroll	doombase.zs:2403	src/scripting/vmthunks.cpp:6794	Beams	11	engine:1	in use
+LevelLocals	SetBeamWakeFrom	doombase.zs:2427	src/scripting/vmthunks.cpp:6843	Beams	11	-	spare part of a feature in use
+LevelLocals	SetBillboardAlpha	doombase.zs:1274	src/scripting/vmthunks.cpp:3617	Floating panels	11	-	waiting for a mod
+LevelLocals	SetBillboardFont	doombase.zs:1191	src/scripting/vmthunks.cpp:3331	Floating panels	11	-	waiting for a mod
+LevelLocals	SetBillboardGlow	doombase.zs:1163	src/scripting/vmthunks.cpp:3308	Floating panels	11	-	waiting for a mod
+LevelLocals	SetBillboardGradient	doombase.zs:1167	src/scripting/vmthunks.cpp:3417	Floating panels	11	-	waiting for a mod
+LevelLocals	SetBillboardGroup	doombase.zs:1301	src/scripting/vmthunks.cpp:3711	Floating panels	11	-	waiting for a mod
+LevelLocals	SetBillboardGroupOrigin	doombase.zs:1304	src/scripting/vmthunks.cpp:3774	Floating panels	11	-	waiting for a mod
+LevelLocals	SetBillboardGroupScale	doombase.zs:1302	src/scripting/vmthunks.cpp:3729	Floating panels	11	-	waiting for a mod
+LevelLocals	SetBillboardProgress	doombase.zs:1180	src/scripting/vmthunks.cpp:3401	Floating panels	11	-	waiting for a mod
+LevelLocals	SetBillboardStereoRight	doombase.zs:1278	src/scripting/vmthunks.cpp:3638	Floating panels	11	-	waiting for a mod
+LevelLocals	SetBillboardText	doombase.zs:1158	src/scripting/vmthunks.cpp:3288	Floating panels	11	-	waiting for a mod
+LevelLocals	SetBloomLook	doombase.zs:2170	src/scripting/vmthunks.cpp:7976	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetBloomOverride	doombase.zs:2157	src/scripting/vmthunks.cpp:7906	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetDarkness	doombase.zs:1920	src/scripting/vmthunks.cpp:5108	Glow, fog, darkness, sweeps, bloom	08	radiance:2	in use
+LevelLocals	SetDarknessActors	doombase.zs:1953	src/scripting/vmthunks.cpp:5162	Glow, fog, darkness, sweeps, bloom	08	radiance:2	in use
+LevelLocals	SetDarknessHeightFollow	doombase.zs:1948	src/scripting/vmthunks.cpp:8130	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetDarknessSpace	doombase.zs:1941	src/scripting/vmthunks.cpp:5141	Glow, fog, darkness, sweeps, bloom	08	radiance:2	in use
+LevelLocals	SetDesatGlobal	doombase.zs:2116	src/scripting/vmthunks.cpp:5595	Tornado, heatmap, colour	11	radiance:3	in use
+LevelLocals	SetDesatKeep	doombase.zs:2112	src/scripting/vmthunks.cpp:5571	Tornado, heatmap, colour	11	-	spare part of a feature in use
+LevelLocals	SetDrawnLine	doombase.zs:2786	src/scripting/vmthunks.cpp:7622	Drawn lines	11	ballistics:2	in use
+LevelLocals	SetDrawnLineAnchor	doombase.zs:2811	src/scripting/vmthunks.cpp:7688	Drawn lines	11	-	spare part of a feature in use
+LevelLocals	SetDrawnLineGradient	doombase.zs:2798	src/scripting/vmthunks.cpp:7658	Drawn lines	11	ballistics:2	in use
+LevelLocals	SetDrawnLineLight	doombase.zs:2818	src/scripting/vmthunks.cpp:7708	Drawn lines	11	-	spare part of a feature in use
+LevelLocals	SetDrawnLineLook	doombase.zs:2789	src/scripting/vmthunks.cpp:7640	Drawn lines	11	ballistics:2	in use
+LevelLocals	SetDrawnLineTurbulence	doombase.zs:2806	src/scripting/vmthunks.cpp:7673	Drawn lines	11	ballistics:2	in use
+LevelLocals	SetFogBottom	doombase.zs:2132	src/scripting/vmthunks.cpp:5309	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetFogBow	doombase.zs:1991	src/scripting/vmthunks.cpp:6128	Glow, fog, darkness, sweeps, bloom	08	radiance:2	in use
+LevelLocals	SetFogDynLights	doombase.zs:1938	src/scripting/vmthunks.cpp:8094	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetFogFollow	doombase.zs:1995	src/scripting/vmthunks.cpp:6110	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetFogGradient	doombase.zs:1996	src/scripting/vmthunks.cpp:6144	Glow, fog, darkness, sweeps, bloom	08	radiance:2	in use
+LevelLocals	SetFogGradientOverride	doombase.zs:2003	src/scripting/vmthunks.cpp:6177	Glow, fog, darkness, sweeps, bloom	08	-	spare part of a feature in use
+LevelLocals	SetFogIgniteColor	doombase.zs:2007	src/scripting/vmthunks.cpp:6209	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetFogNoise	doombase.zs:1988	src/scripting/vmthunks.cpp:6033	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetFogPickup	doombase.zs:1970	src/scripting/vmthunks.cpp:6271	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetFogSlab	doombase.zs:1963	src/scripting/vmthunks.cpp:5206	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetFogSlabOverride	doombase.zs:2140	src/scripting/vmthunks.cpp:7814	Glow, fog, darkness, sweeps, bloom	08	-	spare part of a feature in use
+LevelLocals	SetFogSurface	doombase.zs:2134	src/scripting/vmthunks.cpp:5289	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetFogTendrils	doombase.zs:1989	src/scripting/vmthunks.cpp:6058	Glow, fog, darkness, sweeps, bloom	08	radiance:2	in use
+LevelLocals	SetFogWake	doombase.zs:1964	src/scripting/vmthunks.cpp:5227	Glow, fog, darkness, sweeps, bloom	08	-	spare part of a feature in use
+LevelLocals	SetFogWakeMotion	doombase.zs:1990	src/scripting/vmthunks.cpp:6077	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetFogWakePos	doombase.zs:1969	src/scripting/vmthunks.cpp:5268	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetFogWakeShape	doombase.zs:1968	src/scripting/vmthunks.cpp:5255	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetFogZones	doombase.zs:1956	src/scripting/vmthunks.cpp:5179	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetGlowCells	doombase.zs:2100	src/scripting/vmthunks.cpp:5402	Glow, fog, darkness, sweeps, bloom	08	radiance:2	in use
+LevelLocals	SetGlowFlow	doombase.zs:2099	src/scripting/vmthunks.cpp:5384	Glow, fog, darkness, sweeps, bloom	08	radiance:2	in use
+LevelLocals	SetGlowReact	doombase.zs:2103	src/scripting/vmthunks.cpp:5432	Glow, fog, darkness, sweeps, bloom	08	radiance:2	in use
+LevelLocals	SetGlowTexture	doombase.zs:2098	src/scripting/vmthunks.cpp:5366	Glow, fog, darkness, sweeps, bloom	08	radiance:2	in use
+LevelLocals	SetGlowWave	doombase.zs:1910	src/scripting/vmthunks.cpp:4999	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetGlowWaveDepth	doombase.zs:1912	src/scripting/vmthunks.cpp:5035	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetGlowWaveOrigin	doombase.zs:1911	src/scripting/vmthunks.cpp:5015	Glow, fog, darkness, sweeps, bloom	08	radiance:2	in use
+LevelLocals	SetGlowWavePhase	doombase.zs:1913	src/scripting/vmthunks.cpp:5056	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetHeatSource	doombase.zs:1713	src/scripting/vmthunks.cpp:4104	Heat, blast, blindness, ringing	10	ballistics:5	in use
+LevelLocals	SetHeatSourceAnchor	doombase.zs:1720	src/scripting/vmthunks.cpp:4149	Heat, blast, blindness, ringing	10	ballistics:1	in use
+LevelLocals	SetHeatmap	doombase.zs:2128	src/scripting/vmthunks.cpp:5614	Tornado, heatmap, colour	11	-	line AC
+LevelLocals	SetNewSkill	doombase.zs:805	src/gamedata/g_skill.cpp:38	Selaco's menu commands	15	-	line O
+LevelLocals	SetShapeLook	doombase.zs:2092	src/scripting/vmthunks.cpp:5939	Marks and shapes	11	-	line AB
+LevelLocals	SetShapeMotion	doombase.zs:2041	src/scripting/vmthunks.cpp:5743	Marks and shapes	11	-	line AB
+LevelLocals	SetShapeOrient	doombase.zs:2055	src/scripting/vmthunks.cpp:5819	Marks and shapes	11	-	line AB
+LevelLocals	SetShapeRepeat	doombase.zs:2047	src/scripting/vmthunks.cpp:5776	Marks and shapes	11	-	line AB
+LevelLocals	SetSmokeLook	doombase.zs:1788	src/scripting/vmthunks.cpp:4573	Smoke	10	ballistics:1	in use
+LevelLocals	SetSmokeWind	doombase.zs:1791	src/scripting/vmthunks.cpp:4594	Smoke	10	-	spare part of a feature in use
+LevelLocals	SetSweepBand	doombase.zs:1887	src/scripting/vmthunks.cpp:4866	Glow, fog, darkness, sweeps, bloom	08	radiance:5	in use
+LevelLocals	SetSweepBandAt	doombase.zs:1890	src/scripting/vmthunks.cpp:4943	Glow, fog, darkness, sweeps, bloom	08	radiance:5	in use
+LevelLocals	SetSweepBandDraw	doombase.zs:1888	src/scripting/vmthunks.cpp:4906	Glow, fog, darkness, sweeps, bloom	08	radiance:5	in use
+LevelLocals	SetSweepBandFill	doombase.zs:2182	src/scripting/vmthunks.cpp:6365	Glow, fog, darkness, sweeps, bloom	08	radiance:5	in use
+LevelLocals	SetSweepBandPassed	doombase.zs:2193	src/scripting/vmthunks.cpp:6385	Glow, fog, darkness, sweeps, bloom	08	radiance:5	in use
+LevelLocals	SetSweepCount	doombase.zs:1889	src/scripting/vmthunks.cpp:4923	Glow, fog, darkness, sweeps, bloom	08	-	spare part of a feature in use
+LevelLocals	SetSweepFill	doombase.zs:2180	src/scripting/vmthunks.cpp:6317	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetSweepFillAir	doombase.zs:2197	src/scripting/vmthunks.cpp:6309	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetSweepFillMotion	doombase.zs:2181	src/scripting/vmthunks.cpp:6341	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetSweepOrigin	doombase.zs:1886	src/scripting/vmthunks.cpp:4845	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetSweepPassedLook	doombase.zs:2194	src/scripting/vmthunks.cpp:6407	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+LevelLocals	SetSweepRoom	doombase.zs:2091	src/scripting/vmthunks.cpp:5919	Glow, fog, darkness, sweeps, bloom	08	-	spare part of a feature in use
+LevelLocals	SetSweepTrail	doombase.zs:1891	src/scripting/vmthunks.cpp:4958	Glow, fog, darkness, sweeps, bloom	08	radiance:2	in use
+LevelLocals	SetTimeScale	doombase.zs:2243	src/scripting/vmthunks.cpp:2841	World clock	16	engine:4	in use
+LevelLocals	SetTornado	doombase.zs:1973	src/scripting/vmthunks.cpp:5334	Tornado, heatmap, colour	11	-	line AA
+LevelLocals	SetTornadoLook	doombase.zs:1975	src/scripting/vmthunks.cpp:6237	Tornado, heatmap, colour	11	-	line AA
+LevelLocals	SetTornadoMotion	doombase.zs:1974	src/scripting/vmthunks.cpp:6255	Tornado, heatmap, colour	11	-	line AA
+LevelLocals	SetTrackedPoseSmoothing	doombase.zs:1931	src/scripting/vmthunks.cpp:8066	Sticks, laser, view	01	radiance:1	in use
+LevelLocals	SetVRHudDepth	doombase.zs:1390	src/scripting/vmthunks.cpp:8608	Sticks, laser, view	01	-	spare part of a feature in use
+LevelLocals	SetVRLaserRange	doombase.zs:1382	src/scripting/vmthunks.cpp:8586	Sticks, laser, view	01	-	spare part of a feature in use
+LevelLocals	SetVolumetricBeam	doombase.zs:1680	?	Light beams in the air	11	engine:1 radiance:1 ballistics:1	in use
+LevelLocals	SetVolumetricBeamAnchor	doombase.zs:1697	src/scripting/vmthunks.cpp:4026	Light beams in the air	11	radiance:1	in use
+LevelLocals	SpawnEffectLight	doombase.zs:1853	?	Effect lights	10	engine:3 ballistics:5	in use
+LevelLocals	SpawnEmissiveVolume	doombase.zs:2341	?	Fire volumes	10	ballistics:2	in use
+LevelLocals	SpawnGpuParticles	doombase.zs:2281	?	Particles	10	ballistics:4	in use
+LevelLocals	SpawnParticles	doombase.zs:2314	?	Particles	10	ballistics:9	in use
+LevelLocals	SpawnShockwave	doombase.zs:1744	src/scripting/vmthunks.cpp:4214	Heat, blast, blindness, ringing	10	ballistics:2	in use
+LevelLocals	SpawnSurfaceStamp	doombase.zs:2227	src/scripting/vmthunks.cpp:6435	Marks and shapes	11	ballistics:3	in use
+LevelLocals	StartNewGame	doombase.zs:802	src/g_level.cpp:1616	Selaco's menu commands	15	-	line O
+LevelLocals	StrikeTicsLeft	doombase.zs:2751	src/scripting/vmthunks.cpp:7211	A blow is coming	09	engine:1	in use
+LevelLocals	SuppressVRInput	doombase.zs:1322	src/scripting/vmthunks.cpp:8475	Sticks, laser, view	01	engine:2 avatar:3	in use
+LevelLocals	SweepBillboard	doombase.zs:1644	src/scripting/vmthunks.cpp:8432	Floating panels	11	-	waiting for a mod
+LevelLocals	SweepDrawnShapes	doombase.zs:2771	src/scripting/vmthunks.cpp:7247	Hits on what you see	16	-	waiting for a mod
+LevelLocals	TouchBillboard	doombase.zs:1627	src/scripting/vmthunks.cpp:8447	Floating panels	11	-	waiting for a mod
+LevelLocals	UpdateBillboard	doombase.zs:1154	src/scripting/vmthunks.cpp:3267	Floating panels	11	-	waiting for a mod
+LevelLocals	VRHaptic	doombase.zs:1395	src/scripting/vmthunks.cpp:8766	Buzz	01	-	spare part of a feature in use
+LevelLocals	VRHapticEx	doombase.zs:1416	src/scripting/vmthunks.cpp:8664	Buzz	01	avatar:4	in use
+LevelLocals	VRHapticFreq	doombase.zs:1400	src/scripting/vmthunks.cpp:8636	Buzz	01	-	spare part of a feature in use
+LevelLocals	VRHapticHold	doombase.zs:1425	src/scripting/vmthunks.cpp:8679	Buzz	01	-	spare part of a feature in use
+LevelLocals	WorldSeconds	doombase.zs:2246	src/scripting/vmthunks.cpp:2866	World clock	16	-	spare part of a feature in use
+LightGroup	ActivateLightGroup	actors/shared/sharedmisc.zs:418	src/playsim/a_lightgroup.cpp:217	Selaco's lights	10	engine:2	in use
+LightGroup	DeactivateLightGroup	actors/shared/sharedmisc.zs:419	src/playsim/a_lightgroup.cpp:231	Selaco's lights	10	engine:2	in use
+LightGroup	GetIntensity	actors/shared/sharedmisc.zs:417	src/playsim/a_lightgroup.cpp:204	Selaco's lights	10	engine:2	in use
+LightGroup	SetIntensity	actors/shared/sharedmisc.zs:416	src/playsim/a_lightgroup.cpp:190	Selaco's lights	10	engine:4	in use
+LightGroup	UpdateTintColor	actors/shared/sharedmisc.zs:415	src/playsim/a_lightgroup.cpp:177	Selaco's lights	10	engine:1	in use
+Menu	ClearVRPlacement	engine/ui/menu/menu.zs:258	src/common/menu/menu.cpp:691	VR menus	01	-	spare part of a feature in use
+Menu	ClearVRWorldAnchor	engine/ui/menu/menu.zs:257	src/common/menu/menu.cpp:683	VR menus	01	-	spare part of a feature in use
+Menu	CurrentVRPlacement	engine/ui/menu/menu.zs:259	src/common/menu/menu.cpp:699	VR menus	01	-	spare part of a feature in use
+Menu	SetVRPlacement	engine/ui/menu/menu.zs:252	src/common/menu/menu.cpp:651	VR menus	01	engine:1	in use
+Menu	SetVRWorldAnchor	engine/ui/menu/menu.zs:256	src/common/menu/menu.cpp:670	VR menus	01	-	spare part of a feature in use
+Menu	VRControllerBuiltIn	engine/ui/menu/menu.zs:293	src/common/menu/menu.cpp:719	VR menus	01	engine:1	in use
+Menu	VRControllerKey	engine/ui/menu/menu.zs:281	src/common/menu/menu.cpp:709	VR menus	01	engine:2	in use
+NetLobby	BrowseAddress	ui/menu/netlobbymenus.zs:55	src/d_net.cpp:3500	Lobby and voice	05	engine:4	in use
+NetLobby	BrowseAsk	ui/menu/netlobbymenus.zs:52	src/d_net.cpp:3479	Lobby and voice	05	engine:2	in use
+NetLobby	BrowseCompat	ui/menu/netlobbymenus.zs:61	src/d_net.cpp:3506	Lobby and voice	05	engine:4	in use
+NetLobby	BrowseCount	ui/menu/netlobbymenus.zs:53	src/d_net.cpp:3498	Lobby and voice	05	engine:6	in use
+NetLobby	BrowseFlags	ui/menu/netlobbymenus.zs:62	src/d_net.cpp:3507	Lobby and voice	05	engine:4	in use
+NetLobby	BrowseKeepAlive	ui/menu/netlobbymenus.zs:51	src/d_net.cpp:3478	Lobby and voice	05	engine:2	in use
+NetLobby	BrowseMap	ui/menu/netlobbymenus.zs:56	src/d_net.cpp:3501	Lobby and voice	05	engine:2	in use
+NetLobby	BrowseMax	ui/menu/netlobbymenus.zs:58	src/d_net.cpp:3503	Lobby and voice	05	engine:4	in use
+NetLobby	BrowseName	ui/menu/netlobbymenus.zs:54	src/d_net.cpp:3499	Lobby and voice	05	engine:3	in use
+NetLobby	BrowseNameCount	ui/menu/netlobbymenus.zs:64	src/d_net.cpp:3509	Lobby and voice	05	engine:1	in use
+NetLobby	BrowsePhase	ui/menu/netlobbymenus.zs:60	src/d_net.cpp:3505	Lobby and voice	05	engine:2	in use
+NetLobby	BrowsePing	ui/menu/netlobbymenus.zs:59	src/d_net.cpp:3504	Lobby and voice	05	engine:2	in use
+NetLobby	BrowsePlayerName	ui/menu/netlobbymenus.zs:65	src/d_net.cpp:3510	Lobby and voice	05	engine:1	in use
+NetLobby	BrowsePlayers	ui/menu/netlobbymenus.zs:57	src/d_net.cpp:3502	Lobby and voice	05	engine:2	in use
+NetLobby	BrowseRefresh	ui/menu/netlobbymenus.zs:50	src/d_net.cpp:3477	Lobby and voice	05	engine:4	in use
+NetLobby	BrowseSkill	ui/menu/netlobbymenus.zs:63	src/d_net.cpp:3508	Lobby and voice	05	engine:1	in use
+NetLobby	BuildName	ui/menu/netlobbymenus.zs:45	src/d_net.cpp:3474	Lobby and voice	05	-	spare part of a feature in use
+NetLobby	CastVote	ui/menu/netlobbymenus.zs:96	src/d_net.cpp:3551	Lobby and voice	05	engine:1	in use
+NetLobby	FetchAllMB	ui/menu/netlobbymenus.zs:82	src/d_net.cpp:3566	Lobby and voice	05	engine:1	in use
+NetLobby	FetchAllSizeMB	ui/menu/netlobbymenus.zs:83	src/d_net.cpp:3567	Lobby and voice	05	engine:1	in use
+NetLobby	FetchCancel	ui/menu/netlobbymenus.zs:72	src/d_net.cpp:3556	Lobby and voice	05	engine:1	in use
+NetLobby	FetchError	ui/menu/netlobbymenus.zs:85	src/d_net.cpp:3569	Lobby and voice	05	engine:3	in use
+NetLobby	FetchFile	ui/menu/netlobbymenus.zs:75	src/d_net.cpp:3559	Lobby and voice	05	engine:1	in use
+NetLobby	FetchFileCount	ui/menu/netlobbymenus.zs:77	src/d_net.cpp:3561	Lobby and voice	05	engine:1	in use
+NetLobby	FetchFileIndex	ui/menu/netlobbymenus.zs:76	src/d_net.cpp:3560	Lobby and voice	05	engine:1	in use
+NetLobby	FetchFileMB	ui/menu/netlobbymenus.zs:80	src/d_net.cpp:3564	Lobby and voice	05	engine:2	in use
+NetLobby	FetchFileSizeMB	ui/menu/netlobbymenus.zs:81	src/d_net.cpp:3565	Lobby and voice	05	engine:2	in use
+NetLobby	FetchJoin	ui/menu/netlobbymenus.zs:73	src/d_net.cpp:3557	Lobby and voice	05	engine:1	in use
+NetLobby	FetchListed	ui/menu/netlobbymenus.zs:78	src/d_net.cpp:3562	Lobby and voice	05	engine:1	in use
+NetLobby	FetchPhase	ui/menu/netlobbymenus.zs:74	src/d_net.cpp:3558	Lobby and voice	05	engine:3	in use
+NetLobby	FetchReused	ui/menu/netlobbymenus.zs:79	src/d_net.cpp:3563	Lobby and voice	05	engine:1	in use
+NetLobby	FetchSpeedMB	ui/menu/netlobbymenus.zs:84	src/d_net.cpp:3568	Lobby and voice	05	engine:1	in use
+NetLobby	FetchStart	ui/menu/netlobbymenus.zs:71	src/d_net.cpp:3555	Lobby and voice	05	engine:3	in use
+NetLobby	FileCount	ui/menu/netlobbymenus.zs:46	src/d_net.cpp:3475	Lobby and voice	05	engine:3	in use
+NetLobby	HasPassword	ui/menu/netlobbymenus.zs:34	src/d_net.cpp:3451	Lobby and voice	05	-	spare part of a feature in use
+NetLobby	Host	ui/menu/netlobbymenus.zs:35	src/d_net.cpp:3416	Lobby and voice	05	engine:1	in use
+NetLobby	IsHost	ui/menu/netlobbymenus.zs:21	src/d_net.cpp:3423	Lobby and voice	05	engine:2	in use
+NetLobby	Join	ui/menu/netlobbymenus.zs:32	src/d_net.cpp:3437	Lobby and voice	05	engine:3	in use
+NetLobby	Kick	ui/menu/netlobbymenus.zs:29	src/d_net.cpp:3434	Lobby and voice	05	engine:1 ballistics~2	in use
+NetLobby	LanAddress	ui/menu/netlobbymenus.zs:43	src/d_net.cpp:3466	Lobby and voice	05	engine:1	in use
+NetLobby	LastMessage	ui/menu/netlobbymenus.zs:44	src/d_net.cpp:3473	Lobby and voice	05	engine:1	in use
+NetLobby	Leave	ui/menu/netlobbymenus.zs:31	src/d_net.cpp:3436	Lobby and voice	05	engine:1	in use
+NetLobby	ListAddress	ui/menu/netlobbymenus.zs:116	src/d_net.cpp:3522	Lobby and voice	05	engine:1	in use
+NetLobby	ListCount	ui/menu/netlobbymenus.zs:114	src/d_net.cpp:3520	Lobby and voice	05	engine:5	in use
+NetLobby	ListError	ui/menu/netlobbymenus.zs:113	src/d_net.cpp:3519	Lobby and voice	05	engine:1	in use
+NetLobby	ListFetch	ui/menu/netlobbymenus.zs:111	src/d_net.cpp:3517	Lobby and voice	05	engine:3	in use
+NetLobby	ListName	ui/menu/netlobbymenus.zs:115	src/d_net.cpp:3521	Lobby and voice	05	engine:1	in use
+NetLobby	ListRow	ui/menu/netlobbymenus.zs:117	src/d_net.cpp:3523	Lobby and voice	05	engine:2	in use
+NetLobby	ListState	ui/menu/netlobbymenus.zs:112	src/d_net.cpp:3518	Lobby and voice	05	engine:2	in use
+NetLobby	ListUrl	ui/menu/netlobbymenus.zs:118	src/d_net.cpp:3534	Lobby and voice	05	-	spare part of a feature in use
+NetLobby	LocalReady	ui/menu/netlobbymenus.zs:27	src/d_net.cpp:3432	Lobby and voice	05	engine:2	in use
+NetLobby	MapTitle	ui/menu/netlobbymenus.zs:37	src/d_net.cpp:3453	Lobby and voice	05	engine:7	in use
+NetLobby	MaxPlayers	ui/menu/netlobbymenus.zs:22	src/d_net.cpp:3424	Lobby and voice	05	engine:1	in use
+NetLobby	Me	ui/menu/netlobbymenus.zs:23	src/d_net.cpp:3425	Lobby and voice	05	engine:4	in use
+NetLobby	MicLevel	ui/menu/netlobbymenus.zs:106	src/d_voice.cpp:333	Lobby and voice	05	engine:1	in use
+NetLobby	MicOpen	ui/menu/netlobbymenus.zs:107	src/d_voice.cpp:334	Lobby and voice	05	engine:1	in use
+NetLobby	MyVote	ui/menu/netlobbymenus.zs:92	src/d_net.cpp:3547	Lobby and voice	05	engine:1	in use
+NetLobby	PublicAddress	ui/menu/netlobbymenus.zs:42	src/d_net.cpp:3465	Lobby and voice	05	engine:1	in use
+NetLobby	RecentAddress	ui/menu/netlobbymenus.zs:67	src/d_net.cpp:3577	Lobby and voice	05	engine:3	in use
+NetLobby	RecentCount	ui/menu/netlobbymenus.zs:66	src/d_net.cpp:3576	Lobby and voice	05	engine:3	in use
+NetLobby	RoomDeathmatch	ui/menu/netlobbymenus.zs:40	src/d_net.cpp:3463	Lobby and voice	05	engine:1	in use
+NetLobby	RoomMap	ui/menu/netlobbymenus.zs:36	src/d_net.cpp:3452	Lobby and voice	05	engine:2	in use
+NetLobby	RoomSkill	ui/menu/netlobbymenus.zs:38	src/d_net.cpp:3454	Lobby and voice	05	engine:1	in use
+NetLobby	SeatMuted	ui/menu/netlobbymenus.zs:104	src/d_voice.cpp:322	Lobby and voice	05	engine:4	in use
+NetLobby	SeatName	ui/menu/netlobbymenus.zs:26	src/d_net.cpp:3427	Lobby and voice	05	engine:1	in use
+NetLobby	SeatState	ui/menu/netlobbymenus.zs:25	src/d_net.cpp:3426	Lobby and voice	05	engine:4	in use
+NetLobby	SeatTalking	ui/menu/netlobbymenus.zs:103	src/d_voice.cpp:321	Lobby and voice	05	engine:3	in use
+NetLobby	ServerName	ui/menu/netlobbymenus.zs:41	src/d_net.cpp:3464	Lobby and voice	05	engine:2	in use
+NetLobby	SetPassword	ui/menu/netlobbymenus.zs:33	src/d_net.cpp:3445	Lobby and voice	05	engine:4	in use
+NetLobby	SetReady	ui/menu/netlobbymenus.zs:28	src/d_net.cpp:3433	Lobby and voice	05	engine:1	in use
+NetLobby	SetSeatMuted	ui/menu/netlobbymenus.zs:105	src/d_voice.cpp:323	Lobby and voice	05	engine:1	in use
+NetLobby	SetVoiceMode	ui/menu/netlobbymenus.zs:102	src/d_voice.cpp:314	Lobby and voice	05	engine:1	in use
+NetLobby	SkillName	ui/menu/netlobbymenus.zs:39	src/d_net.cpp:3455	Lobby and voice	05	engine:2	in use
+NetLobby	Start	ui/menu/netlobbymenus.zs:30	src/d_net.cpp:3435	Lobby and voice	05	engine:9 radiance:2 ballistics:8 avatar~1	in use
+NetLobby	Status	ui/menu/netlobbymenus.zs:20	src/d_net.cpp:3415	Lobby and voice	05	engine:2	in use
+NetLobby	VoiceMode	ui/menu/netlobbymenus.zs:101	src/d_voice.cpp:313	Lobby and voice	05	engine:5	in use
+NetLobby	VoteActive	ui/menu/netlobbymenus.zs:88	src/d_net.cpp:3537	Lobby and voice	05	engine:1	in use
+NetLobby	VoteChoice	ui/menu/netlobbymenus.zs:90	src/d_net.cpp:3539	Lobby and voice	05	engine:1	in use
+NetLobby	VoteCount	ui/menu/netlobbymenus.zs:91	src/d_net.cpp:3540	Lobby and voice	05	engine:1	in use
+NetLobby	VoteLocked	ui/menu/netlobbymenus.zs:89	src/d_net.cpp:3538	Lobby and voice	05	engine:5	in use
+NetLobby	VoteSecondsLeft	ui/menu/netlobbymenus.zs:93	src/d_net.cpp:3548	Lobby and voice	05	engine:1	in use
+NetLobby	VoteWinner	ui/menu/netlobbymenus.zs:94	src/d_net.cpp:3549	Lobby and voice	05	engine:1	in use
+NetLobby	VoteWinnerMap	ui/menu/netlobbymenus.zs:95	src/d_net.cpp:3550	Lobby and voice	05	engine:2	in use
+NetLobby	Waiting	ui/menu/netlobbymenus.zs:98	src/d_net.cpp:3552	Lobby and voice	05	engine:1	in use
+Object	S_GetWorldPitch	doombase.zs:233	src/sound/s_doomsound.cpp:490	Sound	14	-	waiting for a mod
+Object	S_SetNextSoundEffect	doombase.zs:213	src/sound/s_doomsound.cpp:419	Sound	14	engine:3	in use
+Object	S_SetWorldPitch	doombase.zs:232	src/sound/s_doomsound.cpp:482	Sound	14	-	waiting for a mod
+Object	S_SoundPitch	doombase.zs:224	src/sound/s_doomsound.cpp:463	Sound	14	-	Selaco's, line O
+Object	S_StopSound	doombase.zs:221	src/sound/s_doomsound.cpp:454	Sound	14	-	Selaco's, line O
+OptionMenuItemCommandInput	DoCommand	engine/ui/menu/optionmenuitems.zs:1674	src/common/scripting/interface/vmnatives.cpp:1342	Typing in menus	15	engine:6	in use
+PPShader	SetUniformActorPoint	engine/ppshader.zs:40	src/rendering/hwrenderer/scene/hw_drawinfo.cpp:227	Screen filters	12	-	spare part of a feature in use
+PPShader	SetUniformWorldPoint	engine/ppshader.zs:37	src/common/rendering/hwrenderer/postprocessing/hw_postprocessshader.cpp:254	Screen filters	12	-	spare part of a feature in use
+PSprite	ClearModelSurfaceOffset	actors/player/player.zs:3493	src/playsim/p_actionfunctions.cpp:8008	Moving gun parts	03	-	spare part of a feature in use
+PSprite	SetModelSurfaceOffset	actors/player/player.zs:3492	src/playsim/p_actionfunctions.cpp:7977	Moving gun parts	03	engine:1	in use
+ParticleData	PlaySound	particledefinition.zs:166	src/playsim/p_pooledparticles.cpp:111	Selaco's particles	10	engine:32	in use
+ParticleData	Sleep	particledefinition.zs:88	src/playsim/dthinker.cpp:2430	Selaco's particles	10	ballistics:1	in use
+ParticleData	SpawnActor	particledefinition.zs:165	src/playsim/p_pooledparticles.cpp:95	Selaco's particles	10	-	line AD
+ParticleDefinition	AddAnimationFrame	particledefinition.zs:301	src/playsim/p_pooledparticles.cpp:399	Selaco's particles	10	-	line AD
+ParticleDefinition	AddAnimationFrames	particledefinition.zs:302	src/playsim/p_pooledparticles.cpp:419	Selaco's particles	10	-	line AD
+ParticleDefinition	AddAnimationSequence	particledefinition.zs:300	src/playsim/p_pooledparticles.cpp:354	Selaco's particles	10	-	line AD
+ParticleDefinition	EmitNative	particledefinition.zs:390	src/playsim/p_pooledparticles.cpp:311	Selaco's particles	10	engine:1	in use
+ParticleDefinition	GetAnimationEndFrame	particledefinition.zs:308	src/playsim/p_pooledparticles.cpp:471	Selaco's particles	10	-	line AD
+ParticleDefinition	GetAnimationFrameCount	particledefinition.zs:303	src/playsim/p_pooledparticles.cpp:437	Selaco's particles	10	-	line AD
+ParticleDefinition	GetAnimationLengthInTicks	particledefinition.zs:304	src/playsim/p_pooledparticles.cpp:450	Selaco's particles	10	-	line AD
+ParticleDefinition	GetAnimationSequenceCount	particledefinition.zs:306	src/playsim/p_pooledparticles.cpp:457	Selaco's particles	10	-	line AD
+ParticleDefinition	GetAnimationStartFrame	particledefinition.zs:307	src/playsim/p_pooledparticles.cpp:463	Selaco's particles	10	engine:1	in use
+ParticleDefinition	OnParticleBounce	particledefinition.zs:293	src/playsim/p_pooledparticles.cpp:189	Selaco's particles	10	-	line AD
+ParticleDefinition	OnParticleCollideWithPlayer	particledefinition.zs:296	src/playsim/p_pooledparticles.cpp:211	Selaco's particles	10	-	line AD
+ParticleDefinition	OnParticleDeath	particledefinition.zs:294	src/playsim/p_pooledparticles.cpp:197	Selaco's particles	10	-	line AD
+ParticleDefinition	OnParticleEnterWater	particledefinition.zs:297	src/playsim/p_pooledparticles.cpp:219	Selaco's particles	10	-	line AD
+ParticleDefinition	OnParticleExitWater	particledefinition.zs:298	src/playsim/p_pooledparticles.cpp:227	Selaco's particles	10	-	line AD
+ParticleDefinition	OnParticleSleep	particledefinition.zs:295	src/playsim/p_pooledparticles.cpp:204	Selaco's particles	10	-	line AD
+ParticleDefinition	SetAnimationFrame	particledefinition.zs:325	src/playsim/p_pooledparticles.cpp:235	Selaco's particles	10	engine:1	in use
+ParticleDefinition	SpawnParticle	particledefinition.zs:386	src/playsim/p_pooledparticles.cpp:252	Selaco's particles	10	avatar:1	in use
+ParticleDefinition	ThinkParticle	particledefinition.zs:292	src/playsim/p_pooledparticles.cpp:182	Selaco's particles	10	-	line AD
+PlayerInfo	AddScaledTurn	actors/player/player.zs:3982	src/playsim/p_user.cpp:1077	Sticks, laser, view	01	-	spare part of a feature in use
+PlayerInfo	ClearGuardVolume	actors/player/player.zs:3913	src/playsim/p_guard.cpp:842	Shields	04	-	line T
+PlayerInfo	DepthToViewScale	actors/player/player.zs:3991	src/playsim/p_user.cpp:1579	View maths	15	-	waiting for a mod
+PlayerInfo	GetFarPlane	actors/player/player.zs:3993	src/playsim/p_user.cpp:1593	View maths	15	-	waiting for a mod
+PlayerInfo	GetGuardBlock	actors/player/player.zs:3937	src/playsim/p_guard.cpp:854	Shields	04	-	line T
+PlayerInfo	GetNearPlane	actors/player/player.zs:3992	src/playsim/p_user.cpp:1587	View maths	15	-	waiting for a mod
+PlayerInfo	GetVRHand	actors/player/player.zs:3875	src/playsim/p_vrhand.cpp:209	Hands in the game	05	avatar:2	in use
+PlayerInfo	GetVRHandInput	actors/player/player.zs:3943	src/playsim/p_vrhand.cpp:242	Hands in the game	05	-	spare part of a feature in use
+PlayerInfo	GetVRHandMotion	actors/player/player.zs:3881	src/playsim/p_vrtoolkit.cpp:729	Hands in the game	05	-	spare part of a feature in use
+PlayerInfo	GetVRHead	actors/player/player.zs:3955	src/playsim/p_vrhand.cpp:226	Hands in the game	05	avatar:1	in use
+PlayerInfo	HandClimbStep	actors/player/player.zs:3887	src/playsim/p_vrhand.cpp:272	Hands in the game	05	-	one game, line P
+PlayerInfo	SetGuardVolume	actors/player/player.zs:3912	src/playsim/p_guard.cpp:830	Shields	04	-	line T
+PlayerInfo	VRHandTic	actors/player/player.zs:3960	src/playsim/p_vrhand.cpp:329	Hands in the game	05	-	spare part of a feature in use
+PlayerInfo	WorldToView	actors/player/player.zs:3990	src/playsim/p_user.cpp:1570	View maths	15	-	waiting for a mod
+RSHandCam	Enabled	rs_handcam.zs:20	src/rendering/hwrenderer/scene/rs_handcam.cpp:391	Scope camera	11	engine:9 ballistics:6 radiance~19	in use
+RSHandCam	Layer	rs_handcam.zs:17	src/rendering/hwrenderer/scene/rs_handcam.cpp:358	Scope camera	11	engine:1	in use
+RSHandCam	Looking	rs_handcam.zs:19	src/rendering/hwrenderer/scene/rs_handcam.cpp:385	Scope camera	11	engine:1 avatar~1	in use
+RSHandCam	Off	rs_handcam.zs:18	src/rendering/hwrenderer/scene/rs_handcam.cpp:377	Scope camera	11	engine:3 avatar:1 radiance:9 ballistics~8	in use
+RSHandCam	Set	rs_handcam.zs:16	src/m_misc.cpp:479	Scope camera	11	engine:1 radiance:2 ballistics:5 avatar~3	in use
+RSHaptics	Hold	rs_haptics.zs:24	src/playsim/rs_haptics.cpp:96	Selaco's hands	09	engine:2 ballistics:3 avatar~1	in use
+RSHaptics	Mix	rs_haptics.zs:22	src/playsim/rs_haptics.cpp:73	Selaco's hands	09	engine:1 radiance:3 ballistics:3	in use
+RSHaptics	SetEngineShotHaptics	rs_haptics.zs:20	src/playsim/rs_haptics.cpp:120	Selaco's hands	09	engine:1	in use
+RSHaptics	Vibrate	rs_haptics.zs:19	src/playsim/rs_haptics.cpp:33	Selaco's hands	09	engine:1	in use
+RSHeadCrouch	Recenter	rs_headcrouch.zs:7	src/playsim/rs_headcrouch.cpp:75	Selaco's hands	09	engine:1	in use
+RSHeld	Count	rs_held.zs:24	src/rendering/hwrenderer/scene/rs_held.cpp:400	Selaco's hands	09	engine:20 ballistics:2	in use
+RSHeld	Enabled	rs_held.zs:23	src/rendering/hwrenderer/scene/rs_handcam.cpp:391	Selaco's hands	09	engine:9 ballistics:6 radiance~19	in use
+RSHeld	Hold	rs_held.zs:20	src/playsim/rs_haptics.cpp:96	Selaco's hands	09	engine:2 ballistics:3 avatar~1	in use
+RSHeld	HoldFrom	rs_held.zs:21	src/rendering/hwrenderer/scene/rs_held.cpp:370	Selaco's hands	09	engine:1	in use
+RSHeld	Release	rs_held.zs:22	src/rendering/hwrenderer/scene/rs_held.cpp:385	Selaco's hands	09	engine:1 avatar:2 radiance:15	in use
+RSLWPhys	AddBit	rslw_physics.zs:29	src/rslw/rslw_physics.cpp:605	Car physics	09	-	line N
+RSLWPhys	AddCar	rslw_physics.zs:26	src/rslw/rslw_physics.cpp:591	Car physics	09	-	line N
+RSLWPhys	Clear	rslw_physics.zs:33	src/rslw/rslw_physics.cpp:644	Car physics	09	engine:77 avatar:6 radiance:27 ballistics:38	in use
+RSLWPhys	Count	rslw_physics.zs:37	src/rendering/hwrenderer/scene/rs_held.cpp:400	Car physics	09	engine:20 ballistics:2	in use
+RSLWPhys	Follow	rslw_physics.zs:31	src/rslw/rslw_physics.cpp:619	Car physics	09	radiance~1	in use
+RSLWPhys	Frame	rslw_physics.zs:16	src/rslw/rslw_physics.cpp:518	Car physics	09	engine:20 avatar~1	in use
+RSLWPhys	Ground	rslw_physics.zs:19	src/rslw/rslw_physics.cpp:549	Car physics	09	radiance~1	in use
+RSLWPhys	Ours	rslw_physics.zs:22	src/rslw/rslw_physics.cpp:579	Car physics	09	-	line N
+RSLWPhys	Pose	rslw_physics.zs:36	src/rslw/rslw_physics.cpp:652	Car physics	09	-	line N
+RSLWPhys	Rails	rslw_physics.zs:20	src/rslw/rslw_physics.cpp:567	Car physics	09	-	line N
+RSLWPhys	Remove	rslw_physics.zs:32	src/rslw/rslw_physics.cpp:636	Car physics	09	-	line N
+RSPerf	SetQuality	rs_perf.zs:6	src/rs_perf.cpp:158	Selaco's frame-time panel	12	engine:2	in use
+RSSim	AddBike	rslw_simphys.zs:56	src/rslw/rslw_simphys.cpp:152	Bike physics	09	-	line N
+RSSim	Bikes	rslw_simphys.zs:59	src/rslw/rslw_simphys.cpp:177	Bike physics	09	-	line N
+RSSim	ClearStatic	rslw_simphys.zs:52	src/rslw/rslw_simphys.cpp:139	Bike physics	09	-	line N
+RSSim	Control	rslw_simphys.zs:65	src/rslw/rslw_simphys.cpp:183	Bike physics	09	-	line N
+RSSim	Engine	rslw_simphys.zs:77	src/rslw/rslw_simphys.cpp:261	Bike physics	09	ballistics~2	in use
+RSSim	HasBike	rslw_simphys.zs:58	src/rslw/rslw_simphys.cpp:170	Bike physics	09	-	line N
+RSSim	Hit	rslw_simphys.zs:79	src/rslw/rslw_simphys.cpp:272	Bike physics	09	-	line N
+RSSim	Impulse	rslw_simphys.zs:81	src/rslw/rslw_simphys.cpp:284	Bike physics	09	-	line N
+RSSim	Pose	rslw_simphys.zs:72	src/rslw/rslw_physics.cpp:652	Bike physics	09	-	line N
+RSSim	RemoveBike	rslw_simphys.zs:57	src/rslw/rslw_simphys.cpp:162	Bike physics	09	-	line N
+RSSim	Reset	rslw_simphys.zs:46	src/rslw/rslw_simphys.cpp:100	Bike physics	09	engine:10 radiance~1	in use
+RSSim	SetBikesCollide	rslw_simphys.zs:48	src/rslw/rslw_simphys.cpp:115	Bike physics	09	-	line N
+RSSim	SetGravity	rslw_simphys.zs:47	src/rslw/rslw_simphys.cpp:107	Bike physics	09	engine:1	in use
+RSSim	SetGrip	rslw_simphys.zs:67	src/rslw/rslw_simphys.cpp:195	Bike physics	09	-	line N
+RSSim	SetStatic	rslw_simphys.zs:51	src/rslw/rslw_simphys.cpp:123	Bike physics	09	-	line N
+RSSim	Statics	rslw_simphys.zs:53	src/rslw/rslw_simphys.cpp:146	Bike physics	09	-	line N
+RSSim	Step	rslw_simphys.zs:70	src/rslw/rslw_simphys.cpp:204	Bike physics	09	ballistics:1 radiance~2	in use
+RSSim	Teleport	rslw_simphys.zs:82	src/rslw/rslw_simphys.cpp:294	Bike physics	09	engine:17	in use
+RSSim	Velocity	rslw_simphys.zs:73	src/rslw/rslw_simphys.cpp:228	Bike physics	09	-	line N
+RSSim	Wheel	rslw_simphys.zs:76	src/rslw/rslw_simphys.cpp:246	Bike physics	09	-	line N
+RSSound	Active	rs_vrsound.zs:10	src/sound/rs_vrsound.cpp:146	Sound from hands and head	14	engine:1 avatar:3	in use
+RSSound	AtHand	rs_vrsound.zs:11	src/sound/rs_vrsound.cpp:161	Sound from hands and head	14	engine:1	in use
+RSTwoHand	Held	rs_twohand.zs:31	src/playsim/rs_twohand.cpp:370	Selaco's hands	09	avatar:13 ballistics~1	in use
+RSTwoHand	Hold	rs_twohand.zs:26	src/playsim/rs_haptics.cpp:96	Selaco's hands	09	engine:2 ballistics:3 avatar~1	in use
+RSTwoHand	Kick	rs_twohand.zs:29	src/d_net.cpp:3434	Selaco's hands	09	engine:1 ballistics~2	in use
+RSTwoHand	KickNow	rs_twohand.zs:38	src/playsim/rs_twohand.cpp:395	Selaco's hands	09	-	line O
+RSTwoHand	OffHand	rs_twohand.zs:36	src/playsim/rs_twohand.cpp:383	Selaco's hands	09	-	line O
+RSTwoHand	OffValid	rs_twohand.zs:35	src/playsim/rs_twohand.cpp:377	Selaco's hands	09	-	line O
+RSTwoHand	Steer	rs_twohand.zs:37	src/playsim/rs_twohand.cpp:389	Selaco's hands	09	-	line O
+SceneParams	Get	engine/ppshader.zs:51	src/m_misc.cpp:445	Screen filters	12	engine:10 radiance:6 ballistics:51	in use
+SceneParams	Set	engine/ppshader.zs:50	src/m_misc.cpp:479	Screen filters	12	engine:1 radiance:2 ballistics:5 avatar~3	in use
+Screen	CloseAutomap	engine/base.zs:629	src/am_map.cpp:3594	Window and mouse	15	-	line O
+Screen	GetDeviceList	engine/base.zs:631	src/common/rendering/vulkan/system/vk_renderdevice.cpp:154	Window and mouse	15	-	line O
+Screen	GetScreenList	engine/base.zs:632	src/common/rendering/v_video.cpp:474	Window and mouse	15	-	line O
+Screen	GetWindowHeight	engine/base.zs:628	src/common/rendering/v_framebuffer.cpp:319	Window and mouse	15	-	line O
+Screen	GetWindowWidth	engine/base.zs:627	src/common/rendering/v_framebuffer.cpp:313	Window and mouse	15	-	line O
+Screen	SetCursor	engine/base.zs:630	src/d_main.cpp:608	Window and mouse	15	-	line O
+Sector	GetFlatGlowColor	mapdata.zs:734	src/scripting/vmthunks.cpp:719	Glow, fog, darkness, sweeps, bloom	08	-	spare part of a feature in use
+Sector	GetFlatGlowHeight	mapdata.zs:735	src/scripting/vmthunks.cpp:731	Glow, fog, darkness, sweeps, bloom	08	-	spare part of a feature in use
+Sector	GetGlowFalloff	mapdata.zs:711	src/scripting/vmthunks.cpp:1439	Glow, fog, darkness, sweeps, bloom	08	-	spare part of a feature in use
+Sector	GetGlowIntensity	mapdata.zs:712	src/scripting/vmthunks.cpp:1451	Glow, fog, darkness, sweeps, bloom	08	-	spare part of a feature in use
+Sector	GetLightTrimBase	mapdata.zs:778	src/scripting/vmthunks.cpp:1130	Room light trim	16	radiance:1 ballistics:1	in use
+Sector	GetLightTrimDim	mapdata.zs:776	src/scripting/vmthunks.cpp:1108	Room light trim	16	ballistics:1	in use
+Sector	GetLightTrimOffset	mapdata.zs:777	src/scripting/vmthunks.cpp:1119	Room light trim	16	-	spare part of a feature in use
+Sector	SetFlatGlowColor	mapdata.zs:723	src/scripting/vmthunks.cpp:617	Glow, fog, darkness, sweeps, bloom	08	radiance:7	in use
+Sector	SetFlatGlowColorFar	mapdata.zs:724	src/scripting/vmthunks.cpp:633	Glow, fog, darkness, sweeps, bloom	08	radiance:7	in use
+Sector	SetFlatGlowFalloff	mapdata.zs:732	src/scripting/vmthunks.cpp:691	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+Sector	SetFlatGlowHeight	mapdata.zs:725	src/scripting/vmthunks.cpp:647	Glow, fog, darkness, sweeps, bloom	08	radiance:7	in use
+Sector	SetFlatGlowInset	mapdata.zs:731	src/scripting/vmthunks.cpp:677	Glow, fog, darkness, sweeps, bloom	08	radiance:2	in use
+Sector	SetFlatGlowIntensity	mapdata.zs:733	src/scripting/vmthunks.cpp:705	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+Sector	SetGlowColorFar	mapdata.zs:704	src/scripting/vmthunks.cpp:1395	Glow, fog, darkness, sweeps, bloom	08	radiance:5	in use
+Sector	SetGlowFalloff	mapdata.zs:709	src/scripting/vmthunks.cpp:1411	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+Sector	SetGlowInset	mapdata.zs:730	src/scripting/vmthunks.cpp:663	Glow, fog, darkness, sweeps, bloom	08	radiance:2	in use
+Sector	SetGlowIntensity	mapdata.zs:710	src/scripting/vmthunks.cpp:1425	Glow, fog, darkness, sweeps, bloom	08	radiance:1	in use
+Sector	SetLightTrim	mapdata.zs:775	src/scripting/vmthunks.cpp:1094	Room light trim	16	ballistics:3	in use
+Side	GetGlowColor	mapdata.zs:168	src/scripting/vmthunks.cpp:1699	Glow, fog, darkness, sweeps, bloom	08	-	spare part of a feature in use
+Side	GetGlowHeight	mapdata.zs:169	src/scripting/vmthunks.cpp:1711	Glow, fog, darkness, sweeps, bloom	08	-	spare part of a feature in use
+Side	SetGlowColor	mapdata.zs:166	src/scripting/vmthunks.cpp:1671	Glow, fog, darkness, sweeps, bloom	08	radiance:5	in use
+Side	SetGlowHeight	mapdata.zs:167	src/scripting/vmthunks.cpp:1685	Glow, fog, darkness, sweeps, bloom	08	radiance:5	in use
+SoundHandleStruct	IsPlaying	engine/base.zs:1070	src/sound/s_doomsound.cpp:532	Sound you can hold on to	14	-	spare part of a feature in use
+SoundHandleStruct	SetPitch	engine/base.zs:1066	src/sound/s_doomsound.cpp:515	Sound you can hold on to	14	-	spare part of a feature in use
+SoundHandleStruct	SetVolume	engine/base.zs:1065	src/sound/s_doomsound.cpp:506	Sound you can hold on to	14	-	spare part of a feature in use
+SoundHandleStruct	StopSound	engine/base.zs:1067	src/sound/s_doomsound.cpp:524	Sound you can hold on to	14	ballistics:1	in use
+StringStruct	ReadIn	engine/base.zs:1026	src/selaco_compat.cpp:24	Selaco's script helpers	15	-	line O
+StringStruct	WriteOut	engine/base.zs:1025	src/selaco_compat.cpp:17	Selaco's script helpers	15	-	line O
+TexMan	FindTextures	engine/base.zs:299	src/common/scripting/interface/vmnatives.cpp:445	Pictures	14	-	Selaco's, line O
+TexMan	GetSurface	engine/base.zs:356	src/common/scripting/interface/vmnatives.cpp:653	Pictures	14	ballistics:1	in use
+TexMan	MakeReady	engine/base.zs:301	src/common/scripting/interface/vmnatives.cpp:489	Pictures	14	-	Selaco's, line O
+TexMan	SetCanvasTextureTranslucent	doombase.zs:104	src/scripting/vmthunks.cpp:158	Pictures	14	engine:3	in use
+TexMan	UnloadTexture	engine/base.zs:300	src/common/scripting/interface/vmnatives.cpp:458	Pictures	14	-	Selaco's, line O
+Thinker	ShouldWake	doombase.zs:298	src/playsim/dthinker.cpp:2445	Sleep	16	-	spare part of a feature in use
+Thinker	Sleep	doombase.zs:297	src/playsim/dthinker.cpp:2430	Sleep	16	ballistics:1	in use
+Thinker	SleepIndefinite	doombase.zs:300	src/playsim/dthinker.cpp:2438	Sleep	16	-	spare part of a feature in use
+Thinker	Wake	doombase.zs:299	src/playsim/dthinker.cpp:2451	Sleep	16	engine:1 ballistics:4 radiance~5	in use
+VRAvatarTable	ActorName	doombase.zs:3280	src/scripting/vmthunks.cpp:10328	Body and gun table	02	avatar:1	in use
+VRAvatarTable	BenchActive	doombase.zs:3307	src/scripting/vmthunks.cpp:10401	Body and gun table	02	-	tool: the pose bench
+VRAvatarTable	BenchBegin	doombase.zs:3305	src/scripting/vmthunks.cpp:10383	Body and gun table	02	-	tool: the pose bench
+VRAvatarTable	BenchContact	doombase.zs:3308	src/scripting/vmthunks.cpp:10407	Body and gun table	02	-	tool: the pose bench
+VRAvatarTable	BenchEnd	doombase.zs:3306	src/scripting/vmthunks.cpp:10394	Body and gun table	02	-	tool: the pose bench
+VRAvatarTable	BenchHasHold	doombase.zs:3316	src/scripting/vmthunks.cpp:10440	Body and gun table	02	-	tool: the pose bench
+VRAvatarTable	BenchSaveGrip	doombase.zs:3310	src/scripting/vmthunks.cpp:10421	Body and gun table	02	-	tool: the pose bench
+VRAvatarTable	BenchSaveHold	doombase.zs:3315	src/scripting/vmthunks.cpp:10433	Body and gun table	02	-	tool: the pose bench
+VRAvatarTable	BenchSaveSupport	doombase.zs:3311	src/scripting/vmthunks.cpp:10427	Body and gun table	02	-	tool: the pose bench
+VRAvatarTable	BenchStatus	doombase.zs:3312	src/scripting/vmthunks.cpp:10448	Body and gun table	02	-	tool: the pose bench
+VRAvatarTable	BenchStill	doombase.zs:3309	src/scripting/vmthunks.cpp:10414	Body and gun table	02	-	tool: the pose bench
+VRAvatarTable	BodySocketKey	doombase.zs:3363	src/scripting/vmthunks.cpp:10506	Body and gun table	02	-	spare part of a feature in use
+VRAvatarTable	BodyYaw	doombase.zs:3399	src/scripting/vmthunks.cpp:10583	Body and gun table	02	-	spare part of a feature in use
+VRAvatarTable	Count	doombase.zs:3282	src/rendering/hwrenderer/scene/rs_held.cpp:400	Body and gun table	02	engine:20 ballistics:2	in use
+VRAvatarTable	EyeAboveFloor	doombase.zs:3418	src/scripting/vmthunks.cpp:10889	Body and gun table	02	avatar:1	in use
+VRAvatarTable	GetBodyData	doombase.zs:3348	src/scripting/vmthunks.cpp:10487	Body and gun table	02	-	spare part of a feature in use
+VRAvatarTable	GetGunData	doombase.zs:3318	src/scripting/vmthunks.cpp:10455	Body and gun table	02	-	spare part of a feature in use
+VRAvatarTable	GetWeaponFit	doombase.zs:3335	src/scripting/vmthunks.cpp:10360	Body and gun table	02	avatar:1	in use
+VRAvatarTable	GunMeshKey	doombase.zs:3333	src/scripting/vmthunks.cpp:10476	Body and gun table	02	-	spare part of a feature in use
+VRAvatarTable	Measured	doombase.zs:3285	src/scripting/vmthunks.cpp:10350	Body and gun table	02	-	spare part of a feature in use
+VRAvatarTable	NameAt	doombase.zs:3283	src/scripting/vmthunks.cpp:10342	Body and gun table	02	-	spare part of a feature in use
+VRAvatarTable	RigHandPos	doombase.zs:3402	src/scripting/vmthunks.cpp:10863	Body and gun table	02	avatar:2	in use
+VRAvatarTable	RigHandValid	doombase.zs:3401	src/scripting/vmthunks.cpp:10856	Body and gun table	02	avatar:2	in use
+VRAvatarTable	SetBodyData	doombase.zs:3349	src/scripting/vmthunks.cpp:10494	Body and gun table	02	-	spare part of a feature in use
+VRAvatarTable	SetGunData	doombase.zs:3319	src/scripting/vmthunks.cpp:10462	Body and gun table	02	-	spare part of a feature in use
+VRAvatarTable	SetWeaponFit	doombase.zs:3336	src/scripting/vmthunks.cpp:10368	Body and gun table	02	avatar:1	in use
+VRAvatarTable	SocketInForce	doombase.zs:3368	src/scripting/vmthunks.cpp:10524	Body and gun table	02	-	spare part of a feature in use
+VRAvatarTable	SocketWorld	doombase.zs:3394	src/scripting/vmthunks.cpp:10556	Body and gun table	02	-	spare part of a feature in use
+VRGear	Assigned	doombase.zs:3481	src/scripting/vmthunks.cpp:10629	Holsters and gear	04	avatar:9	in use
+VRGear	BodyScale	doombase.zs:3460	src/scripting/vmthunks.cpp:10617	Holsters and gear	04	-	spare part of a feature in use
+VRGear	Content	doombase.zs:3479	src/scripting/vmthunks.cpp:10627	Holsters and gear	04	avatar:5	in use
+VRGear	DrawClass	doombase.zs:3486	src/scripting/vmthunks.cpp:10634	Holsters and gear	04	avatar:1	in use
+VRGear	DrawTic	doombase.zs:3485	src/scripting/vmthunks.cpp:10633	Holsters and gear	04	avatar:3	in use
+VRGear	EmptyHandAt	doombase.zs:3448	src/scripting/vmthunks.cpp:10610	Holsters and gear	04	avatar:2	in use
+VRGear	EmptyHandCount	doombase.zs:3447	src/scripting/vmthunks.cpp:10609	Holsters and gear	04	avatar:2	in use
+VRGear	Event	doombase.zs:3497	src/scripting/vmthunks.cpp:10690	Holsters and gear	04	avatar:2 radiance:9	in use
+VRGear	EventSeq	doombase.zs:3495	src/scripting/vmthunks.cpp:10636	Holsters and gear	04	avatar:2	in use
+VRGear	FeelLength	doombase.zs:3452	src/scripting/vmthunks.cpp:10614	Holsters and gear	04	avatar:1	in use
+VRGear	FeelPulse	doombase.zs:3454	src/scripting/vmthunks.cpp:10648	Holsters and gear	04	avatar:1	in use
+VRGear	FiledAs	doombase.zs:3450	src/scripting/vmthunks.cpp:10612	Holsters and gear	04	avatar:6	in use
+VRGear	FindSpot	doombase.zs:3437	src/scripting/vmthunks.cpp:10599	Holsters and gear	04	-	spare part of a feature in use
+VRGear	HandAt	doombase.zs:3467	src/scripting/vmthunks.cpp:10619	Holsters and gear	04	avatar:2	in use
+VRGear	HandBusy	doombase.zs:3469	src/scripting/vmthunks.cpp:10621	Holsters and gear	04	avatar:1	in use
+VRGear	HandInSpot	doombase.zs:3471	src/scripting/vmthunks.cpp:10623	Holsters and gear	04	avatar:1	in use
+VRGear	HandKind	doombase.zs:3470	src/scripting/vmthunks.cpp:10622	Holsters and gear	04	avatar:4	in use
+VRGear	HandTics	doombase.zs:3468	src/scripting/vmthunks.cpp:10620	Holsters and gear	04	-	spare part of a feature in use
+VRGear	IsEmptyHand	doombase.zs:3449	src/scripting/vmthunks.cpp:10611	Holsters and gear	04	avatar:2	in use
+VRGear	MainLeft	doombase.zs:3461	src/scripting/vmthunks.cpp:10618	Holsters and gear	04	avatar:1	in use
+VRGear	OwnHome	doombase.zs:3451	src/scripting/vmthunks.cpp:10613	Holsters and gear	04	avatar:7	in use
+VRGear	PopAction	doombase.zs:3491	src/scripting/vmthunks.cpp:10671	Holsters and gear	04	avatar:2	in use
+VRGear	Post	doombase.zs:3494	src/scripting/vmthunks.cpp:10683	Holsters and gear	04	avatar:19 radiance~1	in use
+VRGear	PrevWeapon	doombase.zs:3483	src/scripting/vmthunks.cpp:10631	Holsters and gear	04	avatar:1	in use
+VRGear	RoomMetres	doombase.zs:3462	src/scripting/vmthunks.cpp:10638	Holsters and gear	04	avatar:2	in use
+VRGear	Seated	doombase.zs:3459	src/scripting/vmthunks.cpp:10616	Holsters and gear	04	-	spare part of a feature in use
+VRGear	SetAssigned	doombase.zs:3482	src/scripting/vmthunks.cpp:10630	Holsters and gear	04	avatar:3	in use
+VRGear	SetContent	doombase.zs:3480	src/scripting/vmthunks.cpp:10628	Holsters and gear	04	avatar:9	in use
+VRGear	SetDraw	doombase.zs:3487	src/scripting/vmthunks.cpp:10635	Holsters and gear	04	avatar:6	in use
+VRGear	SetPrevWeapon	doombase.zs:3484	src/scripting/vmthunks.cpp:10632	Holsters and gear	04	avatar:1	in use
+VRGear	SetSpotBits	doombase.zs:3474	src/scripting/vmthunks.cpp:10624	Holsters and gear	04	avatar:1	in use
+VRGear	SoundOf	doombase.zs:3456	src/scripting/vmthunks.cpp:10615	Holsters and gear	04	avatar:1	in use
+VRGear	SpotCount	doombase.zs:3435	src/scripting/vmthunks.cpp:10597	Holsters and gear	04	avatar:7	in use
+VRGear	SpotHang	doombase.zs:3441	src/scripting/vmthunks.cpp:10603	Holsters and gear	04	avatar:1	in use
+VRGear	SpotHoldAmmo	doombase.zs:3446	src/scripting/vmthunks.cpp:10608	Holsters and gear	04	avatar:1	in use
+VRGear	SpotHoldCount	doombase.zs:3444	src/scripting/vmthunks.cpp:10606	Holsters and gear	04	avatar:1	in use
+VRGear	SpotHoldWeapon	doombase.zs:3445	src/scripting/vmthunks.cpp:10607	Holsters and gear	04	avatar:2	in use
+VRGear	SpotHolds	doombase.zs:3476	src/scripting/vmthunks.cpp:10626	Holsters and gear	04	-	spare part of a feature in use
+VRGear	SpotLength	doombase.zs:3442	src/scripting/vmthunks.cpp:10604	Holsters and gear	04	avatar:1	in use
+VRGear	SpotLive	doombase.zs:3475	src/scripting/vmthunks.cpp:10625	Holsters and gear	04	avatar:2	in use
+VRGear	SpotName	doombase.zs:3436	src/scripting/vmthunks.cpp:10598	Holsters and gear	04	-	spare part of a feature in use
+VRGear	SpotPose	doombase.zs:3464	src/scripting/vmthunks.cpp:10660	Holsters and gear	04	avatar:2	in use
+VRGear	SpotRadius	doombase.zs:3440	src/scripting/vmthunks.cpp:10602	Holsters and gear	04	-	spare part of a feature in use
+VRGear	SpotRule	doombase.zs:3439	src/scripting/vmthunks.cpp:10601	Holsters and gear	04	avatar:6	in use
+VRGear	SpotShow	doombase.zs:3443	src/scripting/vmthunks.cpp:10605	Holsters and gear	04	avatar:1	in use
+VRGear	SpotType	doombase.zs:3438	src/scripting/vmthunks.cpp:10600	Holsters and gear	04	avatar:1	in use
+VRGrab	Abort	doombase.zs:3535	src/scripting/vmthunks.cpp:10790	Grabbing	04	avatar:6	in use
+VRGrab	Event	doombase.zs:3533	src/scripting/vmthunks.cpp:10690	Grabbing	04	avatar:2 radiance:9	in use
+VRGrab	EventSeq	doombase.zs:3531	src/scripting/vmthunks.cpp:10636	Grabbing	04	avatar:2	in use
+VRGrab	HandState	doombase.zs:3524	src/scripting/vmthunks.cpp:10729	Grabbing	04	avatar:2	in use
+VRGrab	HandVel	doombase.zs:3528	src/scripting/vmthunks.cpp:10752	Grabbing	04	-	spare part of a feature in use
+VRGrab	Mass	doombase.zs:3538	src/scripting/vmthunks.cpp:10792	Grabbing	04	avatar:2	in use
+VRGrab	Palm	doombase.zs:3526	src/scripting/vmthunks.cpp:10740	Grabbing	04	avatar:3	in use
+VRGrab	Policy	doombase.zs:3539	src/scripting/vmthunks.cpp:10794	Grabbing	04	-	spare part of a feature in use
+VRGrab	PopAction	doombase.zs:3530	src/scripting/vmthunks.cpp:10671	Grabbing	04	avatar:2	in use
+VRGrab	Tune	doombase.zs:3537	src/scripting/vmthunks.cpp:10791	Grabbing	04	avatar:7 radiance:2	in use
+VRGunFit	Size	doombase.zs:3553	src/scripting/vmthunks.cpp:10820	Gun fit	03	engine:244 avatar:26 radiance:60 ballistics:270	in use
+VRGunFit	Sized	doombase.zs:3552	src/scripting/vmthunks.cpp:10837	Gun fit	03	ballistics~1	in use
+VRGunFit	Socket	doombase.zs:3554	src/scripting/vmthunks.cpp:10826	Gun fit	03	-	spare part of a feature in use
+VRToolkit	Drop	doombase.zs:3509	src/playsim/p_vrtoolkit.cpp:753	Hand toolkit	04	engine:6	in use
+VRToolkit	Enabled	doombase.zs:3505	src/rendering/hwrenderer/scene/rs_handcam.cpp:391	Hand toolkit	04	engine:9 ballistics:6 radiance~19	in use
+VRToolkit	Held	doombase.zs:3507	src/playsim/rs_twohand.cpp:370	Hand toolkit	04	avatar:13 ballistics~1	in use
+VRToolkit	HeldBy	doombase.zs:3508	src/playsim/p_vrtoolkit.cpp:745	Hand toolkit	04	-	spare part of a feature in use
+VRToolkit	Touched	doombase.zs:3506	src/playsim/p_vrtoolkit.cpp:743	Hand toolkit	04	engine:3	in use
+VRTorso	Anchor	doombase.zs:3570	src/scripting/vmthunks.cpp:10708	Torso	02	-	spare part of a feature in use
+VRTorso	Freeze	doombase.zs:3579	src/scripting/vmthunks.cpp:10847	Torso	02	-	spare part of a feature in use
+VRTorso	Get	doombase.zs:3577	src/m_misc.cpp:445	Torso	02	engine:10 radiance:6 ballistics:51	in use
+VRTorso	RecenterCount	doombase.zs:3573	src/scripting/vmthunks.cpp:10711	Torso	02	avatar:1	in use
+VRTorso	SeatedEye	doombase.zs:3572	src/scripting/vmthunks.cpp:10710	Torso	02	-	spare part of a feature in use
+VRTorso	StandEye	doombase.zs:3571	src/scripting/vmthunks.cpp:10709	Torso	02	-	spare part of a feature in use
+VRTorso	Valid	doombase.zs:3568	src/scripting/vmthunks.cpp:10706	Torso	02	avatar:1	in use
+VRTorso	ViewLean	doombase.zs:3576	src/scripting/vmthunks.cpp:10719	Torso	02	avatar:1	in use
+VRTorso	Yaw	doombase.zs:3569	src/scripting/vmthunks.cpp:10707	Torso	02	avatar:1	in use
+Wads	GetLumpWadNum	engine/base.zs:959	src/common/scripting/interface/vmnatives.cpp:879	Selaco's script helpers	15	-	line O
+Wads	GetNumWads	engine/base.zs:960	src/common/scripting/interface/vmnatives.cpp:886	Selaco's script helpers	15	-	line O
+Wads	GetWadName	engine/base.zs:961	src/common/scripting/interface/vmnatives.cpp:892	Selaco's script helpers	15	-	line O
+Wads	HasMods	engine/base.zs:962	src/common/scripting/interface/vmnatives.cpp:900	Selaco's script helpers	15	-	line O

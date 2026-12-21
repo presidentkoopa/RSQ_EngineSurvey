@@ -1,0 +1,885 @@
+report	added_lines	kind	path	named_in_reports(report:times)
+10	2631	new	src/gamedata/particledefs.cpp	08:1
+10	2370	new	src/rendering/hwrenderer/hw_smokevolume.cpp	08:2
+10	2250	new	src/playsim/p_pooledparticles.cpp	06:1
+10	1833	new	src/common/rendering/vulkan/renderer/vk_smokevolume.cpp	-
+10	1351	new	src/rendering/hwrenderer/hw_debrispool.cpp	08:1
+10	1293	new	wadsrc/static/shaders/glsl/gpuparticles.vp	-
+10	1099	new	src/rendering/hwrenderer/hw_surfacedamage.cpp	08:1
+10	946	new	src/playsim/p_affect.cpp	06:2
+10	930	new	wadsrc/static/shaders/pp/smokemarch.fp	-
+10	899	new	src/rendering/hwrenderer/hw_levelfield.cpp	-
+10	834	new	src/rendering/hwrenderer/hw_effectlightcore.h	-
+10	810	new	src/rendering/hwrenderer/hw_emissivevolumecore.h	-
+10	742	new	wadsrc/static/shaders/glsl/meshparticles.vp	-
+10	738	new	src/gamedata/damagedefs.cpp	-
+10	722	new	src/rendering/hwrenderer/hw_debrislanding.h	-
+10	688	new	wadsrc/static/shaders/pp/emissivevolume.fp	-
+10	655	new	src/common/rendering/vulkan/renderer/vk_levelfield.cpp	-
+10	653	new	wadsrc/static/shaders/compute/smoke_light.comp	-
+10	636	new	wadsrc/static/shaders/compute/debris_step.comp	-
+10	610	new	src/common/rendering/hwrenderer/data/hw_smoketilecover.h	-
+10	593	new	wadsrc/static/shaders/glsl/func_surfacestamps.fp	-
+10	585	new	src/common/rendering/vulkan/renderer/vk_surfacedamage.cpp	-
+10	568	new	src/rendering/hwrenderer/hw_effectlights.cpp	08:1
+10	559	new	src/rendering/hwrenderer/hw_emissivevolumes.cpp	08:1
+10	554	new	src/rendering/hwrenderer/hw_particlelights.h	-
+10	552	new	src/common/rendering/hwrenderer/data/hw_meshparticles.cpp	-
+10	547	new	src/gamedata/surfacedefs.cpp	-
+10	503	new	src/gamedata/volumedefs.cpp	-
+10	476	new	wadsrc/static/zscript/rs_lights.zs	-
+10	456	new	src/common/rendering/vulkan/renderer/vk_debrispool.cpp	-
+10	399	new	src/rendering/hwrenderer/hw_shockwavecore.h	-
+10	397	new	wadsrc/static/shaders/glsl/gpuparticles.fp	-
+10	394	new	src/rendering/hwrenderer/hw_debrislanding.cpp	-
+10	391	new	wadsrc/static/zscript/particledefinition.zs	-
+10	387	new	src/gamedata/defblocks.cpp	-
+10	379	new	src/rendering/hwrenderer/hw_levelsolidity.cpp	-
+10	360	new	src/common/rendering/hwrenderer/data/hw_gpuparticlebuffer.cpp	-
+10	348	new	src/sound/s_hearingimpulse.cpp	-
+10	348	new	src/common/rendering/hwrenderer/data/hw_effectsgovernor.h	-
+10	335	new	src/rendering/hwrenderer/hw_smokevolume.h	-
+10	334	new	src/rendering/hwrenderer/hw_exposureimpulsecore.h	-
+10	324	new	wadsrc/static/shaders/pp/sharedmarchwarp.fp	-
+10	312	new	src/gamedata/particledefs.h	-
+10	311	new	wadsrc/static/shaders/pp/heatoffset.fp	-
+10	306	new	src/common/rendering/vulkan/renderer/vk_smokevolume.h	-
+10	303	new	src/playsim/p_pooledparticles.h	-
+10	297	new	src/common/rendering/hwrenderer/data/hw_surfacedamageframe.h	-
+10	293	new	src/playsim/p_affect.h	-
+10	277	new	src/rendering/hwrenderer/hw_exposureimpulse.cpp	-
+10	272	new	wadsrc/static/shaders/compute/smoke_advect.comp	-
+10	261	new	src/playsim/a_lightgroup.cpp	09:1
+10	256	new	wadsrc/static/shaders/pp/smoketemporal.fp	-
+10	254	new	wadsrc/static/shaders/pp/smokecomposite.fp	-
+10	252	new	src/sound/s_hearingimpulse.h	-
+10	249	new	src/common/rendering/hwrenderer/data/hw_particledefbuffer.h	-
+10	246	new	src/rendering/hwrenderer/hw_debrispool.h	-
+10	241	new	src/common/rendering/hwrenderer/data/hw_gpuparticlewindow.h	-
+10	240	new	src/common/rendering/hwrenderer/data/hw_debrisframe.h	-
+10	224	new	src/common/rendering/hwrenderer/data/hw_particledefbuffer.cpp	-
+10	222	new	src/common/rendering/vulkan/renderer/vk_emissivevolumes.cpp	-
+10	222	new	src/common/audio/sound/s_audiofx.cpp	-
+10	202	new	src/common/rendering/hwrenderer/data/hw_meshparticles.h	-
+10	201	new	src/rendering/hwrenderer/hw_surfacedamage.h	-
+10	195	new	wadsrc/static/shaders/compute/smoke_inject.comp	-
+10	186	new	src/r_data/level_solid_query.h	-
+10	179	new	src/common/rendering/hwrenderer/data/hw_gpuparticlebuffer.h	-
+10	175	new	wadsrc/static/shaders/pp/shockwaveoffset.fp	-
+10	172	new	src/rendering/hwrenderer/hw_levelfield.h	-
+10	171	new	src/r_data/level_solid_query.cpp	-
+10	162	new	src/common/rendering/hwrenderer/data/hw_effectsgovernor.cpp	-
+10	160	new	src/common/rendering/hwrenderer/data/hw_effectlightbuffer.cpp	-
+10	159	new	src/common/rendering/hwrenderer/data/hw_effectlightbuffer.h	-
+10	155	new	src/rendering/hwrenderer/hw_effectlights.h	-
+10	137	new	src/common/rendering/hwrenderer/data/hw_emissivevolumeframe.h	-
+10	125	new	wadsrc/static/shaders/pp/exposureimpulse.fp	-
+10	123	new	src/common/rendering/vulkan/renderer/vk_surfacedamage.h	-
+10	118	new	src/rendering/hwrenderer/hw_emissivevolumes.h	-
+10	114	new	src/common/rendering/vulkan/renderer/vk_levelfield.h	-
+10	113	new	src/gamedata/damagedefs.h	-
+10	101	new	src/gamedata/defblocks.h	-
+10	100	new	src/rendering/hwrenderer/hw_levelsolidity.h	-
+10	95	new	wadsrc/static/shaders/compute/smoke_tiles.comp	-
+10	95	new	src/common/rendering/vulkan/renderer/vk_debrispool.h	-
+10	78	new	src/rendering/hwrenderer/hw_exposureimpulse.h	-
+10	73	new	src/common/rendering/vulkan/renderer/vk_emissivevolumes.h	-
+10	72	new	src/gamedata/surfacedefs.h	-
+10	67	new	wadsrc/static/shaders/glsl/meshparticles.fp	-
+10	64	new	wadsrc/static/shaders/pp/smokedepth.fp	-
+10	56	new	wadsrc/static/shaders/pp/smokeblur.fp	-
+10	55	changed	src/rendering/hwrenderer/scene/hw_decal.cpp	-
+10	45	new	wadsrc/static/shaders/compute/smoke_shift.comp	-
+10	41	new	src/gamedata/volumedefs.h	-
+10	19	changed	src/playsim/p_effect.cpp	06:1
+10	14	new	src/playsim/a_lightgroup.h	-
+10	8	changed	src/gamedata/decallib.cpp	-
+10	3	changed	src/playsim/a_decals.cpp	-
+11	2514	changed	src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp	08:8
+11	2505	changed	src/common/rendering/hwrenderer/postprocessing/hw_postprocess.h	-
+11	588	changed	src/playsim/portal.cpp	06:1 09:2
+11	551	new	wadsrc/static/shaders/glsl/func_neon.fp	-
+11	533	new	wadsrc/static/shaders/pp/volumetricbeam.fp	08:1
+11	499	new	wadsrc/static/shaders/glsl/beamglow.glsl	-
+11	427	changed	src/common/rendering/hwrenderer/postprocessing/hw_postprocess_cvars.cpp	08:2
+11	395	new	src/rendering/hwrenderer/scene/rs_handcam.cpp	09:1
+11	333	new	src/rendering/hwrenderer/scene/hw_sdffont.cpp	-
+11	328	new	wadsrc/static/shaders/glsl/drawnlines.fp	-
+11	314	new	src/rendering/r_levelray.cpp	-
+11	303	changed	src/common/rendering/vulkan/renderer/vk_postprocess.cpp	01:5
+11	253	new	src/rendering/hwrenderer/scene/hw_sdffont.h	-
+11	196	new	wadsrc/static/shaders/glsl/func_sdfhex.fp	-
+11	189	new	wadsrc/static/shaders/glsl/drawnlines.vp	-
+11	177	new	wadsrc/static/shaders/glsl/func_sdfstar.fp	-
+11	177	new	wadsrc/static/shaders/glsl/func_sdfpanel.fp	-
+11	170	new	src/common/rendering/hwrenderer/data/hw_drawnlinebuffer.cpp	-
+11	169	new	src/common/rendering/hwrenderer/data/hw_drawnlinebuffer.h	-
+11	166	changed	src/rendering/hwrenderer/scene/hw_portal.cpp	02:1
+11	166	new	wadsrc/static/shaders/glsl/func_segment.fp	-
+11	155	changed	src/common/rendering/hwrenderer/postprocessing/hw_postprocessshader.cpp	-
+11	153	new	wadsrc/static/shaders/glsl/func_spriteoutline.fp	08:1
+11	143	new	wadsrc/static/shaders/pp/tonemapfilmic.fp	-
+11	136	changed	wadsrc/static/shaders/pp/bloomextract.fp	-
+11	117	changed	src/rendering/hwrenderer/scene/hw_skyportal.cpp	09:1
+11	113	new	wadsrc/static/shaders/pp/heatmap.fp	-
+11	101	new	wadsrc/static/sdffonts/sdfmono.txt	-
+11	85	new	wadsrc/static/shaders/pp/heatwarp.fp	-
+11	70	new	wadsrc/static/shaders/glsl/func_sdftext.fp	-
+11	58	changed	wadsrc/static/shaders/pp/present.fp	-
+11	56	changed	src/common/rendering/hwrenderer/postprocessing/hw_postprocess_cvars.h	-
+11	55	new	src/rendering/r_levelray.h	-
+11	52	new	wadsrc/static/zscript/rs_handcam.zs	-
+11	49	new	wadsrc/static/shaders/pp/lightmaskdebug.fp	-
+11	47	new	wadsrc/static/shaders/pp/scenemask.fp	-
+11	40	changed	src/common/rendering/gl/gl_postprocess.cpp	-
+11	38	new	wadsrc/static/shaders/pp/screentilemask.fp	-
+11	36	changed	wadsrc/static/shaders/pp/blur.fp	-
+11	33	new	wadsrc/static/shaders/pp/customdepth.fp	-
+11	23	changed	wadsrc/static/shaders/pp/bloomcombine.fp	-
+11	21	changed	src/common/rendering/hwrenderer/postprocessing/hw_postprocessshader.h	-
+11	19	changed	src/common/rendering/vulkan/renderer/vk_postprocess.h	-
+11	15	changed	src/r_data/portalgroups.cpp	-
+11	14	new	src/rendering/hwrenderer/scene/rs_handcam.h	-
+11	12	changed	src/rendering/hwrenderer/scene/hw_portal.h	-
+11	11	changed	wadsrc/static/shaders/pp/ssao.fp	-
+11	2	changed	wadsrc/static/shaders/pp/tonemap.fp	-
+11	2	changed	src/playsim/portal.h	-
+11	1	changed	wadsrc/static/shaders/pp/colormap.fp	-
+11	0	new	wadsrc/static/graphics/sdfmono.png	-
+12	4308	changed	wadsrc/static/shaders/glsl/main.fp	07:1 08:26
+12	3805	changed	src/rendering/hwrenderer/scene/hw_drawinfo.cpp	01:1 08:11
+12	2374	changed	src/common/rendering/hwrenderer/data/hw_vrmodes.cpp	01:37 03:7 04:4 06:2 07:4
+12	1834	changed	src/rendering/hwrenderer/scene/hw_sprites.cpp	07:3 08:1 09:1
+12	1687	changed	src/rendering/hwrenderer/scene/hw_weapon.cpp	01:22 03:4 08:1
+12	1349	changed	src/common/rendering/vulkan/system/vk_renderdevice.cpp	01:7 08:2 09:1
+12	947	new	src/common/rendering/hwrenderer/data/hw_perflog.cpp	-
+12	846	new	src/common/rendering/hwrenderer/data/hw_perftrack.cpp	-
+12	827	changed	src/rendering/hwrenderer/scene/hw_bsp.cpp	01:1
+12	821	changed	src/common/rendering/vulkan/shaders/vk_shader.cpp	09:1
+12	701	changed	src/common/rendering/hwrenderer/data/hw_viewpointuniforms.h	08:1
+12	613	new	src/common/rendering/hwrenderer/data/hw_framecompute.h	-
+12	588	changed	src/common/rendering/hwrenderer/data/hw_vrmodes.h	01:4 05:1 06:1
+12	547	changed	src/rendering/hwrenderer/scene/hw_walls.cpp	08:1
+12	533	changed	src/rendering/r_utility.cpp	01:1 08:1
+12	527	changed	src/common/rendering/hwrenderer/data/hw_renderstate.h	08:7
+12	454	changed	src/common/rendering/hwrenderer/data/hw_cvars.cpp	-
+12	442	changed	src/rendering/hwrenderer/hw_entrypoint.cpp	01:9 02:2 07:1 09:1
+12	404	changed	src/common/rendering/vulkan/renderer/vk_descriptorset.cpp	-
+12	385	changed	src/common/rendering/vulkan/system/vk_commandbuffer.cpp	-
+12	302	new	src/common/platform/win32/i_hangwatch.cpp	-
+12	275	new	src/common/rendering/vulkan/renderer/vk_compute.cpp	-
+12	252	changed	src/rendering/hwrenderer/hw_precache.cpp	-
+12	252	changed	src/common/rendering/gl/gl_shader.cpp	-
+12	241	new	src/common/rendering/hwrenderer/data/hw_screentiles.h	-
+12	230	new	src/rendering/hwrenderer/hw_sectorplanes.cpp	-
+12	195	changed	src/common/rendering/vulkan/renderer/vk_renderstate.cpp	08:2
+12	194	changed	src/common/rendering/vulkan/renderer/vk_renderpass.cpp	-
+12	187	changed	src/rendering/hwrenderer/scene/hw_flats.cpp	08:3
+12	169	new	src/common/rendering/hwrenderer/data/hw_perftrack.h	-
+12	164	new	src/rs_perf.cpp	09:1
+12	148	changed	src/common/rendering/vulkan/system/vk_renderdevice.h	-
+12	146	new	src/common/rendering/vulkan/renderer/vk_compute.h	-
+12	119	new	src/rendering/hwrenderer/hw_sectorplanes.h	-
+12	113	new	wadsrc/static/shaders/compute/field_bake.comp	-
+12	111	new	wadsrc/static/shaders/compute/damage_stamp.comp	-
+12	110	new	src/common/rendering/hwrenderer/data/hw_sectorplanebuffer.cpp	-
+12	103	changed	src/rendering/hwrenderer/hw_dynlightdata.cpp	-
+12	97	changed	src/common/rendering/gl/gl_renderstate.cpp	-
+12	97	new	wadsrc/static/shaders/glsl/func_wg13.fp	-
+12	96	new	src/common/rendering/hwrenderer/data/hw_sectorplanebuffer.h	-
+12	94	changed	src/rendering/hwrenderer/scene/hw_sky.cpp	-
+12	94	new	wadsrc/static/shaders/glsl/func_seam.fp	-
+12	91	new	src/common/rendering/hwrenderer/data/hw_viewlightbuffer.h	-
+12	89	changed	src/common/rendering/hwrenderer/data/hw_cvars.h	-
+12	88	new	src/common/rendering/hwrenderer/data/hw_viewlightbuffer.cpp	-
+12	88	new	src/common/rendering/hwrenderer/data/hw_perflog.h	-
+12	85	changed	src/common/rendering/vulkan/renderer/vk_pprenderstate.cpp	-
+12	81	changed	src/rendering/hwrenderer/scene/hw_drawstructs.h	-
+12	81	new	src/common/engine/i_hangwatch.h	-
+12	79	changed	src/rendering/r_utility.h	-
+12	79	changed	src/common/rendering/hwrenderer/data/hw_dynlightdata.h	-
+12	78	changed	src/rendering/hwrenderer/scene/hw_renderhacks.cpp	-
+12	75	changed	src/common/rendering/v_video.h	-
+12	74	changed	src/common/rendering/hwrenderer/data/hw_shadowmap.cpp	-
+12	71	changed	src/common/rendering/gl_load/gl_load.c	-
+12	63	changed	src/common/rendering/hwrenderer/data/hw_shaderpatcher.cpp	09:1
+12	62	changed	src/common/rendering/vulkan/shaders/vk_shader.h	08:1
+12	56	new	wadsrc/static/shaders/glsl/valuenoise.glsl	-
+12	53	changed	src/common/rendering/vulkan/system/vk_commandbuffer.h	-
+12	51	changed	src/common/rendering/hwrenderer/hw_draw2d.cpp	-
+12	51	new	wadsrc/static/shaders/compute/damage_cool.comp	-
+12	50	changed	src/common/rendering/v_video.cpp	01:6
+12	49	changed	src/rendering/hwrenderer/scene/hw_spritelight.cpp	-
+12	48	changed	src/common/rendering/hwrenderer/data/hw_viewpointbuffer.cpp	-
+12	41	changed	src/common/rendering/vulkan/renderer/vk_descriptorset.h	-
+12	35	changed	src/rendering/hwrenderer/scene/hw_drawinfo.h	-
+12	34	changed	wadsrc/static/shaders/glsl/material_normal.fp	-
+12	32	changed	src/common/rendering/gl/gl_renderbuffers.cpp	-
+12	32	new	src/rs_perf.h	-
+12	31	changed	src/common/rendering/vulkan/renderer/vk_renderstate.h	-
+12	31	changed	src/common/rendering/vulkan/renderer/vk_renderpass.h	-
+12	31	changed	src/common/rendering/gl/gl_shader.h	-
+12	28	changed	src/common/rendering/hwrenderer/data/hw_shadowmap.h	-
+12	22	new	wadsrc/static/zscript/rs_perf.zs	-
+12	21	changed	src/common/rendering/v_framebuffer.cpp	-
+12	20	changed	src/common/rendering/gl/gl_framebuffer.cpp	01:1
+12	19	changed	src/common/rendering/hwrenderer/data/shaderuniforms.h	-
+12	18	changed	src/common/rendering/gl_load/gl_interface.cpp	-
+12	18	changed	wadsrc/static/shaders/glsl/stencil.fp	-
+12	17	changed	src/common/rendering/r_videoscale.cpp	-
+12	16	changed	src/common/rendering/hwrenderer/data/buffers.h	-
+12	16	changed	wadsrc/static/shaders/glsl/fogboundary.fp	-
+12	16	changed	wadsrc/static/shaders/glsl/burn.fp	-
+12	12	changed	wadsrc/static/shaders/glsl/material_pbr.fp	-
+12	12	changed	src/common/rendering/gl/gl_shaderprogram.cpp	-
+12	12	changed	src/rendering/hwrenderer/scene/hw_weapon.h	-
+12	12	changed	src/rendering/2d/v_blend.cpp	-
+12	12	changed	src/common/rendering/vulkan/system/vk_buffer.h	-
+12	10	changed	src/common/rendering/gl/gl_hwtexture.cpp	-
+12	10	changed	src/common/rendering/gl_load/gl_load.h	-
+12	7	changed	src/common/rendering/gles/gles_buffers.cpp	-
+12	7	changed	src/common/rendering/gl/gl_buffers.cpp	-
+12	7	changed	src/rendering/hwrenderer/scene/hw_walldispatcher.h	-
+12	7	changed	src/common/rendering/vulkan/system/vk_buffer.cpp	08:1
+12	7	changed	src/common/rendering/hwrenderer/data/hw_lightbuffer.cpp	-
+12	7	changed	src/common/rendering/gles/gles_shader.cpp	-
+12	6	changed	wadsrc/static/shaders/glsl/main.vp	-
+12	5	changed	src/rendering/hwrenderer/scene/hw_clipper.h	-
+12	4	changed	src/rendering/hwrenderer/scene/hw_fakeflat.cpp	-
+12	4	changed	src/common/rendering/i_video.h	-
+12	3	changed	src/common/rendering/gles/gles_framebuffer.cpp	-
+12	3	changed	src/common/rendering/gl/gl_framebuffer.h	-
+12	3	changed	src/common/rendering/vulkan/renderer/vk_pprenderstate.h	-
+12	3	changed	src/common/rendering/gl_load/gl_system.h	-
+12	3	changed	src/common/rendering/gl/gl_hwtexture.h	-
+12	3	changed	src/common/rendering/hwrenderer/data/hw_bonebuffer.cpp	-
+12	2	changed	src/rendering/swrenderer/scene/r_opaque_pass.cpp	-
+12	2	changed	src/rendering/swrenderer/plane/r_skyplane.cpp	-
+12	2	changed	src/rendering/hwrenderer/scene/hw_setcolor.cpp	-
+12	2	changed	src/rendering/hwrenderer/scene/hw_clipper.cpp	-
+12	2	changed	src/common/rendering/hwrenderer/data/hw_viewpointbuffer.h	-
+12	2	changed	src/common/rendering/hwrenderer/data/flatvertices.cpp	-
+12	2	changed	src/common/rendering/gl/gl_samplers.cpp	-
+12	1	changed	src/rendering/hwrenderer/scene/hw_drawlistadd.cpp	-
+12	1	changed	src/rendering/swrenderer/viewport/r_viewport.cpp	-
+12	1	changed	src/rendering/swrenderer/r_swrenderer.cpp	-
+12	1	changed	src/rendering/swrenderer/drawers/r_draw_rgba.cpp	-
+12	1	changed	src/rendering/hwrenderer/scene/hw_lighting.cpp	-
+12	1	changed	src/rendering/hwrenderer/scene/hw_drawlist.cpp	-
+12	1	changed	src/common/rendering/i_modelvertexbuffer.h	-
+12	1	changed	src/common/rendering/hwrenderer/data/hw_modelvertexbuffer.cpp	-
+12	1	changed	src/common/rendering/gles/gles_framebuffer.h	-
+12	1	changed	src/common/rendering/gl/gl_renderer.h	-
+12	1	changed	src/common/rendering/hwrenderer/data/hw_lightbuffer.h	-
+13	1891	changed	src/playsim/dthinker.cpp	05:2 06:20
+13	903	changed	src/playsim/p_maputl.cpp	06:1
+13	885	changed	src/p_tick.cpp	01:1 04:2 06:1 09:2
+13	766	new	src/playsim/sim_mttrace.cpp	-
+13	758	new	src/common/utility/jobsystem.cpp	-
+13	466	changed	src/playsim/p_secnodes.cpp	06:1
+13	441	changed	src/playsim/p_sight.cpp	06:2
+13	415	new	src/common/objects/objslab.cpp	-
+13	412	new	src/g_perfbench.cpp	-
+13	316	changed	src/common/objects/dobjgc.cpp	06:2
+13	284	new	src/common/utility/TSQueue.h	-
+13	253	changed	src/common/rendering/hwrenderer/data/hw_clock.cpp	01:1
+13	134	new	src/g_perfbench.h	-
+13	128	changed	src/playsim/dthinker.h	-
+13	123	new	src/common/utility/jobsystem.h	-
+13	65	changed	src/playsim/p_maputl.h	-
+13	44	new	src/common/utility/jobsystem_cmd.cpp	-
+13	31	changed	src/common/rendering/hwrenderer/data/hw_clock.h	-
+13	29	new	src/common/objects/objslab.h	-
+13	15	new	src/playsim/sim_profile.h	-
+14	5010	changed	src/r_data/models.cpp	01:1 02:9 03:39 04:3 07:12 09:1
+14	1999	new	src/gamedata/xlat/xlat_parser.c	-
+14	1849	new	src/gamedata/xlat/xlat_parser.out	-
+14	1321	new	src/common/models/models_studio.cpp	-
+14	815	changed	src/common/textures/formats/ddstexture.cpp	-
+14	790	new	src/common/models/fbx_skinned.cpp	-
+14	760	changed	src/common/audio/sound/s_sound.cpp	-
+14	692	changed	src/common/rendering/vulkan/textures/vk_texture.cpp	-
+14	606	changed	src/maploader/maploader.cpp	09:1
+14	556	new	src/common/models/models_mdl.cpp	-
+14	508	new	src/common/textures/formats/vtftexture.cpp	-
+14	385	changed	src/common/audio/sound/oalsound.cpp	-
+14	381	changed	src/common/rendering/vulkan/textures/vk_renderbuffers.cpp	-
+14	381	changed	src/common/rendering/vulkan/textures/vk_hwtexture.cpp	-
+14	380	new	src/common/models/models_fbx.cpp	-
+14	303	changed	src/common/models/model.h	-
+14	301	changed	src/sound/s_doomsound.cpp	07:1
+14	245	changed	src/common/textures/texturemanager.cpp	-
+14	219	changed	wadsrc/static/zscript/actors/shared/soundsequence.zs	-
+14	217	changed	src/sound/s_advsound.cpp	09:1
+14	211	changed	src/common/models/models_iqm.cpp	-
+14	208	new	src/common/models/models_gltf.cpp	-
+14	194	changed	src/common/audio/sound/s_soundinternal.h	09:1
+14	192	new	src/common/models/model_studio.h	-
+14	187	new	src/common/models/fbx_skinned.h	-
+14	186	changed	src/common/textures/image.cpp	-
+14	159	changed	src/common/models/models_md3.cpp	-
+14	144	changed	src/rendering/hwrenderer/hw_models.cpp	-
+14	129	changed	src/common/models/models_md2.cpp	-
+14	91	changed	src/common/filesystem/source/filesystem.cpp	03:1
+14	87	changed	src/r_data/models.h	-
+14	77	changed	src/maploader/udmf.cpp	09:1
+14	75	changed	src/common/models/model.cpp	-
+14	75	changed	src/common/models/models_obj.cpp	-
+14	74	new	src/common/models/fbx_image.h	-
+14	69	new	src/common/models/model_mdl.h	-
+14	66	changed	src/common/rendering/vulkan/textures/vk_framebuffer.cpp	-
+14	53	changed	src/common/rendering/vulkan/textures/vk_renderbuffers.h	-
+14	52	new	src/common/models/model_fbx.h	-
+14	51	changed	src/common/textures/gametexture.cpp	-
+14	50	changed	src/common/rendering/vulkan/textures/vk_imagetransition.h	-
+14	50	new	src/common/models/model_gltf.h	-
+14	50	changed	src/common/models/modelrenderer.h	-
+14	47	changed	src/common/models/model_iqm.h	-
+14	47	changed	src/common/rendering/vulkan/textures/vk_hwtexture.h	-
+14	43	changed	src/common/textures/image.h	-
+14	39	changed	src/common/models/model_md3.h	-
+14	39	new	src/gamedata/xlat/xlat_parser.h	-
+14	38	changed	src/common/audio/sound/i_soundinternal.h	-
+14	33	changed	src/common/models/model_md2.h	-
+14	33	changed	src/common/audio/sound/oalsound.h	-
+14	29	changed	src/common/rendering/vulkan/textures/vk_texture.h	-
+14	25	changed	src/rendering/hwrenderer/hw_models.h	-
+14	24	changed	src/common/textures/textures.h	-
+14	24	changed	src/sound/s_doomsound.h	-
+14	23	changed	src/common/textures/gametexture.h	-
+14	22	changed	src/common/textures/texture.cpp	-
+14	20	changed	src/maploader/maploader.h	-
+14	18	changed	src/common/rendering/vulkan/textures/vk_samplers.cpp	-
+14	17	changed	src/common/textures/hw_ihwtexture.h	-
+14	14	changed	src/common/audio/sound/i_sound.h	-
+14	13	changed	src/common/filesystem/include/resourcefile.h	-
+14	13	changed	src/common/textures/texturemanager.h	-
+14	10	new	src/common/textures/formats/bc7decode.h	-
+14	9	changed	src/common/textures/hw_texcontainer.h	-
+14	9	changed	src/common/models/bonecomponents.h	-
+14	7	changed	src/maploader/specials.cpp	-
+14	6	changed	src/common/textures/hw_material.cpp	-
+14	5	changed	src/common/models/model_obj.h	-
+14	5	changed	src/common/filesystem/include/fs_filesystem.h	-
+14	3	changed	src/common/audio/sound/i_sound.cpp	-
+14	2	changed	src/common/rendering/vulkan/textures/vk_samplers.h	-
+14	2	changed	src/common/audio/music/i_soundfont.cpp	-
+14	1	changed	src/common/models/models_voxel.cpp	-
+14	1	changed	src/common/models/models_ue1.cpp	-
+14	1	changed	src/common/models/model_ue1.h	-
+14	1	changed	src/common/models/model_kvx.h	-
+14	1	changed	src/gamedata/textures/animations.cpp	-
+14	1	changed	src/common/rendering/vulkan/textures/vk_pptexture.cpp	-
+14	1	changed	src/common/audio/sound/s_environment.cpp	-
+14	0	changed	src/sound/s_sound.h	-
+14	0	new	wadsrc/static/sounds/vrgrab3.wav	-
+14	0	new	wadsrc/static/sounds/vrgrab2.wav	-
+14	0	new	wadsrc/static/sounds/vrgrab1.wav	-
+14	0	new	wadsrc/static/sounds/dsgrnexp.ogg	-
+14	0	new	wadsrc/static/sounds/dsglaunc.ogg	-
+14	0	new	wadsrc/static/sounds/dsbounce.ogg	-
+15	7933	changed	src/scripting/vmthunks.cpp	01:1 02:3 04:4 06:2 07:7 08:8 09:1
+15	2375	changed	wadsrc/static/menudef.txt	01:9 03:1 05:3
+15	1255	new	wadsrc/static/zscript/engine/ui/menu/cheatmenu.zs	-
+15	1031	changed	src/scripting/vmthunks_actors.cpp	01:1 09:2
+15	855	new	wadsrc/static/zscript/ui/menu/remamenus.zs	01:4 02:4 03:3
+15	518	changed	src/common/scripting/vm/vmframe.cpp	09:1
+15	463	new	wadsrc/static/language.0	-
+15	420	changed	wadsrc/static/zscript/constants.zs	09:1
+15	389	changed	src/menu/doommenu.cpp	05:2
+15	308	changed	src/common/menu/menu.cpp	01:2
+15	289	changed	src/common/scripting/backend/codegen.cpp	08:1 09:1
+15	288	new	wadsrc/static/zscript/engine/ui/menu/consoletextentermenu.zs	-
+15	255	new	wadsrc/static/zscript/engine/ui/menu/chattextentermenu.zs	-
+15	253	changed	src/common/scripting/interface/vmnatives.cpp	06:1
+15	180	changed	src/common/scripting/backend/vmbuilder.cpp	-
+15	180	changed	src/common/scripting/jit/jit.cpp	-
+15	154	changed	src/common/menu/menudef.cpp	01:2
+15	146	changed	wadsrc/static/zscript/engine/ui/menu/optionmenuitems.zs	-
+15	125	changed	src/common/console/c_cvars.cpp	06:1
+15	121	changed	src/common/menu/joystickmenu.cpp	-
+15	117	changed	src/console/c_cmds.cpp	-
+15	106	changed	wadsrc/static/zscript/engine/ui/menu/menu.zs	01:2
+15	103	changed	wadsrc/static/zscript/engine/ui/menu/optionmenu.zs	-
+15	102	changed	src/common/menu/menu.h	01:1
+15	80	changed	src/common/console/c_console.cpp	-
+15	70	changed	src/common/scripting/frontend/zcc_parser.cpp	-
+15	63	changed	src/common/scripting/core/types.cpp	-
+15	59	changed	wadsrc/static/zscript/engine/base.zs	06:1
+15	58	new	src/common/scripting/vm/vm_mttrace.h	-
+15	51	changed	src/scripting/thingdef_data.cpp	09:1
+15	51	changed	src/common/scripting/vm/vm.h	-
+15	41	changed	src/common/console/c_bind.cpp	03:1
+15	37	changed	src/common/scripting/frontend/zcc_compile.cpp	-
+15	32	changed	src/common/menu/savegamemanager.cpp	05:1
+15	30	changed	src/common/scripting/vm/vmexec.h	-
+15	30	changed	src/common/scripting/jit/jit_call.cpp	09:1
+15	29	changed	src/common/menu/resolutionmenu.cpp	01:1
+15	28	changed	src/scripting/zscript/zcc_compile_doom.cpp	-
+15	27	changed	src/scripting/thingdef_properties.cpp	-
+15	26	changed	src/menu/loadsavemenu.cpp	-
+15	25	new	wadsrc/static/zscript/engine/datavalidator.zs	-
+15	18	changed	wadsrc/static/zscript/engine/ppshader.zs	-
+15	17	changed	src/common/scripting/backend/vmbuilder.h	-
+15	16	changed	src/common/scripting/core/types.h	-
+15	15	new	src/common/scripting/vm/vm_gateddirect.h	-
+15	15	changed	src/common/scripting/backend/codegen.h	-
+15	12	changed	src/scripting/vmiterators.cpp	-
+15	10	changed	src/common/scripting/vm/vmintern.h	-
+15	9	changed	src/common/scripting/vm/vmexec.cpp	-
+15	8	changed	wadsrc/static/menudef.zsimple	-
+15	8	changed	src/common/scripting/core/symbols.cpp	-
+15	6	changed	wadsrc/static/zscript/engine/ui/menu/loadsavemenu.zs	-
+15	6	changed	src/common/console/c_dispatch.cpp	-
+15	6	changed	src/common/console/c_cvars.h	-
+15	6	new	wadsrc/static/language.1	-
+15	5	changed	src/common/menu/savegamemanager.h	-
+15	5	new	wadsrc/static/cvarinfo.txt	-
+15	5	changed	src/common/scripting/frontend/zcc_parser.h	-
+15	4	changed	wadsrc/static/zscript/engine/inputevents.zs	-
+15	3	changed	src/common/scripting/frontend/zcc-parse.lemon	-
+15	2	changed	src/menu/doommenu.h	-
+15	2	changed	src/common/scripting/jit/jitintern.h	-
+15	2	changed	src/common/console/c_dispatch.h	-
+15	1	changed	src/scripting/decorate/thingdef_parse.cpp	-
+15	1	changed	src/common/console/c_console.h	-
+16	3472	changed	src/g_levellocals.h	06:1 08:1 09:1
+16	2802	changed	src/playsim/p_map.cpp	01:4 03:10 04:11 05:2 06:13 09:3
+16	2509	changed	wadsrc/static/zscript/doombase.zs	01:2 02:3 03:1 04:3 06:6 07:3 09:1
+16	2029	changed	src/playsim/actor.h	01:1 03:1 09:1
+16	1817	changed	src/playsim/p_actionfunctions.cpp	01:2 03:1 06:4 09:2
+16	1708	changed	wadsrc/static/zscript/actors/actor.zs	01:2 02:3 03:2 04:2 06:1 07:8 08:1 09:9
+16	1346	changed	src/d_main.cpp	01:4 02:1 06:3 08:1 09:1
+16	1114	changed	wadsrc/static/zscript/actors/player/player.zs	01:3 04:2 06:2 07:1
+16	1063	changed	src/playsim/p_mobj.cpp	01:2 03:5 05:1 06:8 09:1
+16	992	changed	src/g_game.cpp	01:13 02:1 03:1 04:1 05:11 06:9 08:2
+16	745	changed	src/playsim/p_user.cpp	01:5 02:4 03:2 04:10 05:7 06:15 07:1
+16	583	changed	src/playsim/p_enemy.cpp	09:1
+16	518	changed	src/playsim/p_pspr.cpp	03:6
+16	501	changed	src/events.cpp	06:2 09:1
+16	492	new	src/posix/nosdl/i_system.cpp	-
+16	465	new	src/QzDoom/qzdoom_common.cpp	01:11 02:1 05:3 06:2
+16	455	changed	src/playsim/a_dynlight.cpp	03:1 08:1
+16	438	changed	src/g_level.cpp	02:1 04:1 06:7
+16	428	new	src/posix/nosdl/crashcatcher.c	-
+16	410	changed	src/playsim/p_pspr.h	-
+16	399	new	src/playsim/rs_twohand.cpp	03:6
+16	385	new	src/common/engine/multiplayerlaunch.cpp	05:5 06:1
+16	359	new	wadsrc/static/zscript/actors/player/player_inventory.txt	-
+16	334	new	src/d_voice.cpp	05:6 06:1
+16	328	new	src/posix/nosdl/st_start.cpp	-
+16	323	changed	src/CMakeLists.txt	01:9 03:4 04:3 06:2 09:2
+16	289	changed	src/p_setup.cpp	04:2 06:1 08:1 09:3
+16	274	changed	src/m_misc.cpp	06:1
+16	261	changed	src/utility/name.cpp	-
+16	236	new	src/posix/nosdl/glvideo.cpp	-
+16	232	changed	src/gamedata/r_defs.h	-
+16	218	changed	src/gamedata/info.cpp	06:1
+16	207	changed	wadsrc/static/zscript/mapdata.zs	08:1
+16	200	changed	src/playsim/p_local.h	-
+16	193	changed	wadsrc/static/zscript/actors/inventory/weapons.zs	-
+16	174	changed	src/p_saveg.cpp	06:8 08:1
+16	163	changed	wadsrc/static/zscript/actors/shared/sharedmisc.zs	-
+16	153	changed	wadsrc/static/zscript/actors/attacks.zs	06:1
+16	151	changed	src/playsim/p_interaction.cpp	01:2 04:3
+16	147	changed	src/playsim/d_player.h	01:1 03:1 04:1
+16	137	changed	wadsrc/static/zscript/actors/inventory/stateprovider.zs	-
+16	130	changed	src/d_iwad.cpp	-
+16	126	new	src/playsim/rs_haptics.cpp	04:2 09:1
+16	125	new	src/common/engine/i_httpget.cpp	-
+16	116	new	src/gamedata/datavalidation.cpp	-
+16	114	changed	src/playsim/p_trace.cpp	09:2
+16	113	changed	src/playsim/a_dynlight.h	06:1
+16	108	new	src/posix/nosdl/i_joystick.cpp	-
+16	106	new	src/g_benchdemo.cpp	-
+16	106	new	src/QzDoom/VrCommon.h	01:1
+16	99	changed	wadsrc/static/mapinfo/common.txt	01:1 06:1
+16	97	changed	wadsrc/static/zscript/events.zs	04:3
+16	96	changed	src/common/engine/i_interface.cpp	-
+16	96	changed	src/events.h	-
+16	95	changed	src/common/platform/win32/i_crash.cpp	-
+16	94	new	wadsrc/static/vrweight.txt	07:1
+16	93	changed	src/gamedata/g_mapinfo.cpp	-
+16	90	new	src/common/engine/perfclock.h	-
+16	89	new	src/posix/nosdl/glvideo.h	-
+16	87	new	wadsrc/static/zscript/rs_haptics.zs	-
+16	85	new	src/posix/nosdl/hardware.cpp	01:1
+16	85	new	src/playsim/rs_headcrouch.cpp	01:4 02:1 09:1
+16	84	new	wadsrc/static/engine/vr/defbind3.txt	-
+16	83	changed	src/common/platform/win32/i_main.cpp	-
+16	83	new	wadsrc/static/zscript/rslw_simphys.zs	09:1
+16	81	changed	src/playsim/p_acs.cpp	06:1
+16	76	changed	wadsrc/static/zscript/actors/heretic/weaponphoenix.zs	-
+16	70	changed	wadsrc/static/zscript/actors/strife/sigil.zs	-
+16	65	changed	src/common/engine/m_random.cpp	08:1
+16	64	changed	src/playsim/mapthinkers/a_lights.cpp	-
+16	64	new	src/posix/nosdl/i_input.cpp	09:1
+16	63	changed	src/common/fonts/font.cpp	-
+16	60	changed	src/common/platform/win32/i_xinput.cpp	-
+16	60	changed	src/gameconfigfile.cpp	01:1 06:1 08:1
+16	60	changed	src/r_data/gldefs.cpp	-
+16	59	changed	wadsrc/static/zscript/actors/strife/weapongrenade.zs	-
+16	59	changed	src/am_map.cpp	-
+16	57	changed	src/common/platform/posix/sdl/sdlglvideo.cpp	-
+16	56	changed	src/common/platform/posix/sdl/i_joystick.cpp	-
+16	56	changed	src/ct_chat.cpp	-
+16	56	new	src/posix/nosdl/gl_sysfb.h	-
+16	52	changed	wadsrc/static/zscript/actors/heretic/weaponmace.zs	-
+16	48	changed	wadsrc/static/zscript.txt	01:1 03:1 04:2 07:1 09:2
+16	47	changed	wadsrc/static/zscript/actors/actions.zs	-
+16	46	changed	src/common/engine/m_haptics.cpp	09:1
+16	45	new	wadsrc/static/engine/vr/defbind0.txt	-
+16	44	changed	src/common/objects/dobjtype.cpp	06:1
+16	43	new	src/posix/nosdl/i_gui.cpp	-
+16	41	new	wadsrc/static/engine/vr/commonbinds.txt	03:2 04:3
+16	41	changed	src/common/engine/m_joy.cpp	-
+16	39	new	wadsrc/static/zscript/rs_twohand.zs	03:3
+16	38	new	wadsrc/static/zscript/rslw_physics.zs	09:1
+16	38	changed	src/common/utility/i_time.cpp	-
+16	34	changed	src/r_data/sprites.cpp	-
+16	33	changed	src/common/platform/posix/sdl/i_system.cpp	-
+16	32	changed	wadsrc/static/zscript/actors/shared/dynlights.zs	-
+16	32	changed	src/r_data/a_dynlightdata.cpp	-
+16	31	changed	src/gamedata/g_doomedmap.cpp	-
+16	31	changed	src/common/platform/win32/win32vulkanvideo.h	-
+16	31	changed	src/common/2d/wipe.cpp	-
+16	29	changed	wadsrc/static/zscript/actors/heretic/weapongauntlets.zs	-
+16	29	new	src/selaco_compat.cpp	09:1
+16	29	changed	src/gamedata/g_skill.cpp	-
+16	27	changed	wadsrc/static/zscript/actors/inventory/powerups.zs	-
+16	27	changed	wadsrc/static/zscript/actors/hexen/clericstaff.zs	-
+16	27	changed	src/playsim/mapthinkers/dsectoreffect.cpp	06:2
+16	25	changed	src/common/platform/win32/win32basevideo.cpp	-
+16	24	changed	src/common/2d/v_2ddrawer.cpp	-
+16	23	changed	wadsrc/static/zscript/actors/hexen/fighteraxe.zs	-
+16	23	changed	wadsrc/static/zscript/actors/hexen/fighterfist.zs	-
+16	23	new	src/win32/QZDoomVR.bat	01:2
+16	23	changed	src/playsim/po_man.cpp	-
+16	23	changed	src/namedef.h	-
+16	22	changed	src/common/engine/i_protocol.cpp	-
+16	22	changed	src/gamedata/g_mapinfo.h	-
+16	22	changed	src/common/platform/win32/i_dijoy.cpp	-
+16	22	changed	src/common/platform/posix/sdl/st_start.cpp	-
+16	21	new	wadsrc/static/zscript/rs_headcrouch.zs	01:1
+16	21	changed	src/common/platform/win32/i_input.cpp	09:1
+16	21	changed	src/common/engine/stringtable.cpp	-
+16	20	changed	src/playsim/p_sectors.cpp	-
+16	20	changed	src/playsim/p_linkedsectors.cpp	-
+16	19	changed	wadsrc/static/zscript/actors/hexen/fighterhammer.zs	-
+16	19	changed	wadsrc/static/zscript/actors/strife/weapondagger.zs	-
+16	19	changed	src/common/utility/engineerrors.cpp	-
+16	18	changed	wadsrc/static/zscript/actors/heretic/weaponwand.zs	-
+16	18	changed	src/g_statusbar/shared_sbar.cpp	-
+16	18	new	wadsrc/static/credits/remafnt.txt	-
+16	17	changed	wadsrc/CMakeLists.txt	01:9 03:4 04:3 06:2 09:2
+16	17	changed	src/version.cpp	-
+16	17	changed	src/common/2d/v_draw.cpp	-
+16	17	new	src/playsim/rs_twohand.h	-
+16	16	changed	wadsrc/static/zscript/actors/strife/weaponmauler.zs	-
+16	16	changed	src/playsim/bots/b_bot.cpp	-
+16	16	changed	src/g_statusbar/sbar_mugshot.cpp	01:1
+16	16	new	wadsrc/static/iwadover.txt	-
+16	16	changed	wadsrc/static/animdefs.txt	-
+16	16	changed	src/p_openmap.cpp	09:1
+16	15	new	src/common/engine/multiplayerlaunch.h	-
+16	15	changed	src/doomdata.h	-
+16	14	changed	wadsrc/static/zscript/actors/heretic/weaponcrossbow.zs	-
+16	14	changed	wadsrc/static/zscript/ui/statusbar/alt_hud.zs	-
+16	14	changed	src/d_event.h	-
+16	14	changed	src/common/engine/m_joy.h	-
+16	13	changed	src/win32/zdoom.rc	-
+16	13	changed	wadsrc/static/zscript/actors/hexen/magelightning.zs	-
+16	13	changed	src/version.h	-
+16	13	changed	wadsrc/static/zscript/actors/hexen/clericmace.zs	-
+16	13	new	src/gamedata/datavalidation.h	-
+16	13	changed	wadsrc/static/zscript/ui/statscreen/statscreen.zs	-
+16	13	changed	src/common/utility/cmdlib.cpp	05:1
+16	13	changed	src/common/platform/posix/sdl/i_input.cpp	09:1
+16	13	changed	src/common/engine/m_random.h	06:1 08:1
+16	12	changed	src/playsim/p_spec.cpp	-
+16	12	changed	src/playsim/actorinlines.h	-
+16	12	changed	src/common/utility/engineerrors.h	-
+16	11	changed	wadsrc/static/zscript/actors/doom/weaponfist.zs	-
+16	11	changed	src/common/utility/m_argv.cpp	-
+16	11	changed	wadsrc/static/zscript/actors/player/player_inventory.zs	-
+16	11	changed	src/common/2d/v_2ddrawer.h	-
+16	11	changed	src/d_main.h	-
+16	11	changed	src/common/utility/configfile.h	-
+16	10	changed	wadsrc/static/zscript/actors/doom/weaponssg.zs	-
+16	10	changed	src/playsim/mapthinkers/a_lightning.cpp	-
+16	10	changed	wadsrc/static/zscript/actors/heretic/chicken.zs	-
+16	10	changed	src/playsim/fragglescript/t_func.cpp	-
+16	10	changed	src/p_states.cpp	-
+16	10	changed	src/r_data/r_interpolate.cpp	-
+16	10	new	wadsrc/static/engine/vr/defbind1.txt	03:1
+16	10	new	src/common/engine/i_httpget.h	-
+16	10	changed	src/common/objects/dobjtype.h	-
+16	10	changed	src/common/engine/stats.cpp	-
+16	10	changed	src/common/cutscenes/screenjob.cpp	-
+16	9	changed	wadsrc/static/zscript/actors/hexen/magestaff.zs	-
+16	9	changed	wadsrc/static/zscript/actors/heretic/weaponstaff.zs	-
+16	9	changed	wadsrc/static/zscript/actors/hexen/baseweapons.zs	-
+16	9	changed	src/g_statusbar/sbarinfo.cpp	-
+16	9	changed	wadsrc/static/textcolors.txt	-
+16	9	changed	src/gamedata/p_blockmap.h	-
+16	9	changed	src/doomtype.h	-
+16	9	changed	src/common/platform/win32/i_input.h	-
+16	9	changed	src/common/platform/posix/sdl/i_main.cpp	-
+16	9	changed	src/common/engine/i_interface.h	-
+16	8	changed	wadsrc/static/zscript/actors/doom/weaponchaingun.zs	-
+16	8	changed	wadsrc/static/zscript/actors/hexen/fighterquietus.zs	-
+16	8	changed	wadsrc/static/zscript/actors/strife/weaponassault.zs	-
+16	8	changed	wadsrc/static/zscript/actors/player/player_morph.zs	-
+16	8	changed	wadsrc/static/zscript/actors/doom/weaponbfg.zs	-
+16	8	changed	wadsrc/static/zscript/actors/strife/weaponcrossbow.zs	-
+16	8	changed	wadsrc/static/zscript/actors/heretic/weaponskullrod.zs	-
+16	8	changed	wadsrc/static/zscript/actors/doom/weaponrlaunch.zs	-
+16	8	changed	src/gamedata/a_weapons.h	-
+16	8	changed	src/common/fonts/v_font.h	-
+16	8	changed	wadsrc/static/sndinfo.txt	-
+16	8	changed	src/common/utility/findfile.cpp	-
+16	7	changed	wadsrc/static/zscript/actors/doom/weaponpistol.zs	-
+16	7	changed	wadsrc/static/zscript/actors/heretic/weaponblaster.zs	-
+16	7	changed	wadsrc/static/zscript/actors/doom/weaponchainsaw.zs	-
+16	7	changed	src/playsim/p_teleport.cpp	-
+16	7	changed	src/playsim/p_lnspec.cpp	-
+16	7	changed	src/gamedata/a_keys.cpp	-
+16	6	changed	wadsrc/static/zscript/actors/doom/weaponshotgun.zs	-
+16	6	changed	wadsrc/static/zscript/actors/strife/weaponmissile.zs	-
+16	6	changed	wadsrc/static/zscript/actors/strife/weaponflamer.zs	-
+16	6	changed	wadsrc/static/zscript/actors/hexen/magecone.zs	-
+16	6	changed	src/common/startscreen/endoom.cpp	-
+16	6	changed	src/widgets/settingspage.h	-
+16	6	changed	src/playsim/statnums.h	-
+16	6	changed	src/gamedata/a_weapons.cpp	-
+16	6	changed	src/common/engine/sc_man.h	-
+16	5	changed	src/g_cvars.cpp	-
+16	5	changed	src/common/engine/d_gui.h	09:1
+16	5	changed	wadsrc/static/zscript/actors/inventory/inventory.zs	-
+16	5	changed	src/common/objects/dobject.h	-
+16	5	changed	src/common/objects/dobject.cpp	-
+16	5	changed	src/common/engine/m_haptics.h	-
+16	4	changed	src/common/utility/m_alloc.cpp	-
+16	4	changed	wadsrc/static/zscript/actors/inventory_util.zs	-
+16	4	changed	wadsrc/static/zscript/actors/hexen/clericholy.zs	-
+16	4	changed	wadsrc/static/zscript/actors/hexen/clericflame.zs	-
+16	4	changed	wadsrc/static/zscript/actors/doom/weaponplasma.zs	-
+16	4	changed	src/widgets/settingspage.cpp	01:1
+16	4	changed	wadsrc/static/zscript/actors/heretic/ironlich.zs	-
+16	4	changed	src/widgets/launcherwindow.cpp	-
+16	4	changed	src/d_buttons.h	-
+16	4	changed	src/common/statusbar/base_sbar.cpp	-
+16	3	changed	src/playsim/p_enemy.h	-
+16	3	changed	src/common/utility/configfile.cpp	-
+16	3	changed	src/common/platform/posix/cocoa/i_video.mm	-
+16	2	changed	wadsrc/static/zscript/actors/hexen/blastradius.zs	-
+16	2	changed	src/posix/freedesktop/org.zdoom.UZDoom.desktop	-
+16	2	changed	src/intermission/intermission.cpp	-
+16	2	changed	src/g_game.h	-
+16	2	changed	src/common/2d/v_draw.h	-
+16	2	changed	src/gamedata/statistics.cpp	-
+16	2	changed	src/doomdef.h	05:1
+16	1	changed	wadsrc/static/zscript/scriptutil/scriptutil.zs	-
+16	1	changed	wadsrc/static/zscript/actors/doom/doomweapons.zs	-
+16	1	changed	src/posix/osx/zdoom-info.plist	-
+16	1	changed	src/playsim/a_sharedglobal.h	-
+16	1	changed	src/p_conversation.cpp	-
+16	1	changed	src/common/utility/matrix.h	-
+16	1	changed	src/common/platform/win32/i_keyboard.cpp	-
+16	1	changed	src/common/2d/v_drawtext.cpp	-
+16	1	new	wadsrc/static/filter/game-strife/defbind3.txt	-
+16	1	new	wadsrc/static/filter/game-strife/defbind2.txt	-
+16	1	new	wadsrc/static/filter/game-strife/defbind1.txt	03:1
+16	1	new	wadsrc/static/filter/game-strife/defbind0.txt	-
+16	1	new	wadsrc/static/filter/game-hexen/defbind0.txt	-
+16	1	new	wadsrc/static/engine/vr/defbind2.txt	-
+16	1	changed	wadsrc/static/zscript/ui/statscreen/statscreen_dm.zs	-
+16	1	changed	wadsrc/static/zscript/ui/statscreen/statscreen_coop.zs	-
+16	1	changed	wadsrc/static/zscript/actors/strife/strifeplayer.zs	-
+16	1	changed	src/playsim/p_visualthinker.h	-
+16	1	changed	src/playsim/p_3dmidtex.h	-
+16	1	changed	src/playsim/fragglescript/t_parse.cpp	-
+16	1	changed	src/g_statusbar/sbar.h	-
+16	1	changed	src/common/platform/win32/win32basevideo.h	-
+16	1	changed	src/common/platform/posix/cocoa/i_input.mm	-
+16	1	changed	src/common/engine/serializer.cpp	-
+16	1	changed	src/common/engine/sc_man_tokens.h	-
+16	1	changed	src/common/engine/sc_man_scanner.re	-
+16	0	changed	wadsrc/static/filter/game-hexen/engine/defbinds.txt	-
+16	0	changed	wadsrc/static/engine/commonbinds.txt	03:2 04:3
+16	0	new	wadsrc/static/widgets/banner.png	-
+16	0	new	wadsrc/static/remafnt2.fon2	-
+16	0	new	wadsrc/static/remafnt1.fon2	-
+16	0	new	wadsrc/static/graphics/remaglow.png	-
+16	0	new	wadsrc/static/graphics/bbwhite.png	-
+16	0	new	wadsrc/static/graphics/bbring.png	-
+16	0	new	wadsrc/static/graphics/bbpanel.png	-
+16	0	new	wadsrc/static/graphics/QZDOOM.png	-
+16	0	new	wadsrc/static/graphics/DOOMXR.png	-
+16	0	new	src/utility/data/xg.wopn	-
+16	0	changed	wadsrc/static/sbarinfo/hexen.txt	-
+16	0	changed	wadsrc/static/sbarinfo/heretic.txt	-
+16	0	changed	wadsrc/static/graphics/bootlogo.png	-
+1-9	9373	new	src/common/rendering/vulkan/stereo3d/vk_openxrdevice.cpp	01:112 02:2 03:45 04:16 05:3 06:5
+1-9	3838	new	src/r_data/vr_avatar_pose.cpp	02:63 03:27 07:14
+1-9	3784	new	src/rendering/gl/stereo3d/gl_openvr.cpp	01:7 03:1 06:1
+1-9	3650	new	src/r_data/vr_body.cpp	02:39
+1-9	2671	new	src/r_data/vr_rig.cpp	01:2 02:61 03:29 07:14
+1-9	2382	changed	src/d_net.cpp	01:1 05:48 06:28 07:1 08:2
+1-9	2371	new	src/playsim/p_vrgear.cpp	02:2 03:1 04:22 06:1 07:2
+1-9	2371	new	src/gamedata/edf_translate.cpp	09:1
+1-9	2079	new	wadsrc/static/zscript/ui/menu/netlobbymenus.zs	05:1
+1-9	1709	new	src/r_data/vr_rig_selftest.cpp	02:2
+1-9	1682	new	wadsrc/static/vrhandpose.txt	03:1
+1-9	1484	new	wadsrc/static/zscript/engine/ui/menu/vrcontrollerbindmenu.zs	01:2
+1-9	1399	new	src/playsim/p_vrgrab.cpp	03:1 04:18 06:1 07:5
+1-9	1390	new	src/r_data/vr_avatar.cpp	02:9 03:10 07:9
+1-9	1370	changed	src/common/engine/i_net.cpp	05:16 06:3
+1-9	1317	new	src/r_data/vr_bodyinfer_input.cpp	02:24 07:1
+1-9	1273	new	src/r_data/vr_bodyinfer_record.cpp	02:2 07:1
+1-9	1242	new	src/playsim/p_floorregion.cpp	06:1 09:1
+1-9	1079	new	src/r_data/model_jointdrive.cpp	02:3 03:1
+1-9	1058	new	src/r_data/vr_qvrhands.cpp	03:22
+1-9	1028	new	src/playsim/p_beamoutline.cpp	09:1
+1-9	993	new	src/r_data/vr_handpose_math.h	03:1 09:1
+1-9	982	new	wadsrc/static/zscript/rs_bout.zs	09:2
+1-9	943	new	src/r_data/vr_armik.cpp	02:1
+1-9	914	new	src/playsim/p_vrdemo.cpp	01:8 02:1 05:1
+1-9	884	new	src/playsim/p_guard.cpp	04:14 06:2
+1-9	854	new	src/gl/stereo3d/gl_openxrdevice.cpp	01:3
+1-9	824	new	src/r_data/vr_posebench.cpp	03:16 07:1
+1-9	753	new	src/playsim/p_vrtoolkit.cpp	04:44 06:2 07:3
+1-9	707	new	src/common/rendering/hwrenderer/data/hw_terrain.cpp	09:2
+1-9	700	new	src/r_data/vr_handpose.cpp	03:7
+1-9	675	new	src/rslw/rslw_physics.cpp	09:1
+1-9	669	new	src/r_data/model_handdrive.cpp	03:1
+1-9	624	new	src/common/engine/i_solarxr.cpp	02:4
+1-9	614	new	wadsrc/static/zscript/rs_boutring.zs	09:3
+1-9	597	new	src/playsim/p_vrtorso.cpp	02:14 04:2 06:5 07:1
+1-9	571	new	src/common/rendering/hwrenderer/data/hw_terraincore.cpp	09:1
+1-9	557	new	src/common/rendering/vulkan/stereo3d/vk_openxrdevice.h	05:1 06:1
+1-9	549	new	src/maploader/eternity.cpp	09:1
+1-9	546	new	src/r_data/vr_bodyinfer.cpp	02:1
+1-9	544	new	src/win32/i_openVR.cpp	01:2
+1-9	533	new	src/r_data/vr_weight.cpp	03:11 07:1
+1-9	526	new	src/common/engine/i_netfiles.cpp	05:4
+1-9	499	new	wadsrc/static/zscript/eternity/rs_ee_pointers.zs	09:1
+1-9	406	new	src/rendering/hwrenderer/scene/rs_held.cpp	03:1
+1-9	403	new	src/playsim/p_vrgunseat.cpp	03:8 05:2 06:6 07:1
+1-9	401	new	src/r_data/vr_grasp.cpp	03:13
+1-9	398	new	src/r_data/vr_armsolver.cpp	02:6
+1-9	383	changed	src/d_protocol.cpp	05:2 06:1
+1-9	347	new	wadsrc/static/zscript/rs_chasebrain.zs	09:1
+1-9	338	new	src/playsim/p_vrghost.cpp	02:1
+1-9	334	new	src/playsim/p_vrhand.cpp	03:2 04:2 06:4 07:1
+1-9	308	new	src/playsim/p_vrreplay.cpp	01:4 02:1
+1-9	285	new	src/common/rendering/stereo3d/openxr/oxr_loader.cpp	01:2
+1-9	280	new	wadsrc/static/zscript/otherplayertags.zs	06:2
+1-9	256	new	src/playsim/p_vrsynclog.cpp	01:4 05:1
+1-9	256	new	src/common/engine/i_upnp.cpp	05:2
+1-9	253	new	wadsrc/static/shaders/glsl/terrain.fp	09:1
+1-9	251	new	src/gamedata/edf_load.cpp	06:1 09:2
+1-9	250	new	wadsrc/static/zscript/rs_laser.zs	01:1
+1-9	230	new	src/gamedata/emapinfo.cpp	09:1
+1-9	192	new	src/playsim/p_vrtelemetry.cpp	01:2
+1-9	190	changed	src/d_protocol.h	05:7 06:1
+1-9	175	new	src/rendering/gl/stereo3d/gl_openvr.h	01:1
+1-9	174	new	src/sound/rs_vrsound.cpp	09:1
+1-9	171	new	src/playsim/p_guard.h	04:1
+1-9	162	new	src/rendering/gl/stereo3d/LSMatrix.h	01:2
+1-9	155	new	src/menu/profiledef.cpp	03:1 04:1
+1-9	147	new	src/common/rendering/vulkan/stereo3d/vk_openxr_handtracking.cpp	01:4 03:2
+1-9	123	changed	src/common/engine/i_net.h	05:1
+1-9	122	new	src/playsim/p_vrgunfit.cpp	03:2 07:1
+1-9	100	new	src/playsim/p_vrhand.h	03:1 05:1 06:1
+1-9	95	changed	src/d_netinfo.cpp	01:1 02:3 03:3 04:1 05:3 06:4 07:1 08:1
+1-9	94	new	src/playsim/p_vrtorso.h	-
+1-9	87	new	wadsrc/static/vrhandcurl.txt	02:2 03:1 07:1
+1-9	86	new	wadsrc/static/eternity/base/compatibility.edf	-
+1-9	85	new	src/r_data/vr_handpose.h	-
+1-9	84	new	src/r_data/vr_posebench.h	-
+1-9	81	new	src/r_data/model_jointdrive.h	02:1
+1-9	80	new	wadsrc/static/eternity/base/items.edf	-
+1-9	74	new	wadsrc/static/eternity/base/misc.edf	-
+1-9	71	new	src/playsim/p_vrgunseat.h	03:1
+1-9	70	new	src/r_data/vr_armsolver.h	-
+1-9	68	new	src/playsim/p_vrtoolkit.h	-
+1-9	68	new	src/common/engine/i_solarxr.h	-
+1-9	66	new	wadsrc/static/eternity/base/sprites.edf	-
+1-9	66	new	src/common/engine/i_wsclient.h	-
+1-9	64	new	src/r_data/vr_weight.h	03:1
+1-9	63	new	src/common/rendering/hwrenderer/data/hw_terrain.h	-
+1-9	62	new	src/common/rendering/stereo3d/openxr/oxr_procs.h	-
+1-9	61	new	wadsrc/static/eternity/base/heretic/effects.edf	-
+1-9	61	new	src/r_data/vr_qvrhands.h	-
+1-9	61	new	src/gamedata/edf_translate.h	-
+1-9	61	new	src/common/rendering/stereo3d/openxr/oxr_loader.h	-
+1-9	53	new	wadsrc/static/zscript/rs_held.zs	03:1
+1-9	53	new	wadsrc/static/eternity/base/player.edf	-
+1-9	47	new	wadsrc/static/eternity/base/fonts.edf	-
+1-9	46	new	src/playsim/p_vrreplay.h	-
+1-9	42	new	src/common/engine/i_netfiles.h	-
+1-9	40	new	src/playsim/p_vrslots.h	-
+1-9	39	new	src/sound/rs_vrsound.h	-
+1-9	37	new	src/playsim/p_vrgunfit.h	06:1
+1-9	37	new	src/common/rendering/vulkan/stereo3d/vk_openxr_handtracking.h	-
+1-9	35	new	src/r_data/vr_grasp.h	-
+1-9	32	new	wadsrc/static/zscript/rs_vrsound.zs	-
+1-9	32	new	src/rslw/rslw_physics.h	-
+1-9	31	new	src/playsim/p_vrtelemetry.h	-
+1-9	30	new	wadsrc/static/eternity/base/root.edf	-
+1-9	29	new	wadsrc/static/zscript/vr_stabilizesync.zs	01:1
+1-9	27	changed	src/gamedata/p_terrain.cpp	-
+1-9	22	new	src/rendering/hwrenderer/scene/rs_held.h	-
+1-9	22	new	src/menu/profiledef.h	-
+1-9	21	new	src/common/audio/sound/i_voice.h	-
+1-9	20	changed	src/d_net.h	-
+1-9	16	new	src/rslw/rslw_simphys.h	09:1
+1-9	9	changed	src/common/rendering/gl/gl_stereo3d.cpp	-
+1-9	9	new	wadsrc/static/eternity/base/doom/effects.edf	-
+1-9	8	new	wadsrc/static/eternity/base/ORIGIN.txt	-
+1-9	6	new	src/playsim/p_vrghost.h	-
+1-9	6	new	src/common/engine/i_upnp.h	-
+1-9	5	new	wadsrc/static/graphics/vrcontrollers/ATTRIBUTION_META.txt	-
+1-9	5	changed	src/gamedata/p_terrain.h	-
+1-9	4	new	src/openvr_include.h	-
+1-9	3	new	src/playsim/p_vrsynclog.h	-
+1-9	1	changed	src/d_netinf.h	-
+1-9	0	new	wadsrc/static/graphics/vrcontrollers/touch_right.png	-
+1-9	0	new	wadsrc/static/graphics/vrcontrollers/touch_left.png	-
+1-9 (file not named)	5185	new	src/utility/data/xg.h	-
+1-9 (file not named)	4177	new	wadsrc/static/eternity/base/doom/frames.edf	-
+1-9 (file not named)	3273	new	wadsrc/static/eternity/base/doom/things.edf	-
+1-9 (file not named)	599	new	wadsrc/static/eternity/base/sounds.edf	-
+1-9 (file not named)	572	new	wadsrc/static/eternity/base/things.edf	-
+1-9 (file not named)	513	new	src/rslw/rslw_simphys_core.cpp	-
+1-9 (file not named)	465	new	wadsrc/static/eternity/base/doom/player.edf	-
+1-9 (file not named)	464	new	src/rslw/rslw_physics_core.cpp	-
+1-9 (file not named)	446	new	wadsrc/static/eternity/base/doom/items.edf	-
+1-9 (file not named)	415	new	src/r_data/model_jointdrive_math.h	-
+1-9 (file not named)	395	new	wadsrc/static/eternity/base/doom/sprites.edf	-
+1-9 (file not named)	393	new	src/r_data/vr_avatar.h	-
+1-9 (file not named)	362	new	src/r_data/vr_bodyinfer.h	-
+1-9 (file not named)	317	new	src/r_data/vr_rig.h	-
+1-9 (file not named)	304	new	src/rslw/rslw_simphys.cpp	-
+1-9 (file not named)	300	new	src/playsim/p_beamoutline.h	-
+1-9 (file not named)	290	new	src/common/platform/win32/i_openXR.cpp	-
+1-9 (file not named)	289	new	src/r_data/vr_body.h	-
+1-9 (file not named)	264	new	src/common/engine/i_wsclient.cpp	-
+1-9 (file not named)	256	new	wadsrc/static/eternity/base/doom/fonts.edf	-
+1-9 (file not named)	250	new	src/r_data/vr_armik.h	-
+1-9 (file not named)	248	new	wadsrc/static/eternity/base/doom/sounds.edf	-
+1-9 (file not named)	213	new	src/playsim/p_floorregion.h	-
+1-9 (file not named)	198	new	src/common/audio/sound/i_voice.cpp	-
+1-9 (file not named)	178	new	src/r_data/model_handdrive.h	-
+1-9 (file not named)	163	new	wadsrc/static/eternity/base/frames.edf	-
+1-9 (file not named)	157	new	wadsrc/static/zscript/actors/standalone/stockstandins.zs	-
+1-9 (file not named)	146	new	src/common/rendering/hwrenderer/data/hw_terraincore.h	-
+1-9 (file not named)	138	new	src/playsim/p_vrdemo.h	-
+1-9 (file not named)	137	new	wadsrc/static/eternity/base/cast.edf	-
+1-9 (file not named)	137	new	src/rslw/rslw_physics_core.h	-
+1-9 (file not named)	135	new	wadsrc/static/eternity/base/terrain.edf	-
+1-9 (file not named)	129	new	src/rslw/rslw_simphys_core.h	-
+1-9 (file not named)	118	new	src/playsim/p_vrgear.h	-
+1-9 (file not named)	104	new	src/gl/stereo3d/gl_openxrdevice.h	-
+1-9 (file not named)	102	new	src/playsim/p_vrgrab.h	-
