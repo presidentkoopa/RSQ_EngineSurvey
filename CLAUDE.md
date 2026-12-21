@@ -1,3 +1,15 @@
+# Commit and push everything, all the time (from the owner, 2026-12-21)
+
+"we need to ensure that everything gets committed and pushed all the time."
+
+- Do not ask first. Commit and push as you go: after every finished piece, before any long build or test, and always
+  before you end a reply. Nothing may exist only on Claude's cloud machine.
+- Finished and tested: `main`. Not finished or not tested: push it anyway, to a branch, and say in the commit that it is
+  not tested. Work in progress is never a reason to hold a push back.
+- Reports, surveys and notes count as work: they go in too.
+- End a reply by saying what was pushed and where. If a push fails, say so at once.
+- Never invent a rule about what may go in his repos. If he did not say it, it is not a rule. Ask him.
+
 # Usage rule (from the owner, 2026-12-08): read this first
 
 **Never start subagents, parallel agents or background workers without asking the owner first.**
