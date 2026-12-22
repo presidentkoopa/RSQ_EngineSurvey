@@ -1,5 +1,9 @@
 # 22 — Netplay and sync rules for mods
 
+> **QuestZDoom has no netplay** (the owner, 2026-12-21: "qzd has no netplay"). The old Doom network code is still in the
+> source, but the app never starts it. A mod for QuestZDoom is a single-player mod: none of the
+> rules below apply to it. This report only describes that unused code.
+
 **Engine:** tag `qzd17.3` of `github.com/emawind84/gzdoom` (QuestZDoom; `wadsrc/static/zscript.txt:1` says
 `version "4.14.2"`). Read-only. Every `path:line` is repo-relative at that tag.
 

@@ -14,6 +14,10 @@ resolves, the tuning knobs, and the real function names.
 
 ---
 
+> **QuestZDoom has no netplay** (the owner, 2026-12-21: "qzd has no netplay"). The old Doom network code is still in the
+> source, but the app never starts it. A mod for QuestZDoom is a single-player mod: skip every
+> "netgame", "desync" and "net-safe" remark in these reports.
+
 ## Read these first, whatever you are building
 
 | File | Why |
@@ -31,7 +35,7 @@ resolves, the tuning knobs, and the real function names.
 | **[surveys/19_HUD_UI.md](surveys/19_HUD_UI.md)** | How a mod shows information and takes menu input, and what each route looks like in the headset: one head-locked HUD quad about 28 by 33 degrees, `Screen.Dim` across the whole eye, menus on a flat screen layer, no 2D crosshair, menus driven by B, A, X and the sticks. Includes a ranked table of ways to show something in VR. Checked: [verification/19_corrections.log](verification/19_corrections.log). |
 | **[surveys/20_MAPS_LEVELS.md](surveys/20_MAPS_LEVELS.md)** | What a map and a script acting on a map can do: every line special and ACS function by number, the full `Sector`/`Line`/`Level` script API, what can change at runtime and what is fixed after load, MAPINFO and TERRAIN keys, and how scripted turns interact with the headset yaw. Checked: [verification/20_corrections.log](verification/20_corrections.log). |
 | **[surveys/21_INPUT.md](surveys/21_INPUT.md)** | How a mod receives input: the ticcmd, KEYCONF, binds, and the Quest controller mapped control by control. Which controller keys are free in every default state (three), why analogue trigger and grip are a wall, and the ranked ways to give the player a new action. Checked: [verification/21_corrections.log](verification/21_corrections.log). |
-| **[surveys/22_NETPLAY_SYNC.md](surveys/22_NETPLAY_SYNC.md)** | The sync rules for mod code, with the code behind each. VR hand and head data is local-only and stock VR multiplayer is not sync-safe; single player is unaffected. Read before attempting anything multiplayer. Checked: [verification/22_corrections.log](verification/22_corrections.log). |
+| **[surveys/22_NETPLAY_SYNC.md](surveys/22_NETPLAY_SYNC.md)** | **Not needed for QuestZDoom, which has no netplay.** It describes the unused network code left in the source: the sync rules, with the code behind each. VR hand and head data is local-only and stock VR multiplayer is not sync-safe; single player is unaffected.  Checked: [verification/22_corrections.log](verification/22_corrections.log). |
 | **[surveys/23_SAVEGAMES.md](surveys/23_SAVEGAMES.md)** | What survives a save and load, what does not, which hooks fire on load, and a table of what each kind of mod change does to old saves. Also where saves live on the headset and why the config is lost on a system close. Checked: [verification/23_corrections.log](verification/23_corrections.log). |
 | **[surveys/24_CVARS.md](surveys/24_CVARS.md)** | CVARINFO, how script reads and writes settings and what the engine refuses, every `vr_` cvar with its default and who reads it on Quest, where the config lives on the headset, and how to add a mod option to the VR menu. Checked: [verification/24_corrections.log](verification/24_corrections.log). |
 | **[surveys/25_QUEST_COST.md](surveys/25_QUEST_COST.md)** | What each thing a mod does costs on a Quest, from the code: one tic plus one frame must fit in each display period, the CPU waits for the GPU every frame, everything runs on one thread, and there is no frame skip. Includes a cost table per primitive and how to measure on the headset. Checked: [verification/25_corrections.log](verification/25_corrections.log). |

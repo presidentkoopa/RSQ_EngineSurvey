@@ -1,5 +1,9 @@
 # VR melee on stock QuestZDoom 17.3
 
+> **QuestZDoom has no netplay** (the owner, 2026-12-21: "qzd has no netplay"). The old Doom network code is still in the
+> source, but the app never starts it. A mod for QuestZDoom is a single-player mod: skip every
+> netplay warning and netplay recipe in this file.
+
 **A reference for a ZScript programmer.** What the machine gives you, and what three shipping
 systems already do with it.
 

@@ -1,5 +1,9 @@
 # Baseline facts — verified by hand before the topic surveys
 
+> **QuestZDoom has no netplay** (the owner, 2026-12-21: "qzd has no netplay"). The old Doom network code is still in the
+> source, but the app never starts it. A mod for QuestZDoom is a single-player mod: skip every
+> "netgame", "desync" and "net-safe" remark in these reports.
+
 **Re-checked on 2026-12-08 against both source trees** (the engine repo and the Quest wrapper repo). The
 Quest native VR layer is in the wrapper repo; its paths carry the `QuestZDoom:` prefix (see below).
 
