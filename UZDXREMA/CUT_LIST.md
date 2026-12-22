@@ -31,7 +31,7 @@ Each cut would be its own change: build it, boot it, run the netplay tests, then
 | **AF** | Memory pools for things in the game (`sim_slabs`) | 444 lines, and up to 512 MB of memory back | Timed on your PC: no gain. Marked "stay off", then turned on in a clean-up |
 | **AG** | Skipping things at rest, wall boxes, portal lists that did not change | About 1,300 lines | Correct, and next to no gain on your maps. **Leave `sim_portallinks` out of this** until it is timed on Heartland |
 | **AH** | The recorder that asked which monsters could think at the same time | 824 lines and about 60 hooks | It answered (58 to 69% of the time on Abandon). The answer is saved |
-| **AI** | The 23 good ones, **as switches**. What they do stays, for good | 23 settings and the old way behind each | Fewer settings, and two PCs can no longer differ. Do it after one pass on the Ledge, all on against all off |
+| **AI** | The 23 good ones, **as switches**. What they do stays, for good | 23 settings and the old way behind each. Two of them (`sim_txdice`, `sim_portalplanecheck`) went on 2026-12-21 with fix 48 | Fewer settings, and two PCs can no longer differ. Do it after one pass on the Ledge, all on against all off |
 
 ## 2. Easy: clutter in the repo, not in the engine
 

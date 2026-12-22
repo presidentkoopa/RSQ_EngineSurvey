@@ -295,9 +295,15 @@ seconds (`:5586`). It can give up for good (`06`, 2.2), and it can bring the nex
 
 After a load, each PC sends its own settings again where they differ (`src/g_game.cpp:3021`).
 
-**A hole for a bad host.** A hostile host could write a file where he should not on a guest's PC, because a name he sends was not
-checked. The fix is written (2026-12-21) and in testing. The details are left out here until everybody has it. Until then, join only
-people you trust.
+**A hole for a bad host. Fixed 2026-12-21 (`FIX_LIST.md`, 5): the name the host sends is no longer used, and the size is capped.** What it was:
+the guest writes the snapshot under a name the host sends (`src/d_net.cpp:5954`, `:5978`). The name is
+only put behind the save folder (`src/common/menu/savegamemanager.cpp:691-698`). Nothing removes `..`, so a hostile host can write
+anywhere the guest's account can. The host also chooses the contents, and the ending: `.zds` is added only when the name has none
+(`src/common/utility/cmdlib.cpp:271-283`). So he can leave a program where Windows starts it. It works from the moment the guest is let
+into the lobby, before any game (`src/common/engine/i_net.cpp:1957-1961`). Only the host can do it, not another guest (`src/d_net.cpp:5947`).
+
+The load command has the same shape (`src/d_net.cpp:4905-4909`). `netplay_load` does check for this (`:6021`); the network side does not.
+Stock takes only the plain file name out of the one path it gets from the network (`src/d_net.cpp:4503`); the same call would close this. A public server list makes it worth closing first.
 
 ---
 

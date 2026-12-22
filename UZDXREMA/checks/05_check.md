@@ -37,7 +37,7 @@ Second reader, 2026-12-21, on engine `1f598f452a`. Nothing was built or run. Eve
 | Section 7, item 4 | - | New: a mod loaded as a folder is not offered to guests, and nothing says so (`d_net.cpp:2963-2965`) |
 | Section 9 | - | New: a late joiner also sets off R0 |
 | Section 10 | "It can give up for good" | Also: it can bring the next fault with it |
-| Section 10.2 | - | Reworded. The details wait for the fix |
+| Section 10.2 | A hostile host could write a file elsewhere | Also: he picks the contents and the ending; it works from the lobby; only the host can do it; stock already has the call that would close it |
 | "Nothing tests" | - | Added: death and return, a repair and a late joiner, each with monsters on |
 | Section 23, item 2 | Host chooses where a file lands | Host can put any file anywhere; of everything here it can do the most harm |
 | Not settled | - | Added: does the hole in 10.2 work as read? |
@@ -46,7 +46,8 @@ Second reader, 2026-12-21, on engine `1f598f452a`. Nothing was built or run. Eve
 
 - **"Anyone who can reach the host can download his mods, password or not."** Followed the file server from the socket to the send. It never
   asks for the password or who you are (`i_netfiles.cpp:170-210`).
-- **The hostile-host hole.** Could not be talked away. The details wait for the fix.
+- **The hostile-host hole.** Looked for anything that cleans the name: the receive code, the save folder helper, the ending helper, the file
+  writer. None removes `..`. Looked for a guest doing it to another guest: refused, host only (`d_net.cpp:5947`).
 - **The main game file is never offered.** Read the filter (`d_net.cpp:2944-2970`). It skips the main game file and everything in the engine's folder.
 - **`-netmode` does nothing.** Searched every reader. There is none.
 - **VR fields go out only as commands.** Read the packing and the unpacking side by side (`d_protocol.cpp`). Order and sizes match for hands, buttons and head.
