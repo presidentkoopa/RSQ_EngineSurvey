@@ -507,10 +507,8 @@ The companion follows and nothing else. Theirs fight (three-round bursts, strafi
 from a Cyberdemon, Mastermind, Baron or Mancubus inside 500 units (`:511`), hand the player a clip when he is low
 (`:406`), talk, come in six weapon kinds, and can be told to hold a spot. None of that is in Test 1.
 
-### B.4 What to take from it
+### B.4 Nothing is taken from it
 
-- The numbers its players are used to: it stands 4.4 m off or more, and gives up walking at 23.5 m.
-- Use on the marine means something. Theirs swaps actors to do it; ours should toggle a mode on the same actor.
-- Nothing in its navigation is worth having. The one idea it does have, "when lost, arrive beside him", is the
-  companion's last rung already, done at once and placed on purpose.
-
+The owner, 05:06: "we want our own fucking companiuon". Nothing in Brutal Doom's marines goes into the companion: no
+code, no numbers, no behaviour. The companion's design comes from the survey, the rig and the report above. This
+appendix is a comparison and nothing more.
