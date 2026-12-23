@@ -23,6 +23,7 @@ the mod. Nothing here was written into any mod's tree — these are recommendati
 | [12_COMPANION_PRIOR_ART.md](12_COMPANION_PRIOR_ART.md) | The research lane's answer to that brief: ten changes to the design, the evidence, a numbers table; with the build lane's reading as an appendix |
 | [13_GLOWSPOTS.md](13_GLOWSPOTS.md) | What the old DXR engine's `wg_type` shapes and GlowSpots were, why they do not run on stock QZD, what does, and the light that walks to the exit |
 | [14_COMPANION_IDEAS.md](14_COMPANION_IDEAS.md) | Brainstorm with the owner: gestures, missions both ways, hand-to-hand, trust, the break room, animation, its own bullet time. Ideas only. §0a: what the series already has, read from code: the break room (Arcade Systems) and a second companion (the Beacon's marine in Gadgets) |
+| [COMPANION_ANIMATION_BRIEF.md](COMPANION_ANIMATION_BRIEF.md) | Questions for a research lane: motion capture the companion may ship, which clips for which move, and how to seat them on a body of fifteen rigid pieces whose limbs are solved |
 
 ---
 
