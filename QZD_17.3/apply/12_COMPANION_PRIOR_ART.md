@@ -455,3 +455,62 @@ Thirty years of shipped companions say the build's big bets are right (follow th
 The MBF, `ScriptedMarine`, Left 4 Dead and Ellie rows of §4 have no "build today" value: nothing of theirs is in the
 build yet.
 
+---
+
+## Appendix B. Brutal Doom 22's helper marines, read from the pack (2026-12-23 05:15)
+
+The owner, 05:01: "look in e:\doomwork bd22testv6 and find out how it's helper marines are dumber than ours." The
+report above could not read Brutal Doom's source (§5). This appendix does.
+
+**Source.** His own `E:\DOOMWork\1.00_brutal22test6.pk3` (159,501,678 bytes, md5 `57a61814fe96cfc20043f370eeace023`), not
+in any repo: `actors/PlayerClasses/Marines.dec` (the rifle marine and its "pathfinder") and `src/AllySpawn.acs`. The
+shotgun, chaingun, plasma, rocket and BFG marines, the dog and the sentry bot each have their own copy of the same
+pattern and were not read line by line. **Read only. Nothing was run, and nothing is copied: no licence was found.**
+
+### B.1 What its "path finding" is
+
+There is none. The actor named `Marine1Pathfinder` (`Marines.dec:1712-1773`) is an invisible ghost:
+
+| | |
+|---|---|
+| What starts it | the marine cannot see the player, has made a burst of about a hundred chase steps in one tic (`:313`), and is still farther than 800 units, 23.5 m (`:317-318`). The marine then deletes itself and spawns the ghost (`:328`) |
+| What the ghost is | `+NOCLIP`, not shootable, radius 32, speed 20, step height 1200 and drop height 1200 |
+| What it does | runs the ordinary monster chase at the player, through walls |
+| How it ends | inside 150 units (4.4 m) it turns clipping back on, nudges itself forward, and if it moved it spawns a **new** `Marine_Rifle` on the spot with a teleport flash. If it did not move it goes back to flying |
+
+So it is a teleport that takes a few seconds and arrives wherever the ghost happened to be when it came into range:
+in front of the player as easily as behind. The marine that arrives is a new actor; whatever the old one was (hurt,
+mid-fight) is gone, and it arrives at full health (`Health 100`, `:116`).
+
+There is also an ACS script actually named "PathFinder" (`src/AllySpawn.acs:149-162`). It sets the caller's position
+to the player's, less 32 units on each axis, with no test of the spot. No actor in the files read calls it.
+
+### B.2 Line by line against the companion
+
+| | Brutal Doom 22 (test 6) | RSQ Companion (Test 1) |
+|---|---|---|
+| Following | The monster chase aimed at the player. To make the engine chase *him*, the script switches the marine's `FRIENDLY` flag off and on every cycle (`:234`, `:262`, `:302`, and thirty more) | His own trail of positions, walked in order; a straight walk only when the floor between is checked |
+| When he turns a corner | It has no memory of where he went. It loses sight, bursts, and past 800 units becomes the ghost | It walks the corner he walked |
+| Its box | Radius 12, height 52; climbs steps of 52 and will not drop more than 52 (`:110-113`, `:162-163`). The player is 16, 56, steps of 24, drops anything | The player's own box and step, read from his pawn |
+| Doors | The `Monster` bundle (`:119`): it bumps doors open the way a monster does, and trips whatever lines a monster can | One function; doors and lifts that repeat only; a guard refuses anything else it touches |
+| Locked doors | A monster cannot open one. The ghost is the answer | Opened in his name when he holds the key; refused when he does not (rig, 3 of 3) |
+| Lifts, teleporters | Whatever the monster chase stumbles into | Rides a working lift; follows through a teleporter (rig) |
+| Catching up | The ghost, above: seconds late, anywhere within 4.4 m, with a flash | At once, beside him, behind him first; 3 times in 24 map-minutes on the rig |
+| A new map | `SpawnForced` at his position plus 32 on each axis, no test of the spot (`AllySpawn.acs:53`) | A ring of tested spots, his own spot as the last resort |
+| Use | Replaces the marine with a different "guarding" actor (`:186`) | Not built (planned: stay or follow, same actor) |
+| Standing off | Waits inside 150 to 300 units, 4.4 to 8.8 m (`:240`, `:265`, `:355`) | Stops at 2.35 m, steps back inside 1.18 m |
+| Dying | Dies for good. A second ghost then has to chase the player to take one off his ally count | Cannot die; DOWN is planned |
+
+### B.3 Where Brutal Doom's marines are ahead today
+
+The companion follows and nothing else. Theirs fight (three-round bursts, strafing while firing, `:420-505`), back away
+from a Cyberdemon, Mastermind, Baron or Mancubus inside 500 units (`:511`), hand the player a clip when he is low
+(`:406`), talk, come in six weapon kinds, and can be told to hold a spot. None of that is in Test 1.
+
+### B.4 What to take from it
+
+- The numbers its players are used to: it stands 4.4 m off or more, and gives up walking at 23.5 m.
+- Use on the marine means something. Theirs swaps actors to do it; ours should toggle a mode on the same actor.
+- Nothing in its navigation is worth having. The one idea it does have, "when lost, arrive beside him", is the
+  companion's last rung already, done at once and placed on purpose.
+
