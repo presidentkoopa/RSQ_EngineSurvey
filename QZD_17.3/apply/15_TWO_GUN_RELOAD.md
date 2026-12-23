@@ -8,7 +8,7 @@ Two guns can both be reloaded by hand on stock QuestZDoom 17.3, with no engine c
 
 The kit already has every one of those moves, for one gun and a free hand. With two guns out it refuses them all for one reason: it counts the other hand as a hand only when that hand is empty (`forge2/kit/gun.zs:199`, `:213`). Lifting that is the job. The engine does not stand in the way of it.
 
-Nothing here was run. Every engine claim comes from reading the source at tag `qzd17.3`, and the kit and BD Reloaded claims from reading their code. Kit line numbers are Forge2 at commit `b332159`.
+Nothing here was run. Every engine claim comes from reading the source at tag `qzd17.3`, and the kit and BD Reloaded claims from reading their code. The kit was being changed while this was written, so its line numbers are pinned: they are Forge2 at commit `b332159`.
 
 ### What it feels like with two pistols
 
@@ -296,7 +296,7 @@ Only the head and two hands are tracked, so the hip belongs to a body that is wo
 | Pump shotgun: tube of 7 through a port (`shotgun.py:132-133`) | Nothing to take out | Hip, close: shells are in the hand, as many as his Shells setting gives (`gun.zs:559-562`). Touch the port and one goes in. Lift away and touch again (`gun.zs:568-577`) | Hand on the pump, no button, back and forward (`gun.zs:255-262`, `:305-306`). The one-hand snap and the toss stay |
 | Super shotgun: breaks open, 2 shells (`ssg.py:107-108`) | Hand on the barrels, close, pull down 5.5 cm: it opens and the empties fly out (`gun.zs:390-393`, `:406`). Or snap the gun down (`gun.zs:396`) | Hip, close: the missing shells are in the hand (`gun.zs:423-426`). Bring them to the breech (`gun.zs:431-434`) | Hand on the forend, close: it shuts (`gun.zs:398`). Or snap the gun up (`gun.zs:397`) |
 | Rocket launcher: drum of 5 from behind (`rocket.py:155`) | Nothing to take out | Hip, close: a rocket is in the hand. Touch it to the back of the drum, one a touch (`gun.zs:559-577`) | No part to work. It chambers by itself (`gun.zs:575`) |
-| BFG: the plasma rifle’s cell, two shots (`bfg_new.py:43`) | As the plasma rifle | As the plasma rifle. The hand shows the plasma rifle’s cell (`gun.zs:149-151`) | As the plasma rifle |
+| BFG: the plasma rifle’s cell, two shots (`bfg_new.py:43`) | The reload button lets the cell go early, and a spent one falls out by itself after its last shot (`CellOut`, `SpentCell`: `gun.zs:559-560`, `:684-704`, `:754` at commit `c61dafd`). No hand is needed for it | It loads as shells do, not as a magazine. Hip, close: one cell is in the hand, shown as the plasma rifle’s (`gun.zs:149-151`). Touch it to the port and it goes in whole, two shots. A new one is not taken while the old one is in (`gun.zs:561-574` at `c61dafd`) | No part to work |
 
 The rocket launcher and the BFG reload only when he switches that on for them (`rocket_new.py:24`, `bfg_new.py:43`). Until then they shoot from what he carries.
 
