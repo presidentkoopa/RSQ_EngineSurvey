@@ -20,6 +20,7 @@ the mod. Nothing here was written into any mod's tree — these are recommendati
 | [11_COMPANION.md](11_COMPANION.md) | A second marine: an objective system, a nav mesh library and RSQ Avatar read against the engine; what "reliable across any map" takes. For a mod that does not exist yet (2026-12-23) |
 | [COMPANION_HANDOFF.md](COMPANION_HANDOFF.md) | The build brief for that companion, stage by stage, for a lane starting cold |
 | [COMPANION_RESEARCH_BRIEF.md](COMPANION_RESEARCH_BRIEF.md) | What a research lane should find out about FPS companions (Doom prior art, the known pitfalls, VR presence), and what the build needs from the owner |
+| [12_COMPANION_PRIOR_ART.md](12_COMPANION_PRIOR_ART.md) | The research lane's answer to that brief: ten changes to the design, the evidence, a numbers table; with the build lane's reading as an appendix |
 | [13_GLOWSPOTS.md](13_GLOWSPOTS.md) | What the old DXR engine's `wg_type` shapes and GlowSpots were, why they do not run on stock QZD, what does, and the light that walks to the exit |
 
 ---
