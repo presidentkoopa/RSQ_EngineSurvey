@@ -17,6 +17,8 @@ the mod. Nothing here was written into any mod's tree — these are recommendati
 | [05_SLOWMO.md](05_SLOWMO.md) | The clock checked against `10_TIME` |
 | [06_RIG_AND_LASER.md](06_RIG_AND_LASER.md) | TacticalRig holsters and LaserSight |
 | [07_WHEEL.md](07_WHEEL.md) | The weapon wheel |
+| [11_COMPANION.md](11_COMPANION.md) | A second marine: an objective system, a nav mesh library and RSQ Avatar read against the engine; what "reliable across any map" takes. For a mod that does not exist yet (2026-12-23) |
+| [COMPANION_HANDOFF.md](COMPANION_HANDOFF.md) | The build brief for that companion, stage by stage, for a lane starting cold |
 
 ---
 
