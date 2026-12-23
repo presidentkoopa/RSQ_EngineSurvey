@@ -1,6 +1,6 @@
 # 12 — THE COMPANION: prior art, pitfalls and pro tips
 
-> **Where this came from.** The answer to [`COMPANION_RESEARCH_BRIEF.md`](COMPANION_RESEARCH_BRIEF.md), written by a
+> **Where this came from.** The answer to the research brief (RSQ_UBQSeries [`Companion/docs/RESEARCH_BRIEF.md`](https://github.com/presidentkoopa/RSQ_UBQSeries/blob/main/Companion/docs/RESEARCH_BRIEF.md)), written by a
 > research lane and handed to the build lane by the owner as a paste on 2026-12-23 04:36. Everything down to "Appendix A"
 > is as received, unedited. Appendix A is the build lane's reading of it. The build lane did not check its sources.
 

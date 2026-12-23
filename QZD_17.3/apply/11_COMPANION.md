@@ -6,7 +6,7 @@ Avatar), and what would make it "someone i expect to be reliable across any map"
 
 **Status.** Research, then eight of its open questions run on the rig the same night (§7a). No pack exists. The
 text below is as first written, **nothing compiled, nothing run**, except where a line says "measured". No file in
-any existing mod was changed. The build plan for a lane is in [`COMPANION_HANDOFF.md`](COMPANION_HANDOFF.md).
+any existing mod was changed. The build plan for a lane is in RSQ_UBQSeries [`Companion/docs/BUILD_BRIEF.md`](https://github.com/presidentkoopa/RSQ_UBQSeries/blob/main/Companion/docs/BUILD_BRIEF.md).
 
 **Target (owner, 2026-12-23).** "QZD for now." "target pcvr i9 9900kf 3080ti." So: stock QuestZDoom 17.3,
 the PC build on SteamVR, ZScript and lumps only.
@@ -442,5 +442,5 @@ N10 and N11 were not run.
 
 ## 8. Order of work
 
-In [`COMPANION_HANDOFF.md`](COMPANION_HANDOFF.md): follow first (trail, ladder, rules), measured on every
+In RSQ_UBQSeries [`Companion/docs/BUILD_BRIEF.md`](https://github.com/presidentkoopa/RSQ_UBQSeries/blob/main/Companion/docs/BUILD_BRIEF.md): follow first (trail, ladder, rules), measured on every
 map to hand; then the line graph and links; then fighting; then leading to VUOS goals; then the Avatar body.
