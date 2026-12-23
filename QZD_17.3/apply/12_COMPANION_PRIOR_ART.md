@@ -507,8 +507,25 @@ The companion follows and nothing else. Theirs fight (three-round bursts, strafi
 from a Cyberdemon, Mastermind, Baron or Mancubus inside 500 units (`:511`), hand the player a clip when he is low
 (`:406`), talk, come in six weapon kinds, and can be told to hold a spot. None of that is in Test 1.
 
-### B.4 Nothing is taken from it
+### B.4 What it is onto, and how the companion goes past it
 
-The owner, 05:06: "we want our own fucking companiuon". Nothing in Brutal Doom's marines goes into the companion: no
-code, no numbers, no behaviour. The companion's design comes from the survey, the rig and the report above. This
-appendix is a comparison and nothing more.
+The owner, 05:06: "we want our own fucking companiuon". 05:16: "we aren't taking from brutal doom but if it's on to
+something we aren't we want to be onto it more than they are, that's how being the best happens."
+
+So: no code and no numbers from it. Each idea below is one Brutal Doom has and Test 1 does not. "Theirs" is read from
+`Marines.dec` and `CapturedMarine.dec`. "Ours" is a proposal for the owner, not built, not tested.
+
+| The idea | How theirs does it | How ours goes past it | Stage |
+|---|---|---|---|
+| It fights beside you | Fixed three-round bursts at whatever the monster chase picked. No test of the firing line was found in the rifle marine's script. Your bullets do it no harm (damage types zeroed, `:147-167`) but it is still shootable, so it stops them | A trace before every shot, no splash near you, your target first, it does not take your kill. It is not shootable, so your shots already pass through it | 3 |
+| It knows what is too big | Backs off from four monsters by class name (`:511` and the lines above it). Any monster mod breaks the list | Judges by what the thing is (health, the damage it has just done), so it works on any mod's monsters | 3 |
+| It looks after you | Drops a rifle clip when you hold under 30 (`Waits3`, `:406`). One ammo type, its own mod's | Reads the weapon in your hand and your health, on any weapon set; calls out before you run dry | 3-4 |
+| It talks | A random line while waiting, one when it attacks | Lines tied to what just happened (the bark table in §3 above), with a quiet rule so it never chatters | 3 |
+| You can give it an order | Use swaps it for a second, frozen actor (`RifleMarineGuarding`, speed 0, `:186`) and back | One actor, one mode. In VR you have hands: Use for stay or follow, and pointing at a spot to send it there | 2-3 |
+| It looks alive while waiting | Turns to a random angle every half second or so (`Waits2`) | A 3D body with a head and hands that look at what you look at and at what is coming (Avatar, Stage 5). Nothing in Doom does this | 5 |
+| You find it | Captured marines are placed in the map in place of the blur sphere; free one and it joins (`CapturedMarine.dec`) | You and it rescue each other: DOWN and revive, both ways (the owner's own idea, 03:40) | 3 |
+| It comes with you to the next map | A count kept in your inventory; fresh marines are spawned on you at map start | The same marine every map, already in Test 1 | done |
+| It is never left behind | The no-clip ghost (B.1) | The trail, then a catch-up you do not see happen (change 1 in the report) | 1-2 |
+
+**What nobody has, theirs included:** it walks the way you walked; it opens a locked door with your key; it leads you
+to the objective when you are lost (VUOS, Stage 4); and it has a real body in VR.
