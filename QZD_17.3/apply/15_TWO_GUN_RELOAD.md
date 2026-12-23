@@ -256,6 +256,16 @@ The rule is narrow on purpose. With a free hand the trigger has nothing else to 
 - **Use:** works for either hand as it stands.
 - **Grip:** the off hand’s grip can be read (keys 443 and 436, `forge2/kit/extras.zs:280-286`), and every press of it with the hands together starts the engine’s hold. Build steps 3 to 5 make that harmless on PC. The main hand’s grip sends no key while it is the shift for the second button set (`gl_openvr.cpp:1631-1634`), so the main hand grabs with its trigger whatever the setting.
 
+**On his own buttons.** His layout is RSQoopaControls, read from `RSQ_UBQSeries/design/controls/CONTROLS.md` at commit `90b7b42`. The reload rebinds nothing and adds no button.
+
+| What the hand does | His button | Why |
+| --- | --- | --- |
+| The left hand closes, working on the right gun | Left trigger | It is off-hand fire (`CONTROLS.md:107`), which the kit reads as the grab |
+| The right hand closes, working on the left gun | Right trigger | It is main-hand fire (`CONTROLS.md:121`) |
+| A magazine is let go with no hand on it | Right grip + right stick down | His “reload both guns / drop mag (one gun)” (`CONTROLS.md:124`). Not needed once a hand can pull the magazine. It stays |
+| Left grip | Not used by the reload | It is the series’ grab: the Rig’s holsters, the flare at the hip, the headlock, Distance Grab (`CONTROLS.md:108`, `:149`; `F1_CORE.md:20`, `:39`). At the hip it would holster the gun or draw a flare, and with the hands together it starts the engine’s hold. So the two-gun grab stays on the trigger |
+| Right grip | Cannot be a grab | It is the modifier and sends no key (`CONTROLS.md:122`). Held, it turns either trigger into alt fire, and the kit counts that as the same grab (`gun.zs:203`) |
+
 ### Where the hip is
 
 Only the head and two hands are tracked, so the hip belongs to a body that is worked out. The place is a ball 16 cm in front of the working hand’s own hip and 5 cm above it.
