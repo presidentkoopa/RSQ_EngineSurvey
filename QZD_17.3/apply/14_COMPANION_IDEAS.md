@@ -187,6 +187,38 @@ drawn frames.** A roll is a path for the pelvis plus where the hands and feet re
 - Mirror: you crouch for real, it crouches.
 - Recoil in its arms, a reload with its hands, a flinch when you point a gun at it.
 
+### 6a. ZMovement 3.2.1, read 2026-12-23 07:05
+
+The owner, 07:01, with `Gameplay_ZMovement_3.2.1.pk3` attached: "for him, waht do you think about this".
+Read from the pack he attached (316 KB; code read; one rig run beside the companion). Coding: Ivory Duke. Its `Credits.ZMV`
+names the games its styles copy and whose sounds it carries; **there is no licence text in the pack.**
+
+**What it is.** A replacement player class (`PlayerClasses = "ZMovePlayer"`, 3,913 lines, ZScript `Version "3.8"`):
+six ways of moving (Doom, Build, Dusk, Painkiller, Quake, Unreal Tournament) and, each behind its own switch: dash and
+air dash, wall jump, wall slide, two crouch slides, double jump, **ledge grab**, a grappling hook, a landing dip.
+
+**It cannot be put on him.** Every move is inside the player's own pawn and is fed by the player's buttons. He is not a
+player. And as a player class it competes with any mod that brings its own (Brutal Doom, most weapon sets).
+
+**On the rig:** it loads on 17.3 beside RSQ Companion with no script error; the player walked MAP01's first corridor
+with it and the marine followed and fought. Its moves themselves were not tried there.
+
+**What it is good for, for him: the recipes.** Each move is 30 to 80 lines of velocity and a few traces, already worked
+out for this engine. Two examples as read:
+- Ledge grab (`:3089-3194`): a trace forward at 1.2 times his height; the floor behind the wall it hits; taken when
+  that floor is 0.6 to 1.2 heights up (34 to 67 units for a marine) and there is room on top; then straight up at 8 a
+  tic for at most a second, and 5 forward.
+- Dash (`:2852-2876`): velocity set to the dash's own, plus three quarters of a jump.
+
+**Why he needs moves of his own, written here, not lifted:**
+1. *Keeping up.* If the owner plays with this, or any movement mod, his trail goes where a step of 24 cannot: up a
+   ledge of 34 to 67, across a gap, off a wall. Today the marine stalls there and takes the catch-up. With a mantle
+   and a jump of his own he follows on foot. The trail already says where; it has to say how as well.
+2. *The fight.* A dash sideways out of a rocket's way, a slide into cover, a dive.
+3. *The look.* His limbs are solved, so a mantle is his hands on the edge and a pull, with no art to make.
+
+**First two I would build:** the mantle (it fixes a real failure of following) and the dodge (it gives the fight life).
+
 ## 7. Paired moves (my addition)
 
 - Breach: stand either side of a door. Nod. It opens; you go.
