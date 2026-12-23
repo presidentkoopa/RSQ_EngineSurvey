@@ -1,56 +1,70 @@
 # Two-gun hand reload on stock QuestZDoom 17.3
 
-2026-12-23. Answers `Forge2/docs/PROMPT_TWO_GUN_RELOAD.md`. Read from source at tag `qzd17.3` (engine 9afc7509, Quest wrapper acb37cd3). Nothing was run in the game; no sketch here has been compiled.
+2026-12-23, revised the same day. Answers `Forge2/docs/PROMPT_TWO_GUN_RELOAD.md`. Read from source at tag `qzd17.3` (engine 9afc7509, Quest wrapper acb37cd3) and Forge2 `b332159`. Nothing was run in the game; no sketch here has been compiled.
 
 ## Page one
 
-Two guns can both be reloaded by hand on stock QuestZDoom 17.3, with no engine change. The engine’s two-handed hold does not have to be beaten to do it: the reload below never touches the grip, so the hold only ever starts by accident, and the accident can be made harmless.
+Two guns can both be reloaded by hand on stock QuestZDoom 17.3, with no engine change. The hand that holds the other gun does the work, with its gun still in it: it pulls the magazine, takes a new one from the belt, pushes it up the well and racks the slide.
 
-Nothing here was run. Every engine claim comes from reading the source at tag `qzd17.3`, and the kit and BD Reloaded claims from reading their code.
+The kit already has every one of those moves, for one gun and a free hand. With two guns out it refuses them all for one reason: it counts the other hand as a hand only when that hand is empty (`forge2/kit/gun.zs:199`, `:213`). Lifting that is the job. The engine does not stand in the way of it.
 
-### The way I recommend: the belt
-
-A fresh magazine stands in front of each hip. A gun is loaded by pushing it down onto its magazine. No button, no grip, no free hand.
+Nothing here was run. Every engine claim comes from reading the source at tag `qzd17.3`, and the kit and BD Reloaded claims from reading their code. Kit line numbers are Forge2 at commit `b332159`.
 
 ### What it feels like with two pistols
 
-1. Both pistols run dry. The slides stay back.
-2. Sweep your hands outward. The empty magazines fly out sideways. The kit already does this today (`forge2/kit/tricks.zs:55-61`).
-3. Drop your hands to your belt. A magazine stands in front of each hip. Push each pistol down onto its own magazine. It goes in while still about 6 cm short, as your free-hand reload does now, and that hand buzzes.
-4. Bring the guns back up. Each slide runs home on the way up. Lift slowly and the first trigger pull closes it instead.
+The right pistol has run dry and its slide stays back.
 
-Either hand can do this alone, or both at the same moment. Each gun keeps its own count.
+1. **Magazine out.** Bring the left hand under the right pistol’s grip and close it. Closing is his Grab control: the trigger, unless he changed it. Pull down and the magazine comes out in the hand. Let go and it drops. Or sweep the right hand sideways and the empty one flies out, as it does today.
+2. **New magazine.** Drop the left hand to its own hip and close it. A fresh magazine is in the hand. The left pistol swings down and hangs from the trigger finger.
+3. **Magazine in.** Bring it under the right pistol and push up. It is caught on the well’s line and goes home about 6 cm short, as his free-hand reload does now. Both hands buzz. Open the hand and the left pistol swings back up into the grip.
+4. **Slide.** Put the left hand on the right pistol’s slide, close it, pull back, let go. The slide runs home and feeds a round.
 
-For a magazine that still has rounds in it: point the muzzle at the ceiling for a quarter of a second. The magazine slides out with its rounds in it, and you go to the belt as above. This move is new and is the part I am least sure he will like.
+Then the same with the hands swapped, for the left pistol.
 
-The easy ways stay exactly as they are: the stock reload button loads both guns, and a flick down or pointing down with the trigger loads that hand’s gun. One gun with a free hand is not touched at all.
+Each of the four is the code that runs today for one gun and a free hand (`gun.zs:478-487`, `:490-493`, `:501-520`, `:289-324`). None of the moves is new.
 
-### Why the two-handed hold is not in the way
+### The one new rule: when a trigger is a hand
 
-The hold starts only when the off hand’s grip is pressed with the two controllers under 50 cm apart (`gl_openvr.cpp:1717-1728`). The belt reload never uses the grip.
+With a gun in the working hand, the trigger is both that gun’s shot and the hand’s grab. So it takes hold only where there is something to take hold of:
 
-When it does start by accident with two guns out, this is what he sees today: the left gun vanishes and stops firing, and the right gun swings to point at the left hand and shoots along that line. It ends when he lets go of the grip.
+- under the other gun’s magazine;
+- at its own hip, while the other gun is waiting for ammunition;
+- on the slide or handle of a gun that is waiting to be racked;
+- on the barrels of a break-open gun that has fired or stands open.
 
-Three fixes in the kit make that harmless, smallest first:
-
-1. The left gun keeps firing. About ten lines.
-2. The left gun stays visible. It is drawn through the right hand instead, placed at the left hand every frame.
-3. On a PC, the right gun keeps its own aim, drawn and fired.
+Anywhere else it shoots. Two pistols held side by side keep firing, because beside the other gun is none of those places. A pump needs no trigger at all: a hand on a pump that is due works it, as now.
 
 ### What it costs
 
-- New kit work: a belt on the body, a belt path in the three loaders, one drawing routine, and one extra MODELDEF block per gun from the generator.
-- While the grip is squeezed, the left gun is drawn from hand places one frame old. At a fast hand that is about 1 cm.
-- On Quest the right gun’s swing cannot be undone. The engine overwrites the only copy of the hand’s own direction there.
-- The belt has to guess where his hips are. With RSQ Tactical Rig loaded it uses the Rig’s own hips. Without it, one slider, Belt height, fixes a wrong guess.
-- It is local only. It does not stay in step in a netgame.
+- **One gun at a time.** Each hand is the other gun’s helper, so both cannot be loaded by hand in the same moment. Both at once stays with the reload button.
+- **A working hand cannot shoot** its own gun until it lets go. The gun being loaded still fires the round in its chamber.
+- **The picture is plain in the first version.** The working fist stays closed, its gun hangs from the finger, and the magazine is seen in the fist. A posed hand is art for later.
+- **One change in the generator,** so that a gun’s hand can show any gun’s magazine.
+- **Local only.** It stays in step in a netgame no better than the one-gun reload does today, which measures the hands on the local machine (`forge2/kit/hand.zs:65-71`).
+
+### The easy ways stay
+
+The stock reload button still loads both guns. A flick down, or pointing down with the trigger, still loads that hand’s gun. One gun with a free hand is not touched.
+
+### The engine’s two-handed hold
+
+The hold starts when the off hand’s grip is pressed with the controllers under 50 cm apart (`gl_openvr.cpp:1717-1728`). The reload uses the trigger, so it does not start the hold itself. But the hands are inside 50 cm for the whole reload, so one stray squeeze starts it in the middle.
+
+When that happens with two guns out today, the left gun vanishes and stops firing, and the right gun swings to point at the left hand and shoots along that line. It ends when he lets go of the grip.
+
+Three fixes in the kit make that harmless:
+
+1. The left gun keeps firing. About ten lines.
+2. The left gun stays visible. It is drawn through the right hand instead, placed at the left hand every frame.
+3. On a PC, the right gun keeps its own aim, drawn and fired. On Quest this one cannot be done: the engine overwrites the only copy of the hand’s own direction there.
 
 ### What I am not sure of
 
-- The drawing maths was checked offline against a copy of the engine’s matrix chain, not in the headset.
-- Where the two magazines should stand, and whether pointing at the ceiling ever happens by accident in a fight.
+- Nothing was compiled. The moves are existing code. The trigger rule and the hanging gun are sketches.
+- Whether a gun hanging from the finger is the picture he wants. The build section has the other choice. The moves are the same either way.
+- Where his hand goes for its hip. One try settles it.
+- The drawing maths for fix 2 was checked offline against a copy of the engine’s matrix chain, not in the headset.
 - Which control SteamVR reports as the grip on his controllers. A source comment says the Index A button shares the grip’s id (`gl_openvr.cpp:1584`).
-- The kit’s newest changes are not compiled, so every kit line number here is from the text as it stands.
 
 ## The latch, proven
 
@@ -116,7 +130,7 @@ All of these at once: the setting on, a level running, no menu, the controllers 
 - Running, if the off grip is bound to `+speed` as the default preset has it (wadsrc/static/engine/vr/defbind1.txt:10). The preset credited to him leaves that key unbound (defbind3.txt:29).
 - A squeeze in excitement.
 
-None of the belt reload’s moves is on that list, because none of them uses the grip.
+The hand reload adds one more: the hands are together for all of it. With Grab left on the trigger it presses no grip itself.
 
 ## Every way round
 
@@ -150,7 +164,7 @@ The off gun’s layers are given a different caller while latched. They are then
 - **Mirroring.** The engine mirrors whatever the left controller holds (`hw_vrmodes.cpp:464-469`). Script cannot mirror a layer. A second MODELDEF block for the stand-in class with the x scale and the x offset negated gives exactly the engine’s mirror (`models.cpp:245-248`; the winding flips at `:279-281`). One such block per gun serves right- and left-handed play.
 - **Depth.** Right. Depth is cleared once and every HUD model is then drawn with depth testing (`hw_drawinfo.cpp:943-951`).
 - **Interpolation.** None needed, because the fields are per frame. On PC the two positions are one frame old: `AttackPos` is written at `gl_openvr.cpp:2527` from an offset that is refreshed later in the same frame, at `:1733-1740`.
-- **The pivot.** The engine’s second question is called with the wrong arguments (`hw_weapon.cpp:973` against `weapons.zs:48`). The kit already works round it (`forge2/kit/gun.zs:1123-1126`). Stand-in layers answer a pivot of zero.
+- **The pivot.** The engine’s second question is called with the wrong arguments (`hw_weapon.cpp:973` against `weapons.zs:48`). The kit already works round it (`forge2/kit/gun.zs:1132-1135`). Stand-in layers answer a pivot of zero.
 
 I checked the routine offline against a copy of the engine’s chain (`gl_openvr.cpp:1273-1324`, `hw_vrmodes.cpp:455-473`, `models.cpp:220-277`): 400 random poses, both handedness, latched and not. The stand-in landed on the off hand’s own layer to within 4e-13 map units.
 
@@ -162,7 +176,7 @@ A plain world actor moved to the off hand each tic also works, and is worse: 35 
 
 No second actor is needed. The off gun does it itself.
 
-- Its `Tend` already runs every tic while latched, because `A_GunReady` calls it after `A_WeaponReady` (`forge2/kit/gun.zs:877`). So its reload carries on.
+- Its `Tend` already runs every tic while latched, because `A_GunReady` calls it after `A_WeaponReady` (`forge2/kit/gun.zs:886`). So its reload carries on.
 - Only the start of a shot is blocked: no ready bits (`weapons.zs:415-418`) and `FireWeapon` returns (`player.zs:393-396`). The gun reads its own trigger bit and starts its own fire state. `A_ReFire` falls through to `Ready`, where the same code catches it (`stateprovider.zs:497-501`).
 - The shot still leaves the off hand. The hand is chosen from the weapon (`stateprovider.zs:116-117`, `:129-140`), and the off hand’s angles are never overwritten.
 
@@ -208,99 +222,293 @@ The latch can be read exactly. But it only starts with the hands under 50 cm apa
 
 ## The recommended reload, gun by gun
 
-The belt is the only one of the four ways that keeps both guns in the hands, uses no button and never brings the hands together. BD Reloaded did not solve this case: with two guns out each reloads itself, and its Dual key gives the hand back for a hand reload (`src/zscript/rsq/dual.zs:6-7`, `src/zscript/rsq/flick.zs:3-7`).
+The other hand does every part of the reload with its own gun still in it. This is the kit’s reload for one gun and a free hand, let through for two guns, with one rule added for the trigger.
 
-### The four ways compared
+BD Reloaded did not solve this case: with two guns out each reloads itself, and its Dual key gives the hand back for a hand reload (`src/zscript/rsq/dual.zs:6-7`, `src/zscript/rsq/flick.zs:3-7`).
 
-| Way | Both guns stay held | Button | Hands under 50 cm | Needs the hips found | Verdict |
-| --- | --- | --- | --- | --- | --- |
-| Belt | Yes | None | No | Yes | Recommended |
-| Tuck | No, one is parked on the body | None if parked by place, the grip with the Rig’s holsters | Yes, while loading | Yes | Works, slow: four hand moves a gun. The kit’s free hand is only ever the off hand (`forge2/kit/gun.zs:196`), so the main hand would need one built |
-| Pinch | Yes | None. The grab trigger would fire the gun | Yes, and the controllers knock (`docs/LEARNED_IN_HIS_HANDS.md` item 25) | Yes | Works. It is the belt with a second trip and a knock |
-| Gun to gun | Yes | None | Yes | No | The best second choice. No body to guess, but the spare has to be refilled from somewhere, and every gun needs a place to carry it |
+### The ways compared
 
-The three that bring the hands together are the three that can trip the latch by a stray squeeze.
+| Way | Is it reloading by hand | Both guns stay held | Verdict |
+| --- | --- | --- | --- |
+| The other hand works, gun in it | Yes. Magazine, slide, handle, pump and breech are each taken hold of and moved | Yes. The working hand’s gun hangs from its trigger finger | Recommended |
+| Tuck: park one gun on the body and reload with the freed hand | Yes | No | Works. It is BD Reloaded’s answer with a place instead of a key. Two more moves a gun, and the main hand needs a free hand built for it: the kit’s free hand is only ever the off hand (`gun.zs:199`) |
+| Gun against gun: no grab, one gun’s body pushes the other’s slide or pump | Partly. Nothing is taken hold of, so no magazine can be carried | Yes | The pump already works this way (`gun.zs:255-262`). Not enough alone |
+| Belt push: the gun is pushed onto a magazine that stands at the hip | No. It is a gesture with a place, as the flick down is a gesture | Yes | Not recommended |
 
-### Where the hips are
+### When a trigger is a hand
 
-Only the head and two hands are tracked, so the belt is hung on a body that is worked out.
+With a gun in the working hand, its trigger takes hold only in these cases. `GRAB` is 10 cm and `GRAB_PUMP` 11 cm (`gun.zs:18`), both times Reload Assist.
 
-- **With RSQ Tactical Rig loaded,** the belt asks the Rig. Its services give each hip holster’s centre on the map and the body’s heading (`TacticalRig/zscript/rsqtr/hooks.zs:29`, `:270-279`; `body.zs:1014-1024`). Each magazine stands 16 cm in front of its hip’s centre and 5 cm above it. The Rig’s hips default to 18 cm either side and 70 cm under the eyes (`rig.zs:141-153`). His Rig Length, Body Scale, seated places and recentring then move the belt with the holsters, and no new setting is needed.
-- **Without the Rig,** the kit keeps its own heading by the Rig’s rules in small: a turn of 10 degrees or more in one tic is a snap turn and carries the belt (BD Reloaded’s number, `flick.zs:72`); a held turn stick carries it; a head held more than 45 degrees off for half a second pulls it round, unless a gun is at the belt. Height is 65 cm under the eyes standing. Under a head height of 1.2 m, read from `HmdPosition` (`hw_vrmodes.cpp:445`), it uses seated places: 30 cm forward, 55 cm down.
-- **The one setting:** Belt height, in centimetres. Sideways and forward are forgiven by the catch distance below. Height is what differs between people and chairs.
-
-### How the belt stays clear of everything else
-
-| Other move | What it reads | Why the belt does not set it off |
+| Where the working hand is | The other gun must be | The trigger then |
 | --- | --- | --- |
-| Flick down | The barrel dropping 45 degrees in four tics (`forge2/kit/gun.zs:174-186`) | The belt is a push with the gun kept level. The kit also forgets the flick while that gun’s well is within 20 cm of its magazine |
-| Point down and shoot | The trigger with the barrel 60 degrees down (`gun.zs:697`) | The belt never uses the trigger |
-| Sideways throw of an empty magazine | Hand speed across the gun (`tricks.zs:55-61`) | It is the belt’s first move, not a rival |
-| Rig holsters and grenades | A grip press inside a place (`rig.zs:840-856`, `:3472`) | The belt acts with no button. The places may overlap in space |
-| Rig ammo pouch | The free hand’s grab (`hooks.zs:15`) | With two guns out there is no free hand |
+| Below the base of its magazine, within `GRAB` | at rest with a magazine in it | takes the magazine |
+| At the hand’s own hip, within 14 cm times Reload Assist | without a magazine, short of shells, or broken open and short | takes a magazine or shells |
+| On its slide or charging handle, within `GRAB` | holding rounds with none in the chamber | takes the slide |
+| On its barrels, within `GRAB_PUMP` | a break-open gun that has fired or stands open | takes the barrels |
+| Anywhere, with something already in the hand | any | keeps hold until let go |
+| Anywhere else | any | fires its own gun |
 
-The belt only ever acts on a gun whose magazine is already out, or which is open or short of shells. It cannot start a reload on a loaded gun at rest by the hip.
+The rule is narrow on purpose. With a free hand the trigger has nothing else to do, so the kit is generous: a magazine is taken anywhere away from the gun unless Pouch is set low (`gun.zs:452-456`), and a slide can be racked at any time (`gun.zs:289`). With a gun in that hand each of those would steal a shot. Two pistols fired side by side have their fists 10 to 15 cm apart, inside both zones. So the magazine is taken only from below, and the slide only while it is waiting.
+
+**His Grab setting.** The kit lets him grab with the trigger, the grip or Use (`gun.zs:202-203`).
+
+- **Trigger,** the default: as above.
+- **Use:** works for either hand as it stands.
+- **Grip:** the off hand’s grip can be read (keys 443 and 436, `forge2/kit/extras.zs:280-286`), and every press of it with the hands together starts the engine’s hold. Build steps 3 to 5 make that harmless on PC. The main hand’s grip sends no key while it is the shift for the second button set (`gl_openvr.cpp:1631-1634`), so the main hand grabs with its trigger whatever the setting.
+
+### Where the hip is
+
+Only the head and two hands are tracked, so the hip belongs to a body that is worked out. The place is a ball 16 cm in front of the working hand’s own hip and 5 cm above it.
+
+- **With RSQ Tactical Rig loaded,** the kit asks the Rig. Its services give each hip holster’s centre on the map and the body’s heading (`TacticalRig/zscript/rsqtr/hooks.zs:29`, `:270-279`; `body.zs:1014-1024`). The Rig’s hips default to 18 cm either side and 70 cm under the eyes (`rig.zs:141-153`). His Rig Length, Body Scale, seated places and recentring then move the place with the holsters.
+- **Without the Rig,** the kit keeps its own heading by the Rig’s rules in small: a turn of 10 degrees or more in one tic is a snap turn and carries the body (BD Reloaded’s number, `flick.zs:72`); a held turn stick carries it; a head held more than 45 degrees off for half a second pulls it round, unless a hand is at its hip. Height is 65 cm under the eyes standing. Under a head height of 1.2 m, read from `HmdPosition` (`hw_vrmodes.cpp:445`), it uses seated places: 30 cm forward, 55 cm down.
+- **The one setting:** Belt height, in centimetres. Sideways and forward are forgiven by the size of the ball. Height is what differs between people and chairs.
+- **No body found:** the place is anywhere below the chest, 40 cm under the eyes, as his Pouch setting has it now (`gun.zs:455`).
+
+### What it stays clear of
+
+| Other move | What it reads | Why they do not collide |
+| --- | --- | --- |
+| Flick down | The barrel dropping 45 degrees in four tics (`gun.zs:178-189`) | It is not read on a gun whose hand is working. On the gun being loaded it is already ignored while a magazine is in the hand or going in (`gun.zs:172`) |
+| Point down and shoot | The trigger with the barrel 60 degrees down (`gun.zs:706`) | The trigger rule is tested first, so a pull that is a grab never reaches it |
+| Sideways throw of an empty magazine | The gun hand’s speed across the gun (`tricks.zs:55-61`) | It reads the gun’s own hand. It stays, as a quicker first move |
+| One-hand pump snap and toss | The gun hand’s speed up and down (`gun.zs:266-278`) | They stay. With two guns they are already the only way (`gun.zs:282`) |
+| Rig holsters and grenades | A grip press inside a place (`rig.zs:840-856`, `:3472`) | The reload uses the trigger. With Grab set to the grip, a grab at the hip is also a holster press: the hip grab should then be the trigger |
+| Rig ammo pouch | The free hand’s grab (`hooks.zs:15`) | With two guns out there is no free hand |
+| The engine’s hold | The off grip with the hands under 50 cm | Not used. A stray squeeze is made harmless by build steps 3 to 5 |
 
 ### Rules that hold for all seven
 
-- **Home is the free-hand reload’s own rule.** A magazine is caught within 11 cm of the well’s line, times Reload Assist, at any tilt, and is home when its top is within 6 cm of the well’s mouth (`gun.zs:495-503`, `:509-511`). Shells go in when any part is within 8 cm of the port (`gun.zs:559-568`).
-- **Each gun has its own count and its own step.** One can be half done while the other shoots.
+- **The distances are the free-hand reload’s own.** A magazine is caught within 11 cm of the well’s line, times Reload Assist, at any tilt, and is home when its top is within 6 cm of the well’s mouth (`gun.zs:504-506`, `:520`). Shells go in when any part is within 8 cm of the port (`gun.zs:20`, `:568-570`).
+- **Any gun can hang, and any gun can be loaded.** A pistol hand can load a shotgun and the other way round.
+- **One at a time.** While a hand works, its own gun hangs and does not fire.
 - **A gun with its magazine out still fires the round in its chamber** (`gun.zs:99`).
-- **The easy ways finish a half-done reload.** The button or a flick down loads a gun that is standing empty (`gun.zs:486`).
-- **A magazine caught and then pulled away goes back to the belt** with its rounds, as one let go by the free hand goes back to the pocket (`gun.zs:128-138`).
-- **What stands on the belt is what he carries.** No spare magazine, none shown.
+- **A magazine let go on the way** goes back to what he carries, or drops with its rounds in it if he keeps ammo in magazines (`gun.zs:500`, `:658`).
+- **The easy ways finish a half-done reload.** The button or a flick down loads a gun that is standing empty (`gun.zs:495`).
 
 ### The seven guns
 
-| Gun | What stands at the hip | What the hand does | Slide, pump or breech with no free hand |
+| Gun | The old one out | The new one in | Slide, handle, pump or breech |
 | --- | --- | --- | --- |
-| Pistol: box magazine of 14, slide (`examples/vanilla/pistol.py:96-97`) | One magazine, top up | Sweep sideways to throw the empty one out, or muzzle up for one with rounds left. Push the grip down onto the new one | The slide runs home as the gun leaves the belt upward. Lifted slowly, the first trigger pull closes it |
-| Chaingun: box of 100 under the body (`chaingun.py:144`) | One box, top up | The same. Its design puts the well under the body, so the gun stays level | If its model has a charging part, it runs home as the slide does. If not, it feeds when the box is home (`gun.zs:625`) |
-| Plasma rifle: cell of 40 (`plasma.py:211`) | One cell, top up | The same | No part to work |
-| Pump shotgun: tube of 7 through a port (`shotgun.py:132-133`) | A row of shells, heads up | Touch the port to the row. Each touch puts in as many as his shells setting. Lift off 10 cm and touch again for more | The pump is snapped down and up with one hand, or tossed. The kit already does both when both hands hold guns (`gun.zs:251-276`, `:279`) |
-| Super shotgun: breaks open, 2 shells (`ssg.py:107-108`) | Two shells side by side | Snap down to open, and the empties fly out. Bring the open breech to the two shells. Snap up to shut | The snap open and shut exists (`gun.zs:385-389`) but only runs with a free hand. It is let through for two guns |
-| Rocket launcher: drum of 5 from behind (`rocket.py:155`) | Rockets, nose up | Bring the back of the launcher down onto a rocket. One a touch | No part to work. The drum turns itself |
-| BFG: the plasma rifle’s cell, two shots (`bfg_new.py:43`) | One cell | As the plasma rifle | No part to work |
+| Pistol: box magazine of 14, slide (`examples/vanilla/pistol.py:96-97`) | Hand under the grip, close, pull down 9 cm (`gun.zs:478`, `:485-487`). Or the sideways sweep when it is empty | Hip, close: a full one is in the hand (`gun.zs:490-493`). Push it up the well: caught, then home (`gun.zs:501-520`) | Hand on the slide, close, pull back seven tenths of the way, let go. It runs home and feeds (`gun.zs:289-292`, `:305`, `:321-324`). Alt fire also lets a slide that stayed open run home (`gun.zs:839-843`) |
+| Chaingun: box of 100 under the body (`chaingun.py:144`) | As the pistol | As the pistol | If its model has a charging handle, as the slide. If not, it feeds when the box is home (`gun.zs:634`) |
+| Plasma rifle: cell of 40 (`plasma.py:211`) | As the pistol | As the pistol | As the chaingun |
+| Pump shotgun: tube of 7 through a port (`shotgun.py:132-133`) | Nothing to take out | Hip, close: shells are in the hand, as many as his Shells setting gives (`gun.zs:559-562`). Touch the port and one goes in. Lift away and touch again (`gun.zs:568-577`) | Hand on the pump, no button, back and forward (`gun.zs:255-262`, `:305-306`). The one-hand snap and the toss stay |
+| Super shotgun: breaks open, 2 shells (`ssg.py:107-108`) | Hand on the barrels, close, pull down 5.5 cm: it opens and the empties fly out (`gun.zs:390-393`, `:406`). Or snap the gun down (`gun.zs:396`) | Hip, close: the missing shells are in the hand (`gun.zs:423-426`). Bring them to the breech (`gun.zs:431-434`) | Hand on the forend, close: it shuts (`gun.zs:398`). Or snap the gun up (`gun.zs:397`) |
+| Rocket launcher: drum of 5 from behind (`rocket.py:155`) | Nothing to take out | Hip, close: a rocket is in the hand. Touch it to the back of the drum, one a touch (`gun.zs:559-577`) | No part to work. It chambers by itself (`gun.zs:575`) |
+| BFG: the plasma rifle’s cell, two shots (`bfg_new.py:43`) | As the plasma rifle | As the plasma rifle. The hand shows the plasma rifle’s cell (`gun.zs:149-151`) | As the plasma rifle |
 
-The rocket launcher and the BFG reload only when he switches that on for them (`rocket_new.py:24`, `bfg_new.py:43`). Until then they shoot from what he carries and the belt shows nothing for them.
+The rocket launcher and the BFG reload only when he switches that on for them (`rocket_new.py:24`, `bfg_new.py:43`). Until then they shoot from what he carries.
 
-### The other three ways, where a gun makes a difference
-
-| Gun | Tuck | Pinch | Gun to gun |
-| --- | --- | --- | --- |
-| Pistol | Today’s free-hand reload, once the other pistol is parked | A magazine under the other pistol, carried across | The best fit: a spare on each pistol, and one pistol’s frame pushes the other’s slide |
-| Chaingun, plasma rifle | A long gun parked under the arm has to be drawn there and found again | A 100-round box does not sit in two fingers | No sensible place for the other gun’s box |
-| Pump shotgun | The freed hand can work the pump properly, which is the one real gain | Shells pinch well | The other gun’s body can push the pump |
-| Super shotgun | Two shells in the freed hand, as now | Two shells pinch well | Nothing gained |
-| Rocket launcher, BFG | Works as the free-hand reload | A rocket or a cell is too big to pinch | Nothing gained |
+The super shotgun’s snap open and snap shut run only inside the by-hand test today (`gun.zs:386`), so with two guns they do not run at all. Step 1 lets them through with the rest.
 
 ## How to build it in the kit
 
-Six steps, smallest useful piece first. Steps 1 to 3 are the reload. Steps 4 to 6 make a tripped latch harmless. Every sketch is ZScript in the kit’s own style and has not been compiled. Line numbers are in `forge2/kit/` as it stands.
+Five steps, smallest useful piece first. Step 1 is the reload and can be felt by itself. Step 2 is what is seen. Steps 3 to 5 make the engine’s hold harmless. Every sketch is ZScript in the kit’s own style and has not been compiled. Line numbers are `forge2/kit/` at Forge2 commit `b332159`.
 
 ### What changes, and where
 
 | Step | File and function | Change |
 | --- | --- | --- |
-| 1 | `gun.zs` `A_GunReady` (877) | The other hand’s gun starts its own shot while the hold is on |
-| 2 | `extras.zs` `@P@_Game`: new `Slot`, `BeltTick`; `InputProcess` (282-286); `WorldTick` (364-422) | Where the two magazines stand. The turn stick’s keys are passed on like the grip’s |
-| 2 | `gun.zs` `Tend` (189-342), new `Belted`; `A_Shoot` (691-771); `DippedDown` (175-186) | The magazine path at the belt. The slide on the lift or the first pull. No flick read at the belt |
-| 3 | `gun.zs` `LoadShells` (531-587), `LoadBreech` (409-443), `Hinge` (369-401) | Shells from the belt. The snap open and shut let through for two guns |
-| 4 | `tricks.zs` `Fool` (29-125) | Muzzle up lets a magazine with rounds in it go. Optional |
-| 5 | `hand.zs` `@P@_At`: new `Turned`, `Mul`, `Through`, `DrawnMain`, `Line` | The drawing routine |
-| 5 | `gun.zs` `Layer` (880-900), `Wear` (901-908), `ModifyBobLayer3D` (1137-1167), `ModifyBobPivotLayer3D` (1230-1241) | The stand-in owns the other gun’s layers while the hold is on |
-| 5 | `forge2/gun.py:869` | A second MODELDEF block per gun, for the stand-in |
-| 6 | `hand.zs` `Axes` (48-59); `gun.zs` `A_Shoot`, `ModifyBobLayer3D` | PC only: the main gun measured, drawn and fired on its own aim |
+| 1 | `gun.zs` `Tend` (192-345) at 199-213; new `Other`, `Reach`, `Lent`; `AtPouch` (452-456) | A gun in the other hand no longer stops that hand working. Its trigger takes hold only where there is something to take hold of |
+| 1 | `gun.zs` `A_Shoot` (700), `A_Build` (784), `A_Selector` (836), `DippedDown` (178) | A working hand’s gun does not fire and reads no flick |
+| 1 | `extras.zs` `@P@_Game`: new `Slot`, `BeltTick`; `InputProcess` (282-286); `WorldTick` (364-422) | Where the hips are. The turn stick’s keys are passed on like the grip’s |
+| 2 | `gun.zs` `Placed` (1177-1225), `ModifyBobPivotLayer3D` (1239-1250), `Layers` (918-957), `PutAway` (961-968) | The working hand’s gun hangs. The magazine is seen in the fist. No second glove |
+| 2 | `forge2/gun.py:1158-1159`; `one.zs:82` | Every gun’s hand can show every gun’s magazine |
+| 3 | `gun.zs` `A_GunReady` (886) | The other hand’s gun starts its own shot while the hold is on |
+| 4 | `hand.zs` `@P@_At`: new `Turned`, `Mul`, `Through`, `DrawnMain`, `Line` | The drawing routine |
+| 4 | `gun.zs` `Layer` (889-909), `Wear` (910-917), `ModifyBobLayer3D` (1146-1176), `ModifyBobPivotLayer3D` (1239-1250) | The stand-in owns the other gun’s layers while the hold is on |
+| 4 | `forge2/gun.py:869` | A second MODELDEF block per gun, for the stand-in |
+| 5 | `hand.zs` `Axes` (48-59); `gun.zs` `A_Shoot`, `ModifyBobLayer3D` | PC only: the main gun measured, drawn and fired on its own aim |
 
-Nothing changes in `twin.zs`, `one.zs`, `parts.zs` or the free hand. The other hand’s gun carries no attachments (`parts.zs:25`), so they need no stand-in.
+Nothing changes in `twin.zs`, `parts.zs` or the free hand. Parts are not swapped with two guns out: `Swaps` is passed `both && !two` (`gun.zs:250`). The other hand’s gun carries no attachments (`parts.zs:25`), so they need no stand-in.
 
-**New actors:** one, `@P@_Shade`, an `Inventory` item that owns the stand-in layers. The belt’s magazines are the kit’s own dropped-magazine actors.
+**New actors:** one, `@P@_Shade`, an `Inventory` item that owns the stand-in layers in step 4.
 
-**New layers:** one, the stand-in’s gun body, id 2326 (2356 for the other hand). Ids 2325 to 2329 are unused (`gun.zs:11-13`, `extras.zs:42`, `parts.zs:9`).
+**New layers:** two. The magazine in a gun hand’s fist uses the free hand’s id, 2321 (2351 for the other hand). The stand-in’s gun body is id 2326 (2356). Ids 2325 to 2329 are unused (`gun.zs:11-13`, `extras.zs:42`, `parts.zs:9`).
 
-**New settings:** two rows. Belt reload, on. Belt height, in centimetres, 0. Where they go on the page is his to say.
+**New settings:** one row. Belt height, in centimetres, 0. The hand reload has no switch of its own. It is there whenever his Reload setting is by hand, as it is for one gun (`gun.zs:209`).
 
-### Step 1: the other hand’s gun fires through the hold
+### Step 1: the other hand works with a gun in it
+
+This is the reload: four small changes in `gun.zs` and one place on the body. After it he can do every move in the tables above. What he sees comes in step 2.
+
+**The other hand counts.** In `Tend`, where the free hand is found (`gun.zs:199-213`). The lines marked new are new; the rest stand there now.
+
+```
+let fh = @P@_FreeHand(p.player.OffhandWeapon);
+let og = Other(p); bool two = og != null;                          // new: a gun of this set in the other hand
+braced = fh && (p.player.WeaponState & WF_TWOHANDSTABILIZED);
+int b = p.player.cmd.buttons;
+int with = @P@_At.Opt(p, "grab", 0);
+int theirs = side ? (BT_ATTACK | BT_ALTATTACK) : (BT_OFFHANDATTACK | BT_OFFHANDALTATTACK);   // new: the OTHER hand's trigger, whichever hand that is
+bool trig = with == 1 && !side ? @P@_Game.Grip(p) : with == 2 ? (b & BT_USE) != 0 : (b & theirs) != 0;
+bool off = trig, press = off && !wasOff;
+bool rel = (b & (BT_RELOAD | BT_MAINHANDRELOAD | BT_OFFHANDRELOAD)) != 0, relPress = AskedFor(p, rel && !wasRel);
+if (two) byButton = false;                                         // new: with two guns the button loads them, as it does today
+...
+bool both = (fh || two) && @P@_At.Good(p, side) && @P@_At.Good(p, 1 - side), byHand = both && (how == 0 || loading == BELT);
+...
+Vector3 hand = both ? InMe(p, @P@_At.At(p, 1 - side, (-1.5, 0, -4.2))) : (0, 0, 0);
+if (two)                                                           // new
+{
+	if (press && byHand && Reach(p, hand)) has = true; else press = false;   // a pull anywhere else is its own gun's shot
+	if (!trig || !byHand) has = false;
+	off = trig = has;
+}
+else has = false;
+```
+
+`byButton` matters because one gun with a free hand makes the button stop short: it only lets the magazine go (`gun.zs:476`). With two guns the button has to go on loading both.
+
+**Where a trigger is a hand.**
+
+```
+bool has;                // the other hand has a gun in it, and has hold of something of mine or is bringing me something
+const HIP_CM = 14.0;
+@P@_Gun Other(PlayerPawn p)
+{
+	let o = @P@_Gun(side ? p.player.ReadyWeapon : p.player.OffhandWeapon);
+	return o && o != self && o.side != side && !o.bareFist ? o : null;
+}
+// A GUN IN THE OTHER HAND: its trigger takes hold only where there is something to take hold of. `hand` is that hand in my frame, cm.
+bool Reach(PlayerPawn p, Vector3 hand)
+{
+	if (Direct()) return false;
+	if (racking || pulling || phase == OUTHAND || phase == CARRY || phase == INSERT) return true;
+	bool wants = works == BREAKS ? opened && rack >= rackCm && rounds < clipSize : loading == SHELLS ? rounds < Cap() : !magIn && (phase == EMPTY || phase == BYSELF);
+	if (wants && Any() && AtPouch(p, hand)) return true;                 // at its own hip
+	if (works == BREAKS) return (spent || opened) && min((hand - knobAt).Length(), (hand - Swung(knobAt)).Length()) < GRAB_PUMP * assist;
+	if (hasRack && works != PUMP && magIn && rounds > 0 && !chamber && (hand - (knobAt - (rack, 0, 0))).Length() < GRAB * assist) return true;   // waiting to be racked
+	Vector3 m = hand - magGrabAt;
+	return loading == MAGAZINE && magIn && phase == IDLE && Up(m) < 0 && m.Length() < GRAB * assist;   // from under it, never from beside it
+}
+```
+
+**The hip is the pouch.** `AtPouch` reads `OffhandPos` whatever hand is working (`gun.zs:455`), and by default is true anywhere away from the gun.
+
+```
+bool AtPouch(PlayerPawn p, Vector3 hand)
+{
+	if ((hand - wellAt).Length() < POUCH_MIN) return false;
+	Vector3 at = side ? p.AttackPos : p.OffhandPos;                     // the working hand
+	double low = p.player.viewz - 0.4 * @P@_At.F('vr_vunits_per_meter', 34) / @P@_At.PS();
+	if (!Other(p)) return @P@_At.Opt(p, "pouch", 0) == 0 || at.z < low;   // one gun: as now
+	Vector3 hip; bool there;
+	[hip, there] = @P@_Game.Slot(p, 1 - side);                          // two guns: a real place, in front of that hand's own hip
+	if (!there) return at.z < low;
+	Vector3 d = at - hip; d.z *= @P@_At.PS();
+	return d.Length() < HIP_CM * assist * @P@_At.F('vr_vunits_per_meter', 34) * 0.01;
+}
+```
+
+**The working hand’s gun does not fire.**
+
+```
+// my trigger is my hand's fingers just now: the hand is at work on the other gun
+bool Lent(PlayerPawn p) { let o = Other(p); return o && o.has; }
+
+// A_Shoot, straight after Swing (704)
+if (w.Lent(p)) { w.heldOver = true; player.SetPsprite(invoker.Psp(), w.FindState("DryHold")); return; }
+// A_Build, first line (786)
+if (invoker.building == 0 && invoker.Lent(PlayerPawn(self))) { player.SetPsprite(invoker.Psp(), invoker.FindState("DryHold")); return; }
+// A_Selector, after its first line (838)
+if (invoker.Lent(p)) return;
+// DippedDown, with the other tests (180)
+... || Lent(p)
+```
+
+The order holds without any waiting. Every layer’s state runs before any trigger is acted on (`player.zs:551-588`). So the gun being loaded sees the pull in `Tend` and sets `has` in the same tic, before the working hand’s gun reaches `A_Shoot`. `DryHold` is the state the kit already uses for a pull that is not a shot (`gun.zs:709`, `one.zs:53-56`).
+
+**Where the hip is.** `Slot(p, hand)` gives the place in front of that hand’s hip, on the map. With the Rig loaded its services answer. Without it the kit keeps its own heading: `BeltTick` runs once a tic for each player from `WorldTick`, and its last argument is true while a hand is at its hip.
+
+```
+extend class @P@_Game
+{
+	double beltYaw[MAXPLAYERS], beltWas[MAXPLAYERS]; int beltOff[MAXPLAYERS]; bool beltSet[MAXPLAYERS], stick[MAXPLAYERS];
+	const BELT_F = 0.16; const BELT_UP = 0.05;          // metres: in front of the hip's centre, and above it
+	// the place in front of that hand's hip, on the map. false: no belt this tic
+	static Vector3, bool Slot(PlayerPawn p, int side)
+	{
+		double upm = @P@_At.F('vr_vunits_per_meter', 34), ps = @P@_At.PS(), lift = @P@_At.OptF(p, "belt_up", 0) * 0.01;
+		bool left = (side == 1) != @P@_At.LeftHanded();   // the other hand is the left one for a right-handed player
+		let rs = Service.Find("RSQTR_RigService"); let bs = Service.Find("RSQTR_BodyService");
+		if (rs && bs)
+		{
+			int r = left ? 0 : 1;                           // the Rig's Left hip, Right hip (rig.zs, RSQTR_Region.NAMES)
+			double x = rs.GetDouble("region.x", "", r, 0, p), yaw = bs.GetDouble("body.yaw", "", 0, 0, p);
+			if (x < 1e8 && yaw < 900)                       // (1e9 and 999 are its "I do not know")
+				return (x + cos(yaw) * BELT_F * upm, rs.GetDouble("region.y", "", r, 0, p) + sin(yaw) * BELT_F * upm,
+					rs.GetDouble("region.z", "", r, 0, p) + (BELT_UP + lift) * upm / ps), true;
+		}
+		let g = @P@_Game(EventHandler.Find("@P@_Game")); int i = p.PlayerNumber();
+		if (!g || !g.beltSet[i]) return (0, 0, 0), false;
+		bool sits = p.HmdPosition.y + @P@_At.F('vr_height_adjust', 0) < 1.2;     // the head's height in the room, metres
+		double f = sits ? 0.30 : 0.16, l = (left ? 0.20 : -0.20) * (sits ? 0.6 : 1), u = (sits ? -0.55 : -0.65) + lift, yaw = g.beltYaw[i];
+		Vector2 at = p.pos.xy + (cos(yaw) * f - sin(yaw) * l, sin(yaw) * f + cos(yaw) * l) * upm;
+		return (at.x, at.y, p.player.viewz + u * upm / ps), true;
+	}
+	// the kit's own heading for the body (WorldTick, once a tic a player; atBelt: a working hand is at its hip)
+	void BeltTick(PlayerPawn p, int i, bool atBelt)
+	{
+		double d = Actor.deltaangle(beltWas[i], p.angle);
+		if (!beltSet[i]) { beltYaw[i] = p.angle; beltSet[i] = true; }
+		else if (abs(d) >= 10 || stick[i]) beltYaw[i] += d;                 // a snap turn, or the turn stick held: the room turned
+		double lead = Actor.deltaangle(beltYaw[i], p.angle);
+		beltOff[i] = abs(lead) > 45 && !atBelt ? beltOff[i] + 1 : 0;        // a head held far round: he has turned in the room
+		if (beltOff[i] > 17) beltYaw[i] += clamp(lead, -6, 6);
+		beltWas[i] = p.angle;
+	}
+}
+```
+
+`stick` is set from keys `Axis3Plus` and `Axis3Minus` in `InputProcess`, sent on as the grip is. The PC sends those keys for the turn stick (`gl_openvr.cpp:2198-2206`), and the Rig reads them for the same reason (`rig.zs:859-863`).
+
+### Step 2: what is seen
+
+Three things, all on the working hand’s own gun.
+
+**Its gun hangs.** The twirl trick already turns a whole gun about the trigger finger and leaves the hand where it is (`gun.zs:1213`, `:1246`; `tricks.zs:40-53`). Hanging is that turn held at one angle.
+
+```
+double hang, hangWas; const HANG_DEG = -100.0;         // muzzle down, the way a gun being put away turns (1183)
+// Tend, with the other "was" lines (196)
+hangWas = hang;
+hang = Lent(p) ? min(1.0, hang + 0.25) : max(0.0, hang - 0.34);
+// Placed, beside the twirl (1213)
+double hg = hangWas + (hang - hangWas) * f;
+if (hg > 0 && layer != L_HAND && layer != L_HELD) r.y += HANG_DEG * hg * hg * (3 - 2 * hg);
+// ModifyBobPivotLayer3D (1246), and the two other places that test "twirl != 0" to pick the pivot (1199, 1223)
+if ((twirl != 0 || hang > 0 || hangWas > 0) && layer != L_HAND && layer != L_HELD) return Pin(trigAt);
+```
+
+The generator writes `trigAt` for every gun (`forge2/gun.py:1292`). A design that leaves the trigger’s place out gets zero there, and that gun turns about the grip instead.
+
+**The magazine is in the fist.** The free hand shows what it carries on a layer of its own: a model of that gun’s magazine, placed in the hand (`extras.zs:88-100`; `forge2/gun.py:1158-1159`). The working hand’s gun shows the same model on the same layer id.
+
+```
+const L_HELD = 2321;                                   // the free hand's id for the same thing (extras.zs 42)
+// Layers, at its end
+let o = Other(p); bool carry = o && o.has && o.phase == CARRY;
+Layer(p, L_HELD, "PartShow", carry);
+if (carry)
+{
+	let ps = p.player.FindPSprite(L_HELD + side * 30);
+	Name n = o.HandCode() .. (side ? "J" : "X");       // J: the off hand's, as the free hand has it. X: the same model built for the main hand
+	if (ps) { ps.Sprite = GetSpriteIndex(n); ps.Frame = o.stack > 0 ? o.Gone(o.clock) : 0; ps.bAddBob = false; }
+}
+// PutAway: NoLayers leaves this id alone (960), so it is taken down here, and only if it is this gun's
+let h = p.player.FindPSprite(L_HELD + side * 30);
+if (h && h.Caller == self) p.player.SetPsprite(L_HELD + side * 30, null);
+```
+
+**The generator.** The engine finds a layer’s model by the exact class of the layer’s owner and does not look at parent classes (`models.cpp:1149-1165`). Today the held magazines are shown only under the free hand’s class (`gun.py:1159`). Each one must also be shown under every gun class of the set: as `J` under each `Twin` class, and as a new `X` under each main-hand gun, built the other way round as the `left` switch at `gun.py:1158` does. Seven guns make 49 small entries each way. `X` also joins the sprite names each gun declares (`one.zs:82`). I have read those lines of the generator, not all of it.
+
+**No second glove.** With a free hand, the gun being worked draws that hand on itself while it holds a part, and the free hand hides its own (`gun.zs:938-944`, `extras.zs:70`). With a gun in the working hand that would show one hand twice. So with two guns out the worked gun draws no glove: `look >= 3 && !Other(p)` in those lines. The fist he sees is always where his hand is.
+
+**If the hanging gun is not wanted:** leave `hang` out and move the carried magazine instead, to under the butt of the working hand’s gun. That is one offset on `L_HELD` in `Placed`, and the same offset where `LoadMagazine` measures the magazine’s top (`gun.zs:501`). The moves do not change.
+
+### Step 3: the other hand’s gun fires through the hold
 
 This is the whole of it. It replaces what `FireWeapon` would have done (`player.zs:398-415`) for the one case the engine refuses.
 
@@ -339,128 +547,9 @@ bool ThroughHold(PlayerPawn p)
 }
 ```
 
-The reload needs nothing: `Tend` reads the reload button itself (`gun.zs:202`) and already runs every tic.
+The reload needs nothing: `Tend` reads the reload button itself (`gun.zs:205`) and already runs every tic.
 
-### Step 2: the belt, for every gun with a magazine
-
-The pistol, the chaingun, the plasma rifle and the BFG all load through `LoadMagazine`, so one path serves the four.
-
-**Where the magazines stand.** With the Rig loaded its services answer. Without it the kit keeps its own heading.
-
-```
-extend class @P@_Game
-{
-	double beltYaw[MAXPLAYERS], beltWas[MAXPLAYERS]; int beltOff[MAXPLAYERS]; bool beltSet[MAXPLAYERS], stick[MAXPLAYERS];
-	const BELT_F = 0.16; const BELT_UP = 0.05;          // metres: in front of the hip's centre, and above it
-	// the top of the magazine for that hand's gun, on the map. false: no belt this tic
-	static Vector3, bool Slot(PlayerPawn p, int side)
-	{
-		double upm = @P@_At.F('vr_vunits_per_meter', 34), ps = @P@_At.PS(), lift = @P@_At.OptF(p, "belt_up", 0) * 0.01;
-		bool left = (side == 1) != @P@_At.LeftHanded();   // the other hand is the left one for a right-handed player
-		let rs = Service.Find("RSQTR_RigService"); let bs = Service.Find("RSQTR_BodyService");
-		if (rs && bs)
-		{
-			int r = left ? 0 : 1;                           // the Rig's Left hip, Right hip (rig.zs, RSQTR_Region.NAMES)
-			double x = rs.GetDouble("region.x", "", r, 0, p), yaw = bs.GetDouble("body.yaw", "", 0, 0, p);
-			if (x < 1e8 && yaw < 900)                       // (1e9 and 999 are its "I do not know")
-				return (x + cos(yaw) * BELT_F * upm, rs.GetDouble("region.y", "", r, 0, p) + sin(yaw) * BELT_F * upm,
-					rs.GetDouble("region.z", "", r, 0, p) + (BELT_UP + lift) * upm / ps), true;
-		}
-		let g = @P@_Game(EventHandler.Find("@P@_Game")); int i = p.PlayerNumber();
-		if (!g || !g.beltSet[i]) return (0, 0, 0), false;
-		bool sits = p.HmdPosition.y + @P@_At.F('vr_height_adjust', 0) < 1.2;     // the head's height in the room, metres
-		double f = sits ? 0.30 : 0.16, l = (left ? 0.20 : -0.20) * (sits ? 0.6 : 1), u = (sits ? -0.55 : -0.65) + lift, yaw = g.beltYaw[i];
-		Vector2 at = p.pos.xy + (cos(yaw) * f - sin(yaw) * l, sin(yaw) * f + cos(yaw) * l) * upm;
-		return (at.x, at.y, p.player.viewz + u * upm / ps), true;
-	}
-	// the kit's own heading for the body (WorldTick, once a tic a player; atBelt: one of his guns is at its magazine)
-	void BeltTick(PlayerPawn p, int i, bool atBelt)
-	{
-		double d = Actor.deltaangle(beltWas[i], p.angle);
-		if (!beltSet[i]) { beltYaw[i] = p.angle; beltSet[i] = true; }
-		else if (abs(d) >= 10 || stick[i]) beltYaw[i] += d;                 // a snap turn, or the turn stick held: the room turned
-		double lead = Actor.deltaangle(beltYaw[i], p.angle);
-		beltOff[i] = abs(lead) > 45 && !atBelt ? beltOff[i] + 1 : 0;        // a head held far round: he has turned in the room
-		if (beltOff[i] > 17) beltYaw[i] += clamp(lead, -6, 6);
-		beltWas[i] = p.angle;
-	}
-}
-```
-
-`stick` is set from keys `Axis3Plus` and `Axis3Minus` in `InputProcess`, sent on as the grip is. The PC sends those keys for the turn stick (`gl_openvr.cpp:2198-2206`), and the Rig reads them for the same reason (`rig.zs:859-863`).
-
-**The magazine path.** It is `LoadMagazine`’s catch and seat with the roles turned round: the magazine stands still and the gun comes to it. In `Tend`, before the loaders:
-
-```
-// two guns: nobody has a hand for it, and the magazine stands on the belt
-bool two = !fh && how == 0 && @P@_Gun(side ? p.player.ReadyWeapon : p.player.OffhandWeapon) && @P@_At.Good(p, side) && @P@_At.Opt(p, "belt", 1);
-Vector3 top; bool there = false;
-if (two) { Vector3 w; [w, there] = @P@_Game.Slot(p, side); top = InMe(p, w); }
-...
-else if (loading == MAGAZINE) { if (!(two && there && Belted(p, top))) LoadMagazine(p, byHand, press, relPress, off, hand); }
-```
-
-```
-bool atBelt;
-bool Belted(PlayerPawn p, Vector3 top)        // true: the belt has this gun this tic
-{
-	Vector3 d = top - wellAt; double deep = Up(d); Vector3 beside = d + magWay * deep;
-	double cap = REACH * assist, mouth = (wellAt - magTopAt) dot magWay, out = (top - magTopAt) dot magWay;
-	bool near = beside.Length() < cap && deep < mouth + cap * 0.5 && deep > -cap;       // LoadMagazine's own catch (gun.zs 495-497)
-	if (near) pitN = 0;                                                                 // no flick down is read off a gun at its belt
-	bool waits = phase == EMPTY || (phase == BYSELF && !magIn && clock > 4 && clock < 24);   // (his own hand is quicker: gun.zs 516)
-	if (waits && near && Any())
-	{
-		int n = Take(clipSize);
-		if (n <= 0) return false;
-		phase = INSERT; magIn = true; rounds = n; atBelt = true; magOut = magWas = out;
-		@P@_At.Buzz(p, side, 0.4, 2);
-		return true;
-	}
-	if (phase != INSERT || !atBelt) return false;
-	magOut = out;
-	if (out < mouth + MOUTH * assist) { slideIn = slideWas = min(1.6, out / 7); atBelt = false; Home(p); }      // home as soon as it is at the mouth (gun.zs 509-511)
-	else if (out > mouth + cap * LEAVE_MUL || beside.Length() > cap * LEAVE_MUL) { GiveBack(rounds); rounds = 0; magIn = false; magOut = 0; atBelt = false; phase = EMPTY; }
-	return true;
-}
-```
-
-`Home` buzzes both hands (`gun.zs:627`). At the belt it should buzz only the hand that holds the gun.
-
-**What is seen.** While the gun stands empty, the magazine on the belt is the gun’s own dropped-magazine actor (`magKind`, `one.zs:86`), moved to `Slot` each tic and showing the frame for a full one. From the catch on, the belt’s copy is hidden and the gun’s own `PartMag` layer shows it on the well’s line, where `Placed` already draws a magazine that is part way in (`gun.zs:1181-1186`). So the magazine at the belt can be the model that ends up in the gun, and what goes in is seen going in. Step 5’s routine can later draw the belt’s copy as a layer too, at headset rate.
-
-**The slide.** A slide that stayed open on a full magazine runs home on an upward move of the hand, or on the first pull, which is then not a shot. It is the same release alt fire already does (`gun.zs:830-834`).
-
-```
-// in Tend, two guns out: the gun comes up off the belt and the slide runs home
-if (two && locked && magIn && rounds > 0 && phase == IDLE && mainGo.z > SNAP_CM) { locked = false; Feed1(); Say(p, "close"); @P@_At.Buzz(p, side, 0.6, 2); }
-
-// in A_Shoot, before the dry click: lifted too slowly, the pull closes it and is held over
-if (w.locked && w.magIn && w.rounds > 0 && w.phase == IDLE && !@P@_FreeHand(player.OffhandWeapon))
-{
-	w.locked = false; w.Feed1(); w.heldOver = true;
-	w.Say(p, "close"); @P@_At.Buzz(p, invoker.side, 0.6, 2);
-	player.SetPsprite(invoker.Psp(), w.FindState("DryHold"));
-	return;
-}
-```
-
-### Step 3: shells and the breech
-
-`LoadShells` and `LoadBreech` take ammo into the free hand first and then test how near it is to the port (`gun.zs:550-568`, `:415-427`). At the belt there is no carrying step.
-
-- **Pump shotgun and rocket launcher.** With `two` and the gun short of shells, measure from `top` to `wellAt` with the test `LoadShells` already uses. Under `PORT_NEAR * assist` and armed: take and add as many as the shells setting, and disarm. Over `PORT_AWAY * assist`: arm again. This is lines 559 to 568 with `Take` in place of what the hand held.
-- **Super shotgun.** The same against `Swung(wellAt)`, only while open (`gun.zs:423-427`).
-- **The snaps.** `Hinge` reads the snap down and up only inside `byHand` (`gun.zs:383-389`). Make that `byHand || two`.
-- **The pump** needs nothing. With a gun in each hand it is already flicked (`gun.zs:279`).
-
-### Step 4: muzzle up, optional
-
-The sideways throw only takes an empty magazine (`tricks.zs:56`). For one with rounds left: two guns out, the barrel 60 degrees or more above level, the trigger up, no shot for 20 tics, held for 8 tics. Then `phase = DROP`, exactly as the throw does at line 58. The kit’s `Pitch` gives the angle (`hand.zs:61`). The magazine keeps its rounds on the floor if he has that on (`gun.zs:649`).
-
-It must not use a wrist snap. His own note on the old reload flick is that it hurt (`RSQ_BrutalDoom_Reloaded/src/zscript/rsq/flick.zs:10-11`).
-
-### Step 5: the stand-in, so the other gun stays visible
+### Step 4: the stand-in, so the other gun stays visible
 
 **The routine.** It answers one question: where must a layer drawn by the main hand be put, to land where another pose would have drawn it? This is the code I checked offline, in the kit’s style.
 
@@ -515,7 +604,7 @@ L = (mir * 0.01 * scaleX, 0.01 * scaleZ, 0.01 * scaleY);
 g = (mir * 0.01 * (offsetX - scaleX * vrX), 0.01 * (5 + offsetZ + scaleZ * vrY), 0.01 * (30 + offsetY + scaleY * vrZ));
 ```
 
-**The stand-in owns the layers.** While the hold is on, the other hand’s gun passes `@P@_Shade` as the owner in every `Layer` call. `Layer` already takes an owner (`gun.zs:880`). The engine then draws those layers with the main hand and still asks this gun where they go.
+**The stand-in owns the layers.** While the hold is on, the other hand’s gun passes `@P@_Shade` as the owner in every `Layer` call. `Layer` already takes an owner (`gun.zs:889`). The engine then draws those layers with the main hand and still asks this gun where they go.
 
 ```
 class @P@_Shade : Inventory
@@ -549,13 +638,13 @@ if (held2)
 
 **The generator.** `gun.py:869` writes one MODELDEF block per gun. It writes each again for `@P@_Shade`, with the first number of `Scale` and the first number of `Offset` negated. MODELDEF is looked up by the caller’s class (`hw_weapon.cpp:922`), so without this block the stand-in draws nothing.
 
-### Step 6: the main gun on its own aim, PC only
+### Step 5: the main gun on its own aim, PC only
 
 With two guns out, the hold on and `vr_mode` 10:
 
 - **Drawn.** The main gun’s own answers in `ModifyBobLayer3D` go through `Through` with `o` as `Turned(AttackAngle, AttackPitch, -AttackRoll)` and `d` as zero.
-- **Measured.** `Axes` for hand 0 builds its three axes from the same fields instead of asking `AttackDir`. Then the belt, the casings and the flash all sit where the gun is drawn.
-- **Fired.** The two angles below are added to what `A_Shoot` passes to `A_FireBullets` and `A_FireProjectile` (`gun.zs:744`, `:751`).
+- **Measured.** `Axes` for hand 0 builds its three axes from the same fields instead of asking `AttackDir`. Then the reload’s distances, the casings and the flash all sit where the gun is drawn.
+- **Fired.** The two angles below are added to what `A_Shoot` passes to `A_FireBullets` and `A_FireProjectile` (`gun.zs:753`, `:760`).
 
 ```
 // how far the drawn frame is from the hand's own, as the two angles a shot is given
@@ -568,11 +657,11 @@ play Vector2 OwnAim(PlayerPawn p)
 }
 ```
 
-Through the hand’s matrix a positive pitch offset is up, not down (`hw_vrmodes.cpp:406-411`), which is why the kit’s own `Dir(p, hand, 0, 90)` is its up axis (`hand.zs:58`). The kit’s exact-shot printout (`gun.zs:745-757`) will show at once if a sign here is wrong.
+Through the hand’s matrix a positive pitch offset is up, not down (`hw_vrmodes.cpp:406-411`), which is why the kit’s own `Dir(p, hand, 0, 90)` is its up axis (`hand.zs:58`). The kit’s exact-shot printout (`gun.zs:754-766`) will show at once if a sign here is wrong.
 
-### Not in the six steps: the keeper, for Quest
+### Not in the five steps: the keeper, for Quest
 
-If the main gun’s swing on Quest ever matters enough, the alias route from the section above is three KEYCONF lines and one Controls row. It is not needed on PC once step 6 is in.
+If the main gun’s swing on Quest ever matters enough, the alias route from the section above is three KEYCONF lines and one Controls row. It is not needed on PC once step 5 is in.
 
 ```
 alias @p@_keep "vr_two_handed_weapons $@p@_hold; wait 2; @p@_keep"
@@ -584,13 +673,13 @@ alias -@p@_dual "-user3"
 
 ## What only his hands can settle
 
-Five tries, each under a minute. The first, second and fourth can be done on the build he has now.
+Five tries, each under a minute. All five can be done on the build he has now.
 
-1. **The accident as it is today.** Two pistols out, hands together, squeeze and hold the left grip. The left pistol should vanish and the right one swing to point at the left hand. Fire the right one: the shots should go along that line. If the right pistol does not swing, my reading of `gl_openvr.cpp:1742-1755` is wrong for his setup and step 6 is not needed. This also shows which control his controllers report as the grip.
+1. **The accident as it is today.** Two pistols out, hands together, squeeze and hold the left grip. The left pistol should vanish and the right one swing to point at the left hand. Fire the right one: the shots should go along that line. If the right pistol does not swing, my reading of `gl_openvr.cpp:1742-1755` is wrong for his setup and step 5 is not needed. This also shows which control his controllers report as the grip.
 2. **The stuck latch.** Squeeze as above, keep holding, open the menu, let go with the menu open, close it. The left pistol should stay gone until he squeezes and lets go again. If it comes back by itself, the stuck case does not happen on his PC.
-3. **Where the belt is.** With the Rig on, stand as he plays and drop both pistols to where his hands want a belt to be. Look down. Are the grips a hand’s width in front of the hip holsters and a little above them? Then the same sitting. The answer sets the two numbers in `Slot`, or says the slider is enough.
-4. **The sweep.** Empty both pistols and throw the magazines out sideways, both hands at once, ten times. Does it come off every time without thought? If not, an empty magazine should also fall by itself as the gun reaches the belt.
-5. **Muzzle up.** In a real fight, does a pistol ever point steeply up for a quarter of a second without firing: at something overhead, or resting on a shoulder? If it does, the angle goes to 75 degrees or step 4 is left out.
+3. **Side by side.** Two pistols out, held the way he fires both at once. How far apart are the fists? Under about 15 cm they are inside each other’s grab zones, and the trigger rule has to stay as narrow as it is. Wider, and it can be loosened.
+4. **His hip.** One pistol, with Pouch set so that a magazine is only taken low. Take ten magazines without looking. Where does the hand go: in front of the hip, beside it, behind it? That sets the numbers in `Slot` and the size of the ball.
+5. **From below.** One pistol. Pull its magazine out by hand ten times. Does the hand come from under the grip every time, or sometimes from the side? From the side does not count with two guns out.
 
 ## The last page: a wish for REMA
 
@@ -598,7 +687,7 @@ This page needs an engine change. It is a separate wish for UZDXREMA and no part
 
 One small change would make two guns never latch at all: let the weapon say no. In REMA’s copy of the latch block (`gl_openvr.cpp:1717-1728` here, and its OpenXR twin), before the latch is set, ask the play side. The simplest form is a script virtual on `PlayerPawn`, `CanStabilise()`, which answers true by default. A set answers false while the other hand holds a real gun. About ten lines of C++.
 
-With that, steps 5 and 6 and the keeper are not needed on REMA. The belt reload itself is the same script on both engines.
+With that, steps 4 and 5 and the keeper are not needed on REMA. The hand reload itself is the same script on both engines.
 
 Four more, in the order I would want them:
 
