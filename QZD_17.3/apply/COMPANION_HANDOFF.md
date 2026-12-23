@@ -8,6 +8,12 @@ the player on any map.
 this file does not repeat the citations. Section numbers like "11 §2.3" point into it.
 **Written:** 2026-12-23, from `RSQ_EngineSurvey` `78f04fb` and `RSQ_UBQSeries` `e885f121d`.
 
+**Since then (2026-12-23 04:10).** The owner kept the lane that wrote this. The working state is now
+`RSQ_UBQSeries`, branch `companion-not-tested`, `Companion/HANDOFF.md`. Stage 0 ran on the rig and corrected three
+things below: flags alone do not stop a walker using a teleport line (guard with `WorldLinePreActivated`); a locked
+door is run with the player's pawn as activator; monsters ignore a friendly until it hurts them. `11_COMPANION.md`
+§7a has the answers.
+
 Code is the truth and this file is a pointer. Check a claim in the repo before you lean on it. Once the
 mod has a folder, its own `HANDOFF.md` (one file, 150 lines at most, overwritten each session) replaces
 this one as the place a lane reads first.

@@ -4,8 +4,9 @@
 built on stock QZD 17.3 out of three existing things (an objective system, a nav mesh library, and RSQ
 Avatar), and what would make it "someone i expect to be reliable across any map"?
 
-**Status.** Research only. **Nothing is built, nothing was compiled, nothing was run.** No file in any mod
-was changed. The build plan for a lane is in [`COMPANION_HANDOFF.md`](COMPANION_HANDOFF.md).
+**Status.** Research, then eight of its open questions run on the rig the same night (§7a). No pack exists. The
+text below is as first written, **nothing compiled, nothing run**, except where a line says "measured". No file in
+any existing mod was changed. The build plan for a lane is in [`COMPANION_HANDOFF.md`](COMPANION_HANDOFF.md).
 
 **Target (owner, 2026-12-23).** "QZD for now." "target pcvr i9 9900kf 3080ti." So: stock QuestZDoom 17.3,
 the PC build on SteamVR, ZScript and lumps only.
@@ -146,8 +147,8 @@ whole basis of trail following (§3.2).
 A successful move also fires the line specials it crosses (`p_map.cpp:2732-2773`), and a failed one fires
 push specials if the actor has `+CANPUSHWALLS` (`p_map.cpp:2833-2859`, both via `26 §10.1`). `Monster` is a
 flag bundle (`thingdef_properties.cpp:1056`, via `13 §4`); the survey does not list what is in it.
-**ASSUMED** from ZDoom's documentation: it includes `CANPUSHWALLS`, `CANUSEWALLS`, `ACTIVATEMCROSS` and
-`COUNTKILL`. The companion should not take the bundle; it should set its flags one by one (§3.5).
+**Measured (§7a, N4):** it sets `SOLID`, `SHOOTABLE`, `COUNTKILL`, `ISMONSTER`, `CANPUSHWALLS`, `CANUSEWALLS`,
+`ACTIVATEMCROSS` and `CANPASS`. The companion should not take the bundle; it should set its flags one by one (§3.5).
 
 ### 2.3 Lines: doors, lifts, switches, teleporters, locks
 
@@ -168,8 +169,8 @@ The special families that matter are all in the survey's table (`20 §4.1`): `Do
 `Teleport_Line`; `Exit_Normal`, `Exit_Secret`, `Teleport_NewMap`, `Teleport_EndGame`.
 
 **Doom-format maps need no second code path.** Their specials go through a translator at load
-(`maploader.cpp:2955-2973`, via `20 §2`). **ASSUMED:** at run time a Doom-format line therefore carries the
-same special numbers a UDMF line would. One two-line test on MAP01's first door settles it (§7).
+(`maploader.cpp:2955-2973`, via `20 §2`). **Measured (§7a, N3):** at run time a Doom-format line carries the
+same special numbers a UDMF line would, with its args.
 
 A special called by name gets a null line; "doors on the line's back sector, for one" need the real `Line`
 passed through `Level.ExecuteSpecial` (`20 §4.2`, gotchas).
@@ -330,11 +331,11 @@ measure: per map, per minute. Zero is the goal; the guarantee is that the game s
 
 | Rule | How |
 |---|---|
-| Never trip a line by walking | set flags one by one: no `ACTIVATEMCROSS`, no `CANPUSHWALLS`, no `CANUSEWALLS`, no `Monster` bundle (§2.2). Every line use is a deliberate call |
+| Never trip a line by walking | set flags one by one: no `ACTIVATEMCROSS`, no `CANPUSHWALLS`, no `CANUSEWALLS`, no `Monster` bundle (§2.2). **Flags are not enough (measured, N9): the engine lets any walker use a teleport line.** So also veto in `WorldLinePreActivated` (`15 §5.5`): when the `Thing` is the companion and the family is not allowed, set `ShouldActivate` false. Walking through a teleporter stays allowed |
 | Never press what works once | use `Level.ExecuteSpecial`, which "does not touch the line", and only for repeatable door and lift families. For anything else, wait for the player |
 | Never leave the level | exit and new-map families are never run by the companion |
 | Never run a map's scripts | ACS families are never run by the companion, even to copy the player |
-| Locks follow the player's keys | test with the player's `CheckKeys` (§2.3); do not give the companion keys of its own |
+| Locks follow the player's keys | test with the player's `CheckKeys` (§2.3), then run the door **with the player's pawn as activator**: the special asks the activator's keys (measured, N7) |
 | Not a kill, not a target for other mods' monster scans | no `COUNTKILL`; and see §7 on `ISMONSTER` |
 | No friendly fire either way | the companion's `DamageMobj` ignores a player source; its own shots check `HitFriend` and line of fire first (§2.6) |
 | Exactly one | on entry, look for an existing companion before spawning (§2.7) |
@@ -415,6 +416,27 @@ reads three of those; the Avatar reads all of them.
 | N9 | Does `WorldLineActivated` fire for walk-over teleport lines with the player as `Thing`? | Cross MAP01's or any map's teleporter with a logging handler |
 | N10 | How does the nav mesh generator treat a closed door sector? | Read its code, or build one map and look at the groups |
 | N11 | Does `ML_BLOCK_PLAYERS` do anything outside MBF21 maps? (Open in `26`, N9.) The companion should obey it wherever the player must | The test `26` gives |
+
+---
+
+## 7a. Answered on the rig, 2026-12-23
+
+The series' Linux rig (the 17.3 engine, headless), the owner's `doom2.wad`. The probes are in `RSQ_UBQSeries`,
+branch `companion-not-tested`, `Companion/tools/stage0a` and `stage0b`.
+
+| # | Answer |
+|---|---|
+| N1 | Both load, alone and together, and reach MAP01. VUOS generated 3 objectives there. ZNav prints 5 script warnings |
+| N2 | `vm_jit` is off on the rig's build. The owner's PC binary is still not settled |
+| N3 | Yes. MAP01's lines read `Door_Open` 11, `Door_Raise` 12, `Plat_DownWaitUpStayLip` 206, `Exit_Normal` 243, with args. Across doom2's 32 maps the common families are `Teleport` (439 lines, 432 repeat), `Plat_DownWaitUpStayLip` (423, all repeat), `Door_Raise` (377, 376 repeat), `Door_Open` (310, 56 repeat), `Door_LockedRaise` (158, 45 repeat) |
+| N4 | `Monster` sets SOLID, SHOOTABLE, COUNTKILL, ISMONSTER, CANPUSHWALLS, CANUSEWALLS, ACTIVATEMCROSS, CANPASS. The stock player has DROPOFF, NOBLOCKMONST, SLIDESONWALLS, CANPUSHWALLS and FRIENDLY |
+| N5 | No. An imp with a clear view of a `+FRIENDLY` actor, the player on notarget, kept no target for 8 seconds |
+| N6 | `ISMONSTER` made no difference to N5. What other series mods' scans do with it was not run |
+| N7 | The activator's keys are what a locked door asks for. Run by a keyless actor it is refused even when the player holds the key; run with the player's pawn as activator it opens. The lock was in `args[3]`; `locknumber` was 0 |
+| N8 | A second run while the door moves, and a third while it waits open, return 0 and change nothing. `m_Direction` reads 1 opening and 0 waiting; `m_TopCountdown` counts down |
+| N9 | Yes, for the player (activation type 1). It **also** fires, and teleports, for an actor with no `ACTIVATEMCROSS` that walks across (type 4). Running the `Teleport` special with the actor as activator teleports it too |
+
+N10 and N11 were not run.
 
 ---
 
