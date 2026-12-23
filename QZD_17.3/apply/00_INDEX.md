@@ -21,6 +21,7 @@ the mod. Nothing here was written into any mod's tree — these are recommendati
 | [12_COMPANION_PRIOR_ART.md](12_COMPANION_PRIOR_ART.md) | The research lane's answer to that brief: ten changes to the design, the evidence, a numbers table; with the build lane's reading as an appendix |
 | [13_GLOWSPOTS.md](13_GLOWSPOTS.md) | What the old DXR engine's `wg_type` shapes and GlowSpots were, why they do not run on stock QZD, what does, and the light that walks to the exit |
 | [14_COMPANION_IDEAS.md](14_COMPANION_IDEAS.md) | Brainstorm with the owner: gestures, missions both ways, hand-to-hand, trust, the break room, animation, its own bullet time. Ideas only. §0a: what the series already has, read from code: the break room (Arcade Systems) and a second companion (the Beacon's marine in Gadgets) |
+| [15_TWO_GUN_RELOAD.md](15_TWO_GUN_RELOAD.md) | The two-handed hold (`weaponStabilised`) proven line by line on PC with the Quest difference, every way round it from a pk3, and a hand reload for a gun in each hand (Forge2 kit). Corrects `27_VR_LAYER` §7.2 for PC: `AttackAngle` / `AttackPitch` stay the controller's own while latched. Read from source, nothing run. Same file as Forge2 `docs/reports/TWO_GUN_RELOAD.md` |
 
 ---
 
